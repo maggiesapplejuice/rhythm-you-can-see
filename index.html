@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>看得见的锣鼓 · Rhythm You Can See</title>
+<style>
+  :root { --gold: #ffc840; --cyan: #78dcff; --amber: #ffb43c; }
+  html, body { margin: 0; height: 100%; background: #000; color: #fff; overflow: hidden;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif; }
+  /* 1280x720 stage, scaled to fit the window with black bars (never stretched) */
+  #stage { position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px;
+    transform-origin: 0 0; background: #000; overflow: hidden; }
+  .abs { position: absolute; }
+  #film { left: 107px; top: 0; width: 1067px; height: 600px; object-fit: contain; background: #000; }
+  #placeholder { left: 240px; top: 0; width: 800px; height: 600px; display: flex; align-items: center;
+    justify-content: center; flex-direction: column; gap: 18px; font-size: 34px; color: #888; text-align: center; }
+  #placeholder small { font-size: 20px; color: #aaa; max-width: 640px; line-height: 1.4; }
+  #pickFilmBtn { font: 600 24px system-ui, sans-serif; padding: 12px 28px; border-radius: 6px; border: 0;
+    background: #e50914; color: #fff; cursor: pointer; }
+  #pickFilmBtn:hover { background: #f6121d; }
+  #placeholder[hidden] { display: none; }
+  #outline { left: 415px; top: 0; width: 450px; height: 600px; opacity: 0;
+    filter: drop-shadow(0 0 6px rgba(255,255,255,.55)) drop-shadow(0 0 16px rgba(120,220,255,.35)); }
+  #labelStrip { left: 240px; top: 0; width: 800px; height: 40px; background: rgba(0,0,0,.55);
+    font-size: 26px; line-height: 40px; text-align: center; opacity: 0; white-space: nowrap; overflow: hidden; }
+  #captionBand { left: 0; bottom: 0; width: 1280px; height: 120px; background: rgba(0,0,0,.9); }
+  #lyric { left: 260px; width: 760px; bottom: 26px; font-size: 32px; line-height: 1.35;
+    text-align: center; white-space: pre-line; }
+  .side { font-size: 30px; line-height: 1.75; white-space: pre-line; }
+  #grandma { left: 20px; top: 18px; }
+  #maggie { right: 20px; top: 18px; text-align: right; }
+  #nextMoves { left: 20px; top: 260px; font-size: 26px; line-height: 1.75; white-space: pre-line; }
+  #modeText { left: 20px; top: 518px; font-size: 26px; line-height: 1.6; white-space: pre-line; }
+  #rating { left: 1040px; width: 240px; top: 400px; text-align: center; font-size: 38px; line-height: 1.6;
+    color: var(--amber); white-space: pre-line; }
+  #gong { left: 1100px; top: 205px; width: 120px; height: 170px; font-size: 130px; line-height: 170px;
+    text-align: center; color: #ffd75a; opacity: 0; transform-origin: 50% 50%;
+    text-shadow: 0 0 18px #ff9a1f, 0 0 42px #ff6a00, 0 0 80px rgba(255,120,0,.7); }
+  #pip { right: 8px; bottom: 8px; width: 256px; height: 144px; background: #111; overflow: hidden; }
+  #cam { width: 256px; height: 144px; object-fit: cover; transform: scaleX(-1); display: block; }
+  #skel { position: absolute; left: 0; top: 0; width: 256px; height: 144px; }
+  #pipNote { position: absolute; left: 0; right: 0; bottom: 0; font-size: 13px; text-align: center;
+    background: rgba(0,0,0,.6); padding: 2px 0; }
+
+  /* controls (outside the stage, toggle with H) */
+  #panel { position: fixed; left: 10px; bottom: 10px; z-index: 10; background: rgba(20,20,24,.92);
+    border: 1px solid #333; border-radius: 10px; padding: 10px 12px; font-size: 14px; width: 270px;
+    display: grid; grid-template-columns: auto 1fr; gap: 7px 10px; align-items: center; }
+  #panel.hidden { display: none; }
+  #panel h3 { grid-column: 1 / -1; margin: 0 0 2px; font-size: 14px; color: var(--gold); }
+  #panel .full { grid-column: 1 / -1; display: flex; gap: 6px; flex-wrap: wrap; }
+  #panel button, #panel select { font: inherit; background: #2c2c33; color: #fff; border: 1px solid #555;
+    border-radius: 6px; padding: 4px 8px; cursor: pointer; }
+  #panel button:hover { background: #3a3a44; }
+  #panel .keys { grid-column: 1 / -1; color: #999; font-size: 12px; line-height: 1.5; }
+  #status { grid-column: 1 / -1; color: #9ad; font-size: 12px; min-height: 1em; }
+
+  /* ---------- home screen (streaming-style browse page) ---------- */
+  #home { position: fixed; inset: 0; z-index: 20; background: #0b0b0d; overflow-y: auto; overflow-x: hidden;
+    --red: #d8342a; }
+  #home[hidden] { display: none; }
+  .nav { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 28px; padding: 16px 4vw;
+    background: linear-gradient(#0b0b0dee, #0b0b0d00); }
+  .brand { font-size: 26px; font-weight: 800; letter-spacing: 2px; color: var(--red);
+    text-shadow: 0 0 18px rgba(216,52,42,.45); white-space: nowrap; }
+  .brand small { font-size: 12px; letter-spacing: 1px; color: #e9b44c; margin-left: 8px; font-weight: 600; }
+  .nav a { color: #ddd; text-decoration: none; font-size: 15px; }
+  .nav a:hover { color: #fff; }
+  .nav .spacer { flex: 1; }
+  .who { display: flex; gap: 10px; align-items: center; color: #aaa; font-size: 13px; }
+  .avatar { width: 38px; height: 38px; border-radius: 6px; display: grid; place-items: center; font-size: 16px;
+    cursor: pointer; border: 2px solid transparent; color: #fff; user-select: none; }
+  .avatar.on { border-color: #fff; }
+  .hero { position: relative; height: min(72vh, 640px); min-height: 420px; margin-top: -70px;
+    background: #000 center 30% / cover no-repeat; }
+  .hero::after { content: ''; position: absolute; inset: 0;
+    background: linear-gradient(90deg, #0b0b0d 0%, #0b0b0dcc 30%, #0b0b0d00 65%), linear-gradient(0deg, #0b0b0d 0%, #0b0b0d00 35%); }
+  .hero .info { position: absolute; z-index: 1; left: 4vw; bottom: 16%; max-width: 520px; }
+  .hero h1 { margin: 0 0 6px; font-size: 64px; letter-spacing: 6px; }
+  .hero .meta { color: #ccc; font-size: 15px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+  .hero .meta .tag { border: 1px solid #888; padding: 0 6px; border-radius: 3px; font-size: 12px; }
+  .hero p { color: #ddd; line-height: 1.6; font-size: 16px; margin: 0 0 20px; }
+  .btn { font: inherit; font-size: 18px; font-weight: 600; border: 0; border-radius: 6px; padding: 10px 26px;
+    cursor: pointer; display: inline-flex; gap: 10px; align-items: center; }
+  .btn.play { background: #fff; color: #000; }
+  .btn.play:hover { background: #ddd; }
+  .btn.more { background: rgba(110,110,120,.6); color: #fff; margin-left: 10px; }
+  .btn.more:hover { background: rgba(110,110,120,.4); }
+  .row { padding: 8px 4vw 18px; position: relative; z-index: 1; }
+  .row h2 { font-size: 20px; margin: 10px 0 10px; font-weight: 600; }
+  .row h2 small { color: #999; font-weight: 400; font-size: 14px; margin-left: 8px; }
+  .cards { display: flex; gap: 10px; overflow-x: auto; padding: 18px 0 26px; margin: -18px 0 -18px; scrollbar-width: none; }
+  .cards::-webkit-scrollbar { display: none; }
+  .card { position: relative; flex: 0 0 auto; width: 270px; aspect-ratio: 16 / 9; border-radius: 6px; overflow: hidden;
+    background: #222 center / cover no-repeat; cursor: pointer; transition: transform .25s ease, box-shadow .25s ease; }
+  .card:hover, .card:focus-visible { transform: scale(1.08); z-index: 2; box-shadow: 0 10px 30px rgba(0,0,0,.8); outline: none; }
+  .card .num { position: absolute; left: 8px; top: 2px; font-size: 54px; font-weight: 900; color: #fff; opacity: .92;
+    -webkit-text-stroke: 1px #000; text-shadow: 0 2px 8px #000; }
+  .card .ol { position: absolute; right: 6px; top: 0; height: 100%; opacity: 0; transition: opacity .25s; }
+  .card:hover .ol { opacity: 1; }
+  .card .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 10px 8px; font-size: 13px; line-height: 1.4;
+    background: linear-gradient(#0000, #000d); }
+  .card .cap b { display: block; font-size: 15px; }
+  .card .stars { color: #e9b44c; letter-spacing: 1px; }
+  .card.mode { background: #15151a; display: flex; align-items: center; justify-content: center; gap: 4px; }
+  .card.mode img { height: 92%; }
+  .card.mode.on { box-shadow: inset 0 0 0 3px #fff; }
+  .card .bar { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: #555; }
+  .card .bar i { display: block; height: 100%; background: var(--red); }
+  .note { color: #777; font-size: 13px; padding: 10px 4vw 40px; line-height: 1.6; }
+  html[lang=en] .hero h1 { font-size: 52px; letter-spacing: 1px; }
+  html[lang=en] #labelStrip { font-size: 20px; }
+  .langSwitch { font: inherit; font-size: 13px; font-weight: 600; background: transparent; color: #ddd;
+    border: 1px solid #777; border-radius: 4px; padding: 4px 10px; cursor: pointer; white-space: nowrap; }
+  .langSwitch:hover { border-color: #fff; color: #fff; }
+  #homeBtn { position: fixed; left: 46px; bottom: 8px; z-index: 9; font-size: 16px; background: rgba(30,30,36,.6);
+    color: #aaa; border: 1px solid #333; border-radius: 6px; cursor: pointer; padding: 3px 8px; }
+  #hint { position: fixed; left: 50%; top: 12px; transform: translateX(-50%); z-index: 15; background: rgba(20,20,24,.9);
+    border: 1px solid #444; border-radius: 8px; padding: 6px 14px; font-size: 14px; color: #ddd; }
+  #hint[hidden] { display: none; }
+  #gear { position: fixed; left: 8px; bottom: 8px; z-index: 9; font-size: 18px; background: rgba(30,30,36,.6);
+    color: #aaa; border: 1px solid #333; border-radius: 6px; cursor: pointer; padding: 2px 7px; }
+  @media (max-width: 760px) {
+    .nav a, .brand small { display: none; }
+    .who { font-size: 0; }
+    .hero h1 { font-size: 44px; }
+    .hero p { font-size: 14px; }
+    .card { width: 200px; }
+  }
+  @media (prefers-reduced-motion: reduce) { #gong { transform: none !important; } }
+</style>
+</head>
+<body>
+<div id="stage">
+  <video id="film" class="abs" playsinline preload="auto" muted></video>
+  <div id="placeholder" class="abs" hidden><span data-i="ph_title"></span><small data-i="ph_sub"></small><button id="pickFilmBtn" data-i="ph_btn"></button></div>
+  <img id="outline" class="abs" alt="">
+  <div id="labelStrip" class="abs"></div>
+  <div id="captionBand" class="abs"></div>
+  <div id="lyric" class="abs"></div>
+  <div id="grandma" class="abs side"></div>
+  <div id="maggie" class="abs side"></div>
+  <div id="nextMoves" class="abs"></div>
+  <div id="modeText" class="abs"></div>
+  <div id="rating" class="abs"></div>
+  <div id="gong" class="abs" aria-hidden="true">仓</div>
+  <div id="pip" class="abs">
+    <video id="cam" playsinline muted></video>
+    <canvas id="skel" width="256" height="144"></canvas>
+    <div id="pipNote">camera off</div>
+  </div>
+</div>
+
+<div id="panel">
+  <h3 data-i="ctl_title"></h3>
+  <span data-i="ctl_lang"></span>
+  <span><button id="langBtn2" class="langSwitch"></button></span>
+  <span data-i="ctl_mode"></span>
+  <select id="mode"><option value="seated" data-i="half"></option><option value="standing" data-i="full"></option></select>
+  <span data-i="ctl_practice"></span><label><input type="checkbox" id="practice"> <span data-i="ctl_freeze"></span></label>
+  <span data-i="ctl_ppose"></span>
+  <select id="practicePose"></select>
+  <span data-i="ctl_th"></span>
+  <span><input type="range" id="threshold" min="0.3" max="0.95" step="0.05" style="width:110px"> <b id="thVal"></b></span>
+  <span data-i="ctl_cam"></span><label><input type="checkbox" id="selfview" checked> <span data-i="ctl_corner"></span></label>
+  <span data-i="ctl_sound"></span><label><input type="checkbox" id="sound"> <span data-i="ctl_filmsound"></span></label>
+  <span data-i="ctl_demo"></span><label><input type="checkbox" id="demo"> <span data-i="ctl_fake"></span></label>
+  <div class="full">
+    <button id="playBtn" data-i="btn_play"></button>
+    <button id="nextBtn" data-i="btn_next"></button>
+    <button id="gongBtn" data-i="btn_gong"></button>
+    <button id="fsBtn" data-i="btn_fs"></button>
+    <button id="resetBtn" data-i="btn_reset"></button>
+  </div>
+  <div class="full"><label><span data-i="film_file"></span> <input type="file" id="filePick" accept="video/*"></label></div>
+  <div id="status"></div>
+  <div class="keys" data-i="keys"></div>
+</div>
+
+<div id="hint" hidden data-i="hint"></div>
+<button id="gear" data-it="t_controls">⚙</button>
+
+<button id="homeBtn" data-i="home_btn" data-it="t_home"></button>
+
+<div id="home">
+  <nav class="nav">
+    <span class="brand"><span data-i="brand"></span><small data-i="brand_sub"></small></span>
+    <a href="#rowPoses" data-i="nav_practice"></a>
+    <a href="#rowModes" data-i="nav_how"></a>
+    <span class="spacer"></span>
+    <button id="langBtn" class="langSwitch" title="English / 中文"></button>
+    <span class="who"><span data-i="who"></span>
+      <span class="avatar" id="avGrandma" style="background:#2f6fb0" data-it="t_grandma" data-i="av_grandma"></span>
+      <span class="avatar" id="avMaggie" style="background:#c0392b" data-it="t_maggie" data-i="av_maggie"></span>
+    </span>
+  </nav>
+  <section class="hero">
+    <div class="info">
+      <h1 data-i="hero_title"></h1>
+      <div class="meta"><span data-i="hero_film"></span><span class="tag">46:20–48:40</span>
+        <span class="tag" data-i="hero_poses"></span><span id="heroMode" class="tag"></span></div>
+      <p data-i="hero_p"></p>
+      <button class="btn play" id="heroPlay" data-i="hero_play"></button><button class="btn more" id="heroPractice" data-i="hero_practice"></button>
+    </div>
+  </section>
+  <section class="row" id="rowPoses"><h2 data-i="row_poses"></h2><div class="cards" id="poseCards"></div></section>
+  <section class="row" id="rowModes"><h2 data-i="row_modes"></h2><div class="cards" id="modeCards"></div></section>
+  <section class="row"><h2 data-i="row_cont"></h2><div class="cards" id="contCards"></div></section>
+  <div class="note" data-i="note"></div>
+</div>
+
+<script src="data.js"></script>
+<script type="module">
+const D = window.KANXI;
+
+// ---------------- languages: 中文 / English ----------------
+const L = {
+  zh: {
+    brand: '看得见的锣鼓', brand_sub: '跟着亮相', nav_practice: '练习', nav_how: '怎么玩', who: '谁来玩？',
+    av_grandma: '奶', av_maggie: '我', t_grandma: '奶奶 · 半身', t_maggie: '我', lang_btn: 'English',
+    hero_title: '打虎上山', hero_film: '智取威虎山 · 1970', hero_poses: '5 个亮相',
+    hero_p: '看到轮廓就跟着亮相。<br>摆稳了，锣鼓「仓」就会亮起来。',
+    hero_play: '▶ 播放', hero_practice: '练习',
+    row_poses: '练习亮相 <small>电影会停下来等你</small>', row_modes: '怎么玩 <small>选择动作范围</small>',
+    row_cont: '继续观看 <small>从上次的地方接着看</small>',
+    note: '摄像头画面只留在这台电脑上，不会上传。影片仅供私人使用。<br>游戏中：H 控制面板 · P 练习 · N 下一个亮相 · S 声音 · F 全屏 · Esc 回首页',
+    pose_names: ['双臂展开', '执鞭', '勒马', '踢腿', '亮相'],
+    half: '半身', full: '全身', half_sub: '坐着或站着 · 手臂和头', full_sub: '全身 · 包括腿和踢腿',
+    selected: ' · ✓ 已选', full_scene: '打虎上山 · 整段', watched: p => `2 分 20 秒 · 已看 ${p}%`,
+    grandma: s => `奶奶\n坐姿\n${s}`, maggie: (m, s) => `我\n${m}\n${s}`, mode_text: m => `模式：\n${m}`,
+    practice_text: (i, n) => `练习\n亮相 ${i} / ${n}\n摆稳以后\n按 N 下一个 ▶`,
+    next_moves: 'NEXT 接下来 ↓', perfect: '完美！', ready: p => `准备…\n${p}%`,
+    label: (i, m, h) => `亮相 ${i} · ${m} · ${h}`,
+    pip_off: '摄像头未开', pip_loading: '正在载入动作识别…', pip_back: '往后退：让肩膀和手臂入镜',
+    ph_title: '还没有载入影片', ph_sub: '请选择你自己的《智取威虎山》（1970）影片文件。影片只在你的浏览器里播放，不会上传。', ph_btn: '选择影片文件',
+    st_film: '找不到影片：请在控制面板里选择影片文件。', st_ask: '正在请求摄像头…',
+    st_load: '正在载入动作识别（第一次要几秒钟）…', st_on: '摄像头已开。请让肩膀和手臂出现在右下角画面里。',
+    st_fail: e => `摄像头或动作识别失败：${e}。可以打开「演示」试试。`,
+    ctl_title: '看得见的锣鼓 · 控制面板（H 隐藏）', ctl_lang: '语言', ctl_mode: '模式', ctl_practice: '练习',
+    ctl_freeze: '停在一个亮相上', ctl_ppose: '练习哪个亮相', ctl_th: '匹配难度', ctl_cam: '摄像头画面',
+    ctl_corner: '显示在右下角', ctl_sound: '声音', ctl_filmsound: '影片声音 (S)', ctl_demo: '演示', ctl_fake: '假装匹配（不用摄像头）',
+    btn_play: '⏯ 播放/暂停', btn_next: '下一个亮相 ▶', btn_gong: '试锣 仓', btn_fs: '⛶ 全屏', btn_reset: '清空星星',
+    film_file: '影片文件：', keys: '按键：N / → 下一个亮相 · P 练习 · G 试锣 · 空格 播放/暂停 · S 声音 · M 模式 · L 语言 · F 全屏 · H 隐藏 · Esc 首页',
+    hint: '按 <b>H</b> 打开控制面板 · <b>F</b> 全屏 · <b>P</b> 练习 · <b>N</b> 下一个亮相 · <b>Esc</b> 回首页',
+    home_btn: '⌂ 首页', t_home: '首页 (Esc)', t_controls: '控制面板 (H)', title: '看得见的锣鼓',
+  },
+  en: {
+    brand: 'Rhythm You Can See', brand_sub: 'PEKING OPERA POSES', nav_practice: 'Practice', nav_how: 'How to play', who: "Who's playing?",
+    av_grandma: 'G', av_maggie: 'M', t_grandma: 'Grandma · half body', t_maggie: 'Maggie', lang_btn: '中文',
+    hero_title: 'Up Tiger Mountain', hero_film: 'Taking Tiger Mountain by Strategy · 1970', hero_poses: '5 poses',
+    hero_p: 'Copy each pose when its outline appears.<br>Hold it, and the gong 仓 glows.',
+    hero_play: '▶ Play', hero_practice: 'Practice',
+    row_poses: 'Practice a pose <small>the film waits for you</small>', row_modes: 'How you play <small>choose how much of you counts</small>',
+    row_cont: 'Continue the scene <small>pick up where you left off</small>',
+    note: 'The camera picture stays on this computer: nothing is uploaded. The film is for private use only.<br>In the game: H controls · P practice · N next pose · S sound · F full screen · Esc home',
+    pose_names: ['Arms open', 'Whip out', 'Rein pull', 'High kick', 'Liangxiang'],
+    half: 'Half body', full: 'Full body', half_sub: 'sitting or standing · arms and head', full_sub: 'whole body · legs and kicks',
+    selected: ' · ✓ selected', full_scene: 'Up Tiger Mountain · full scene', watched: p => `2 min 20 s · ${p}% watched`,
+    grandma: s => `Grandma\nseated\n${s}`, maggie: (m, s) => `Maggie\n${m.toLowerCase()}\n${s}`, mode_text: m => `Mode:\n${m}`,
+    practice_text: (i, n) => `PRACTICE\nPose ${i} / ${n}\nhold it, then\nNext pose ▶ (N)`,
+    next_moves: 'NEXT MOVES ↓', perfect: 'PERFECT!', ready: p => `READY…\n${p}%`,
+    label: (i, m, h) => `Pose ${i} · ${m} · ${h}`,
+    pip_off: 'camera off', pip_loading: 'loading body tracking…', pip_back: 'move back: show shoulders + arms',
+    ph_title: 'No film loaded yet', ph_sub: 'Choose your own copy of Taking Tiger Mountain by Strategy (1970). It plays only in your browser and is never uploaded.', ph_btn: 'Choose film file',
+    st_film: 'Film not found: choose the film file in the panel.', st_ask: 'Asking for the camera…',
+    st_load: 'Loading body tracking (first time takes a few seconds)…', st_on: 'Camera on. Get your shoulders and arms in the corner view.',
+    st_fail: e => `Camera or tracking failed: ${e}. Turn on "Demo match" to try without it.`,
+    ctl_title: 'Rhythm You Can See · controls (H hides)', ctl_lang: 'Language', ctl_mode: 'Mode', ctl_practice: 'Practice',
+    ctl_freeze: 'freeze on a pose', ctl_ppose: 'Practice pose', ctl_th: 'Match threshold', ctl_cam: 'Camera view',
+    ctl_corner: 'in the corner', ctl_sound: 'Sound', ctl_filmsound: 'film sound (S)', ctl_demo: 'Demo match', ctl_fake: 'fake (no camera)',
+    btn_play: '⏯ Play/Pause', btn_next: 'Next pose ▶', btn_gong: 'Test gong 仓', btn_fs: '⛶ Full screen', btn_reset: 'Reset stars',
+    film_file: 'Film file:', keys: 'Keys: N / → next pose · P practice · G gong · Space play/pause · S sound · M mode · L language · F full screen · H hide · Esc home',
+    hint: 'Press <b>H</b> for controls · <b>F</b> full screen · <b>P</b> practice · <b>N</b> next pose · <b>Esc</b> home',
+    home_btn: '⌂ Home', t_home: 'Home (Esc)', t_controls: 'Controls (H)', title: 'Rhythm You Can See',
+  },
+};
+let LANG = localStorage.getItem('kanxi_language') || 'en';   // English first; L or the button switches to 中文
+const t = k => L[LANG][k];
+const hintOf = (p, mode) => (LANG === 'en' ? p.hint_en : p.hint)[mode];
+const modeName = m => t(m === 'seated' ? 'half' : 'full');
+function applyLang() {
+  document.documentElement.lang = LANG === 'en' ? 'en' : 'zh';
+  document.title = t('title');
+  document.querySelectorAll('[data-i]').forEach(el => el.innerHTML = t(el.dataset.i));
+  document.querySelectorAll('[data-it]').forEach(el => el.title = t(el.dataset.it));
+  document.querySelectorAll('.langSwitch').forEach(b => b.textContent = t('lang_btn'));
+  if (typeof refreshLangDependent === 'function') refreshLangDependent();
+}
+function setLang(l) { LANG = l; localStorage.setItem('kanxi_language', l); applyLang(); }
+
+const $ = id => document.getElementById(id);
+const film = $('film'), cam = $('cam'), skel = $('skel'), sctx = skel.getContext('2d');
+
+// ---------------- state ----------------
+const S = {
+  mode: 'seated', practice: false, practiceIndex: 0, threshold: 0.7, demo: false, selfview: true,
+  outlineEnv: 0, gongEnv: 0, testGongUntil: -1,
+  holdStart: null, matchUntil: -1, curPose: null, best: 0, score: 0, tracking: false,
+  results: {},            // `${pose_id}|${mode}` -> best score
+  filmOK: false, landmarker: null, lastVideoTime: -1, lm: null,
+};
+
+// ---------------- layout: fit 1280x720 into the window ----------------
+function fit() {
+  const s = Math.min(innerWidth / 1280, innerHeight / 720);
+  $('stage').style.transform = `scale(${s}) translate(-640px, -360px)`;
+}
+addEventListener('resize', fit); fit();
+
+// ---------------- film ----------------
+function setFilm(src) {
+  film.src = src; S.filmOK = false;
+  film.addEventListener('loadedmetadata', () => {
+    S.filmOK = true; $('placeholder').hidden = true;
+    film.currentTime = S.practice ? practicePose().time : D.film.start;
+  }, { once: true });
+}
+film.addEventListener('error', () => {
+  S.filmOK = false; $('placeholder').hidden = false;
+  status(t('st_film'));
+});
+if (D.film.src) setFilm(D.film.src); else { $('placeholder').hidden = false; }
+$('pickFilmBtn').onclick = () => $('filePick').click();
+const IMG = D.images || 'stills';
+document.querySelector('.hero').style.backgroundImage = `url(${IMG}/hero.jpg)`;
+$('filePick').onchange = e => { const f = e.target.files[0]; if (f) setFilm(URL.createObjectURL(f)); };
+
+function clipTime() {
+  if (S.practice) return practicePose().time;
+  return S.filmOK ? film.currentTime : D.film.start;
+}
+
+// ---------------- poses / lookup (same rules as pose_lookup) ----------------
+const outlineSrc = (p, mode) => `outlines/${p.id}_${mode}.png`;
+function currentPose(t = clipTime()) {
+  return D.poses.find(p => t >= p.time - D.outlineBefore && t <= p.time + D.outlineAfter) || null;
+}
+function nextPoses(n = 3, t = clipTime()) {
+  const ahead = D.poses.filter(p => p.time > t).map(p => p.id);
+  for (const p of D.poses) { if (ahead.length >= n) break; ahead.push(p.id); }
+  return ahead.slice(0, n);
+}
+function practicePose() { return D.poses[S.practiceIndex]; }
+function lyricLine(t = clipTime()) {
+  const i = D.lyrics.findIndex(l => t >= l.start && t < l.end);
+  if (i < 0) return '';
+  const l = D.lyrics[i];
+  const main = LANG === 'en' ? (l.en || l.zh) : (l.zh || l.en);
+  return main || '♪ ' + (i + 1);
+}
+
+// ---------------- pose matching (port of pose_matcher) ----------------
+// Forgiving scoring: a feature gets full marks inside its "close enough" zone (EASY x scale),
+// then drops to 0 at scale. Bigger scale = more forgiving.
+const SCALE = { wrist_l_y: 1.1, wrist_r_y: 1.1, elbow_l_angle: 80, elbow_r_angle: 80, arm_l_raise: 70, arm_r_raise: 70,
+  head_turn: 70, lean: .6, knee_l_angle: 70, knee_r_angle: 70, ankle_spread: 1.4, ankle_lift: 1.8 };
+const WEIGHT = { wrist_l_y: 2, wrist_r_y: 2, elbow_l_angle: .75, elbow_r_angle: .75, arm_l_raise: 1.5, arm_r_raise: 1.5,
+  head_turn: .25, lean: .25, knee_l_angle: .75, knee_r_angle: .75, ankle_spread: .75, ankle_lift: .75 };
+const EASY = 0.3;
+const UPPER = ['wrist_l_y', 'wrist_r_y', 'elbow_l_angle', 'elbow_r_angle', 'arm_l_raise', 'arm_r_raise', 'head_turn'];
+// swap left and right, for players who copy the pose with the other arm
+const SWAP = { wrist_l_y: 'wrist_r_y', wrist_r_y: 'wrist_l_y', elbow_l_angle: 'elbow_r_angle', elbow_r_angle: 'elbow_l_angle',
+  arm_l_raise: 'arm_r_raise', arm_r_raise: 'arm_l_raise', knee_l_angle: 'knee_r_angle', knee_r_angle: 'knee_l_angle' };
+function mirrored(f) {
+  const m = {};
+  for (const k in f) m[SWAP[k] || k] = (k === 'head_turn' || k === 'lean') ? -f[k] : f[k];
+  return m;
+}
+const VIS = 0.5, ASPECT = 16 / 9, HOLD = 0.35, MATCH_ON = 0.6;
+
+function ang(a, b, c) {
+  const v1 = [a[0] - b[0], a[1] - b[1]], v2 = [c[0] - b[0], c[1] - b[1]];
+  const n = Math.hypot(...v1) * Math.hypot(...v2);
+  if (!n) return null;
+  return Math.acos(Math.max(-1, Math.min(1, (v1[0] * v2[0] + v1[1] * v2[1]) / n))) * 180 / Math.PI;
+}
+function features(lm) {
+  // mirror x so "image-left" means the same as in the mirrored TouchDesigner camera
+  const P = lm.map(p => [(1 - p.x) * ASPECT, p.y, p.visibility ?? 1]);
+  const a = [11, 13, 15, 23, 25, 27], b = [12, 14, 16, 24, 26, 28];
+  const [L, R] = P[11][0] <= P[12][0] ? [a, b] : [b, a];
+  const [ls, le, lw, lh, lk, la] = L.map(i => P[i]);
+  const [rs, re, rw, rh, rk, ra] = R.map(i => P[i]);
+  if (Math.min(ls[2], rs[2]) < VIS) return null;
+  const sw = Math.hypot(ls[0] - rs[0], ls[1] - rs[1]) || 1e-6, shY = (ls[1] + rs[1]) / 2;
+  const ok = (...pts) => pts.every(p => p[2] >= VIS && p[1] >= -0.05 && p[1] <= 1.05);
+  const f = {};
+  if (ok(lw)) f.wrist_l_y = (shY - lw[1]) / sw;
+  if (ok(rw)) f.wrist_r_y = (shY - rw[1]) / sw;
+  if (ok(le, lw)) f.elbow_l_angle = ang(ls, le, lw);
+  if (ok(re, rw)) f.elbow_r_angle = ang(rs, re, rw);
+  if (ok(le)) f.arm_l_raise = ang(rs, ls, le);
+  if (ok(re)) f.arm_r_raise = ang(ls, rs, re);
+  const nose = P[0], e1 = P[7], e2 = P[8];
+  if (ok(nose, e1, e2)) {
+    const mid = (e1[0] + e2[0]) / 2, half = Math.abs(e1[0] - e2[0]) / 2 || 1e-6;
+    f.head_turn = Math.max(-60, Math.min(60, 60 * (nose[0] - mid) / half));
+  }
+  if (ok(lh, rh)) {
+    f.lean = ((ls[0] + rs[0]) / 2 - (lh[0] + rh[0]) / 2) / sw;
+    if (ok(lk, la)) f.knee_l_angle = ang(lh, lk, la);
+    if (ok(rk, ra)) f.knee_r_angle = ang(rh, rk, ra);
+    if (ok(la, ra)) { f.ankle_spread = Math.abs(la[0] - ra[0]) / sw; f.ankle_lift = Math.abs(la[1] - ra[1]) / sw; }
+  }
+  for (const k in f) if (f[k] == null) delete f[k];
+  return f;
+}
+function scoreOne(f, tg, mode) {
+  let num = 0, den = 0;
+  for (const k in tg) {
+    if (mode === 'seated' && !UPPER.includes(k)) continue;
+    den += WEIGHT[k];
+    if (k in f) {
+      const err = Math.abs(f[k] - tg[k]) / SCALE[k];
+      num += WEIGHT[k] * (err <= EASY ? 1 : Math.max(0, 1 - (err - EASY) / (1 - EASY)));
+    }
+  }
+  return den ? num / den : 0;
+}
+// best of: the pose as shown, or the same pose with left and right arms swapped
+function score(f, tg, mode) { return Math.max(scoreOne(f, tg, mode), scoreOne(mirrored(f), tg, mode)); }
+function stars(mode) {
+  const v = Object.entries(S.results).filter(([k]) => k.endsWith('|' + mode)).map(([, x]) => x);
+  if (!v.length) return '☆☆☆';
+  const n = Math.max(0, Math.min(3, Math.round(3 * v.reduce((a, b) => a + b, 0) / v.length)));
+  return '★'.repeat(n) + '☆'.repeat(3 - n);
+}
+function tickMatch(now) {
+  const cur = currentPose(), mode = S.mode;
+  const f = S.lm ? features(S.lm) : null;
+  S.tracking = !!f;
+  let sc = 0;
+  if (cur && f) sc = score(f, D.targets[cur.id][mode], mode);
+  const pid = cur ? cur.id : null;
+  if (pid !== S.curPose) { S.curPose = pid; S.best = 0; S.holdStart = null; }
+  if (pid && sc > S.best + 0.01) {
+    S.best = sc;
+    const key = pid + '|' + mode; S.results[key] = Math.max(S.results[key] || 0, sc);
+  }
+  if (S.demo) {   // DEMO: pretend a match during the 0.5 s after each pose time
+    const t = clipTime();
+    if (D.poses.some(p => t - p.time >= 0 && t - p.time <= 0.5)) S.matchUntil = now + 0.05;
+  } else if (pid && sc >= S.threshold) {
+    if (S.holdStart === null) S.holdStart = now;
+    if (now - S.holdStart >= HOLD) S.matchUntil = now + MATCH_ON;
+  } else S.holdStart = null;
+  S.score = sc;
+  return now < S.matchUntil ? 1 : 0;
+}
+
+// ---------------- camera + MediaPipe ----------------
+const SKEL = [[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28],[7,0],[0,8]];
+async function startCamera() {
+  try {
+    status(t('st_ask'));
+    const stream = await navigator.mediaDevices.getUserMedia({ video: { width: 1280, height: 720 }, audio: false });
+    cam.srcObject = stream; await cam.play();
+    S.camLoading = true;
+    status(t('st_load'));
+    const { FilesetResolver, PoseLandmarker } = await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs');
+    const fs = await FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
+    const opts = (delegate) => ({ baseOptions: { modelAssetPath:
+      'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task',
+      delegate }, runningMode: 'VIDEO', numPoses: 1,
+      minPoseDetectionConfidence: 0.335, minPosePresenceConfidence: 0.5, minTrackingConfidence: 0.5 });
+    try { S.landmarker = await PoseLandmarker.createFromOptions(fs, opts('GPU')); }
+    catch { S.landmarker = await PoseLandmarker.createFromOptions(fs, opts('CPU')); }
+    S.camLoading = false;
+    status(t('st_on'));
+  } catch (e) {
+    console.error(e);
+    S.camLoading = false;
+    status(t('st_fail')(e.message || e));
+  }
+}
+function detect() {
+  if (!S.landmarker || cam.readyState < 2) return;
+  if (cam.currentTime === S.lastVideoTime) return;
+  S.lastVideoTime = cam.currentTime;
+  const r = S.landmarker.detectForVideo(cam, performance.now());
+  S.lm = r.landmarks && r.landmarks[0] && r.landmarks[0].length >= 29 ? r.landmarks[0] : null;
+}
+function drawSkeleton() {
+  sctx.clearRect(0, 0, 256, 144);
+  if (!S.lm) return;
+  // video is shown mirrored and cropped to 16:9 (cover); camera is 16:9 so x maps directly
+  const X = p => (1 - p.x) * 256, Y = p => p.y * 144;
+  sctx.strokeStyle = 'rgba(255,255,255,.9)'; sctx.lineWidth = 2; sctx.setLineDash([5, 3]);
+  for (const [a, b] of SKEL) {
+    const p = S.lm[a], q = S.lm[b];
+    if ((p.visibility ?? 1) < VIS || (q.visibility ?? 1) < VIS) continue;
+    sctx.beginPath(); sctx.moveTo(X(p), Y(p)); sctx.lineTo(X(q), Y(q)); sctx.stroke();
+  }
+  sctx.setLineDash([]); sctx.fillStyle = '#fff';
+  for (const i of [0, 11, 12, 13, 14, 15, 16]) {
+    const p = S.lm[i]; if ((p.visibility ?? 1) < VIS) continue;
+    sctx.beginPath(); sctx.arc(X(p), Y(p), 3, 0, 7); sctx.fill();
+  }
+}
+
+// ---------------- envelopes (never flash: WCAG 2.3.1) ----------------
+// outline: rise 0.3 s, fall 0.6 s · gong: rise >= 0.35 s, fall >= 1 s
+const approach = (v, target, up, down, dt) =>
+  target > v ? Math.min(target, v + up * dt) : Math.max(target, v - down * dt);
+
+// ---------------- main loop ----------------
+let last = performance.now();
+function frame(nowMs) {
+  const dt = Math.min(0.1, (nowMs - last) / 1000); last = nowMs;
+  const now = nowMs / 1000;
+
+  // film loop / practice freeze
+  if (S.filmOK) {
+    if (S.practice) {
+      const pt = practicePose().time;
+      if (!film.paused) film.pause();
+      if (Math.abs(film.currentTime - pt) > 0.05 && !film.seeking) film.currentTime = pt;
+    } else if (film.currentTime >= D.film.end || film.currentTime < D.film.start - 1) {
+      film.currentTime = D.film.start;
+    }
+  }
+
+  detect();
+  const match = tickMatch(now);
+  const trig = Math.max(match, now < S.testGongUntil ? 1 : 0);
+  const cur = currentPose();
+  S.outlineEnv = approach(S.outlineEnv, cur ? 1 : 0, 3.33, 1.67, dt);
+  S.gongEnv = approach(S.gongEnv, trig, 2.86, 1.0, dt);
+
+  // layer 3: outline + label strip
+  const shown = cur || D.poses.find(p => p.time > clipTime()) || D.poses[0];
+  const src = outlineSrc(shown, S.mode);
+  if (!$('outline').src.endsWith(src)) $('outline').src = src;
+  $('outline').style.opacity = S.outlineEnv;
+  $('labelStrip').style.opacity = S.outlineEnv;
+  if (cur) $('labelStrip').textContent = t('label')(D.poses.indexOf(cur) + 1, modeName(S.mode), hintOf(cur, S.mode));
+
+  // layer 2: lyrics
+  $('lyric').textContent = lyricLine();
+
+  // layer 4: game text
+  $('grandma').textContent = t('grandma')(stars('seated'));
+  $('maggie').textContent = t('maggie')(modeName(S.mode), stars(S.mode));
+  $('modeText').textContent = t('mode_text')(modeName(S.mode));
+  $('nextMoves').textContent = S.practice
+    ? t('practice_text')(S.practiceIndex + 1, D.poses.length)
+    : t('next_moves') + '\n' + nextPoses(3).map(id => { const i = D.poses.findIndex(p => p.id === id); return `◯ ${i + 1} ${t('pose_names')[i]}`; }).join('\n');
+  $('rating').textContent = S.gongEnv > 0.05 ? t('perfect')
+    : (S.outlineEnv > 0.05 ? t('ready')(Math.round(100 * S.score)) : '');
+
+  // layer 5: gong
+  $('gong').style.opacity = S.gongEnv;
+  $('gong').style.transform = `scale(${0.7 + 0.45 * S.gongEnv})`;
+
+  // camera corner
+  $('pip').style.display = S.selfview ? '' : 'none';
+  if (S.selfview) drawSkeleton();
+  if (S.landmarker && !S.tracking && S.selfview) $('pipNote').textContent = t('pip_back');
+  else if (S.landmarker) $('pipNote').textContent = '';
+  else $('pipNote').textContent = S.camLoading ? t('pip_loading') : t('pip_off');
+
+  requestAnimationFrame(frame);
+}
+
+// ---------------- controls ----------------
+function status(t) { $('status').textContent = t; }
+function fillPoseOptions() {
+  const sel = $('practicePose'), v = S.practiceIndex; sel.innerHTML = '';
+  D.poses.forEach((p, i) => sel.add(new Option(`${i + 1} · ${t('pose_names')[i]}`, i)));
+  sel.value = v;
+}
+fillPoseOptions();
+function setPractice(on) {
+  S.practice = on; $('practice').checked = on;
+  if (!on && S.filmOK) { film.currentTime = Math.max(D.film.start, practicePose().time - 3); film.play().catch(() => {}); }
+}
+function nextPose() { S.practiceIndex = (S.practiceIndex + 1) % D.poses.length; $('practicePose').value = S.practiceIndex; }
+function setMode(m) { S.mode = m; $('mode').value = m; }
+function togglePlay() { if (S.practice) return; film.paused ? film.play().catch(() => {}) : film.pause(); }
+function fullscreen() { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
+
+$('mode').onchange = e => setMode(e.target.value);
+$('practice').onchange = e => setPractice(e.target.checked);
+$('practicePose').onchange = e => S.practiceIndex = +e.target.value;
+$('threshold').value = S.threshold; $('thVal').textContent = S.threshold;
+$('threshold').oninput = e => { S.threshold = +e.target.value; $('thVal').textContent = S.threshold.toFixed(2); };
+$('selfview').onchange = e => S.selfview = e.target.checked;
+$('demo').onchange = e => S.demo = e.target.checked;
+film.muted = true;   // starts silent; S or the Sound box turns the film sound on
+function setSound(on) { film.muted = !on; $('sound').checked = on; }
+$('sound').onchange = e => setSound(e.target.checked);
+$('playBtn').onclick = togglePlay;
+$('nextBtn').onclick = nextPose;
+$('gongBtn').onclick = () => S.testGongUntil = performance.now() / 1000 + 0.8;
+$('fsBtn').onclick = fullscreen;
+$('resetBtn').onclick = () => S.results = {};
+$('gear').onclick = () => $('panel').classList.toggle('hidden');
+addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT' && e.target.type === 'range') return;
+  const k = e.key.toLowerCase();
+  if (k === 'l') { setLang(LANG === 'en' ? 'zh' : 'en'); return; }
+  if (S.onHome) return;
+  if (k === 'escape') { if (!document.fullscreenElement) showHome(); return; }
+  if (k === 'n' || k === 'arrowright') nextPose();
+  else if (k === 'p') setPractice(!S.practice);
+  else if (k === 'g') S.testGongUntil = performance.now() / 1000 + 0.8;
+  else if (k === ' ') { e.preventDefault(); togglePlay(); }
+  else if (k === 's') setSound(film.muted);
+  else if (k === 'm') setMode(S.mode === 'seated' ? 'standing' : 'seated');
+  else if (k === 'f') fullscreen();
+  else if (k === 'h') $('panel').classList.toggle('hidden');
+});
+
+// ---------------- home screen ----------------
+let camStarted = false, player = 'maggie';
+const poseStars = (id, mode) => { const v = S.results[id + '|' + mode]; const n = v ? Math.round(3 * v) : 0; return '★'.repeat(n) + '☆'.repeat(3 - n); };
+function card(cls, html, bg, onClick, label) {
+  const c = document.createElement('div');
+  c.className = 'card ' + cls; c.tabIndex = 0; c.setAttribute('role', 'button'); c.setAttribute('aria-label', label);
+  if (bg) c.style.backgroundImage = `url(${bg})`;
+  c.innerHTML = html; c.onclick = onClick; c.onkeydown = e => { if (e.key === 'Enter') onClick(); };
+  return c;
+}
+function renderHome() {
+  const mode = S.mode;
+  $('heroMode').textContent = modeName(mode);
+  $('avGrandma').classList.toggle('on', player === 'grandma');
+  $('avMaggie').classList.toggle('on', player === 'maggie');
+  const pc = $('poseCards'); pc.innerHTML = '';
+  D.poses.forEach((p, i) => pc.append(card('', `<span class="num">${i + 1}</span>
+      <img class="ol" src="${outlineSrc(p, mode)}" alt="">
+      <div class="cap"><b>${i + 1} · ${t('pose_names')[i]}</b>${hintOf(p, mode)}<br><span class="stars">${poseStars(p.id, mode)}</span></div>`,
+    `${IMG}/${p.id}.jpg`, () => startGame({ practice: true, index: i }), `${t('nav_practice')} ${i + 1}`)));
+  const mc = $('modeCards'); mc.innerHTML = '';
+  for (const [m, title, sub] of [['seated', t('half'), t('half_sub')], ['standing', t('full'), t('full_sub')]])
+    mc.append(card('mode' + (m === mode ? ' on' : ''), `<img src="outlines/pose_05_liangxiang_${m}.png" alt="">
+        <div class="cap"><b>${title}</b>${sub}${m === mode ? t('selected') : ''}</div>`, null,
+      () => { setMode(m); renderHome(); }, title));
+  const cc = $('contCards'); cc.innerHTML = '';
+  const ft = S.filmOK ? film.currentTime : D.film.start;
+  const pct = Math.max(0, Math.min(100, 100 * (ft - D.film.start) / (D.film.end - D.film.start)));
+  cc.append(card('', `<div class="cap"><b>${t('full_scene')}</b>${t('watched')(Math.round(pct))}</div><div class="bar"><i style="width:${pct}%"></i></div>`,
+    `${IMG}/pose_01_arms_open.jpg`, () => startGame({ practice: false, resume: true }), t('full_scene')));
+}
+function showHome() {
+  if (S.filmOK && !film.paused) film.pause();
+  if (document.fullscreenElement) document.exitFullscreen();
+  $('panel').classList.add('hidden');
+  renderHome(); $('home').hidden = false; S.onHome = true;
+}
+function startGame({ practice = false, index = 0, resume = false } = {}) {
+  $('home').hidden = true; S.onHome = false;
+  $('panel').classList.add('hidden');
+  $('hint').hidden = false; setTimeout(() => $('hint').hidden = true, 6000);
+  S.practiceIndex = index; $('practicePose').value = index;
+  if (practice) setPractice(true);
+  else {
+    S.practice = false; $('practice').checked = false;
+    if (S.filmOK) { if (!resume) film.currentTime = D.film.start; film.play().catch(() => {}); }
+  }
+  if (!camStarted) { camStarted = true; startCamera(); }
+}
+$('heroPlay').onclick = () => startGame({ practice: false });
+$('heroPractice').onclick = () => startGame({ practice: true, index: 0 });
+$('avGrandma').onclick = () => { player = 'grandma'; setMode('seated'); renderHome(); };
+$('avMaggie').onclick = () => { player = 'maggie'; renderHome(); };
+$('homeBtn').onclick = showHome;
+function refreshLangDependent() { fillPoseOptions(); if (S.onHome) renderHome(); }
+$('langBtn').onclick = $('langBtn2').onclick = () => setLang(LANG === 'en' ? 'zh' : 'en');
+S.onHome = true; applyLang(); renderHome();
+requestAnimationFrame(frame);
+window.KANXI_STATE = S;   // for debugging in the console
+window.KANXI_TEST = { features, score, poseScore: (lm, id, mode) => { const f = features(lm); return f ? score(f, D.targets[id][mode], mode) : 0; } };
+</script>
+</body>
+</html>
