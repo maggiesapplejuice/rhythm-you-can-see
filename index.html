@@ -121,6 +121,90 @@
   #hint[hidden] { display: none; }
   #gear { position: fixed; left: 8px; bottom: 8px; z-index: 9; font-size: 18px; background: rgba(30,30,36,.6);
     color: #aaa; border: 1px solid #333; border-radius: 6px; cursor: pointer; padding: 2px 7px; }
+
+  /* ---------- streaming-style UI v2: profiles, rounded hero, badge cards ---------- */
+  #home { background: #141414; }
+  .nav { background: #141414f2; padding: 12px 2.5vw; gap: 6px; backdrop-filter: blur(6px); }
+  .nav .brand { margin-right: 14px; }
+  .nav a.tab { color: #c8c8c8; font-size: 17px; padding: 10px 20px; border-radius: 40px; transition: background .2s, color .2s; }
+  .nav a.tab:hover { color: #fff; }
+  .nav a.tab.on { background: #3a3a3a; color: #fff; font-weight: 600; }
+  .navProfile { display: flex; align-items: center; gap: 8px; background: none; border: 0; cursor: pointer; padding: 0; margin-left: 14px; }
+  .navProfile .pic { width: 42px; height: 42px; border-radius: 7px; }
+  .navProfile .caret { border: 6px solid transparent; border-top-color: #fff; margin-top: 6px; transition: transform .2s; }
+  .navProfile:hover .caret { transform: rotate(180deg); margin-top: -6px; }
+  .pic { display: grid; place-items: end center; overflow: hidden; position: relative; }
+  .pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero { margin: 6px 2.5vw 14px; height: min(70vh, 640px); min-height: 440px; border-radius: 20px; overflow: hidden;
+    box-shadow: 0 0 0 1px #ffffff14; }
+  .hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s; }
+  .hero video.on { opacity: 1; }
+  .hero::after { background: linear-gradient(90deg, #000d 0%, #0009 32%, #0000 62%), linear-gradient(0deg, #000a 0%, #0000 40%); }
+  .hero .info { left: 3.2vw; bottom: 9%; max-width: 640px; }
+  .hero h1 { font-size: 76px; font-weight: 900; letter-spacing: 4px; text-shadow: 0 4px 24px #000a; }
+  html[lang=en] .hero h1 { font-size: 66px; letter-spacing: -1px; text-transform: uppercase; }
+  .hero .meta { font-size: 17px; font-weight: 600; color: #fff; gap: 0; }
+  .hero .meta > span + span::before { content: '•'; color: #aaa; margin: 0 12px; font-weight: 400; }
+  .hero .meta .tag { border: 0; padding: 0; font-size: inherit; }
+  .hero p { font-size: 20px; color: #eee; }
+  .btn { border-radius: 40px; padding: 14px 34px; font-size: 22px; }
+  .btn.more { background: rgba(90,90,90,.7); margin-left: 14px; }
+  .heroSound { position: absolute; right: 26px; top: 26px; z-index: 2; width: 54px; height: 54px; border-radius: 50%;
+    background: rgba(70,70,70,.55); border: 1px solid #fff5; color: #fff; font-size: 22px; cursor: pointer; }
+  .heroSound:hover { background: rgba(100,100,100,.7); }
+  .heroSound[hidden] { display: none; }
+  .chip { position: absolute; right: 26px; bottom: 34px; z-index: 2; background: rgba(25,25,25,.78); border-radius: 12px;
+    padding: 11px 18px; font-size: 17px; font-weight: 600; }
+  .row { padding: 6px 2.5vw 22px; }
+  .row h2 { font-size: 26px; font-weight: 700; margin: 8px 0 12px; }
+  .rowWrap { position: relative; }
+  .card { width: clamp(230px, 23.5vw, 470px); border-radius: 9px; }
+  .card .topBadge { position: absolute; left: 0; top: 0; background: #e50914; color: #fff; font-weight: 900; font-size: 24px;
+    line-height: .95; padding: 4px 7px 6px; border-radius: 0 0 5px 0; text-align: center; }
+  .card .topBadge small { display: block; font-size: 9px; letter-spacing: 1px; }
+  .card .ttl { position: absolute; left: 6%; top: 46%; transform: translateY(-50%); max-width: 62%; font-size: clamp(22px, 2.2vw, 38px);
+    font-weight: 700; line-height: 1.05; color: #fff; text-shadow: 0 2px 14px #000, 0 0 3px #000;
+    font-family: Georgia, 'Songti SC', 'STSong', serif; }
+  .card .ttl small { display: block; font: 500 14px system-ui, sans-serif; color: #ddd; margin-top: 6px; }
+  .card .badges { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); display: flex; white-space: nowrap; z-index: 1; }
+  .card .badges b { font-size: 15px; font-weight: 700; padding: 5px 11px; }
+  .card .badges .r { background: #e50914; color: #fff; border-radius: 4px 0 0 0; }
+  .card .badges .w { background: #fff; color: #111; border-radius: 0 4px 0 0; }
+  .card .badges b:only-child { border-radius: 4px 4px 0 0; }
+  .card .badges .stars { color: #ffd76a; letter-spacing: 1px; }
+  .card.mode { background: radial-gradient(circle at 70% 40%, #33333d, #18181d); justify-content: flex-end; padding-right: 6%; }
+  .card.mode img { height: 96%; }
+  .card.mode.on { box-shadow: inset 0 0 0 3px #e50914; }
+  .card .bar { bottom: 0; height: 5px; z-index: 2; }
+  .card.cont .badges { bottom: 5px; }
+  .chev { position: absolute; top: 0; bottom: 8px; width: 2.3vw; min-width: 34px; z-index: 3; border: 0; background: rgba(20,20,20,.6);
+    color: #fff; font-size: 40px; cursor: pointer; opacity: 0; transition: opacity .2s; }
+  .chev.r { right: -2.5vw; border-radius: 9px 0 0 9px; } .chev.l { left: -2.5vw; border-radius: 0 9px 9px 0; }
+  .row:hover .chev:not([hidden]) { opacity: 1; }
+  .chev[hidden] { display: none; }
+  /* profile picker */
+  #profiles { --red: #d8342a; position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: radial-gradient(ellipse 120% 80% at 50% -10%, #4b1517 0%, #210909 45%, #080303 100%); }
+  #profiles[hidden] { display: none; }
+  #profiles .brand { position: absolute; left: 4vw; top: 30px; font-size: 32px; }
+  #profiles h1 { font-size: clamp(32px, 4vw, 60px); font-weight: 700; margin: 0 0 40px; }
+  .plist { display: flex; gap: 2.4vw; flex-wrap: wrap; justify-content: center; }
+  .prof { width: 150px; display: flex; flex-direction: column; align-items: center; gap: 16px; cursor: pointer; color: #aaa;
+    background: none; border: 0; font: inherit; font-size: 22px; font-weight: 500; }
+  .prof .pic { width: 146px; height: 146px; border-radius: 14px; outline: 3px solid transparent; outline-offset: 0; transition: outline-color .15s, transform .15s; }
+  .prof:hover, .prof:focus-visible { color: #fff; outline: none; }
+  .prof:hover .pic, .prof:focus-visible .pic { outline-color: #fff; transform: scale(1.04); }
+  .prof .name { max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .prof.add .pic { background: #2b2121; place-items: center; font-size: 76px; font-weight: 200; color: #ddd; }
+  .prof .x { position: absolute; inset: 0; background: #000a; display: grid; place-items: center; font-size: 44px; color: #fff; }
+  .manageBtn { margin-top: 70px; font: inherit; font-size: 22px; font-weight: 600; color: #fff; background: #000;
+    border: 1.5px solid #777; border-radius: 40px; padding: 15px 34px; cursor: pointer; display: inline-flex; gap: 12px; align-items: center; }
+  .manageBtn:hover { border-color: #fff; }
+  @media (max-width: 760px) {
+    .nav a.tab { display: none; } .chip { display: none; }
+    .hero h1, html[lang=en] .hero h1 { font-size: 40px; } .btn { font-size: 18px; padding: 10px 24px; }
+    .prof { width: 110px; } .prof .pic { width: 104px; height: 104px; }
+  }
   @media (max-width: 760px) {
     .nav a, .brand small { display: none; }
     .who { font-size: 0; }
@@ -183,19 +267,27 @@
 
 <button id="homeBtn" data-i="home_btn" data-it="t_home"></button>
 
+<div id="profiles">
+  <span class="brand"><span data-i="brand"></span></span>
+  <h1 data-i="who_playing"></h1>
+  <div class="plist" id="plist"></div>
+  <button class="manageBtn" id="manageBtn"></button>
+</div>
+
 <div id="home">
-  <nav class="nav">
-    <span class="brand"><span data-i="brand"></span><small data-i="brand_sub"></small></span>
-    <a href="#rowPoses" data-i="nav_practice"></a>
-    <a href="#rowModes" data-i="nav_how"></a>
+  <nav class="nav" id="nav">
+    <span class="brand"><span data-i="brand"></span></span>
+    <a class="tab on" href="#top" data-i="nav_home"></a>
+    <a class="tab" href="#rowPoses" data-i="nav_practice"></a>
+    <a class="tab" href="#rowModes" data-i="nav_how"></a>
+    <a class="tab" href="#rowCont" data-i="nav_cont"></a>
     <span class="spacer"></span>
     <button id="langBtn" class="langSwitch" title="English / 中文"></button>
-    <span class="who"><span data-i="who"></span>
-      <span class="avatar" id="avGrandma" style="background:#2f6fb0" data-it="t_grandma" data-i="av_grandma"></span>
-      <span class="avatar" id="avMaggie" style="background:#c0392b" data-it="t_maggie" data-i="av_maggie"></span>
-    </span>
+    <button class="navProfile" id="navProfile" data-it="t_switch"><span class="pic" id="navPic"></span><span class="caret"></span></button>
   </nav>
-  <section class="hero">
+  <section class="hero" id="top">
+    <video id="heroVid" muted playsinline preload="auto"></video>
+    <button class="heroSound" id="heroSound" hidden></button>
     <div class="info">
       <h1 data-i="hero_title"></h1>
       <div class="meta"><span data-i="hero_film"></span><span class="tag">46:20–48:40</span>
@@ -203,10 +295,11 @@
       <p data-i="hero_p"></p>
       <button class="btn play" id="heroPlay" data-i="hero_play"></button><button class="btn more" id="heroPractice" data-i="hero_practice"></button>
     </div>
+    <div class="chip" data-i="hero_chip"></div>
   </section>
-  <section class="row" id="rowPoses"><h2 data-i="row_poses"></h2><div class="cards" id="poseCards"></div></section>
-  <section class="row" id="rowModes"><h2 data-i="row_modes"></h2><div class="cards" id="modeCards"></div></section>
-  <section class="row"><h2 data-i="row_cont"></h2><div class="cards" id="contCards"></div></section>
+  <section class="row" id="rowPoses"><h2 data-i="row_poses"></h2><div class="rowWrap"><div class="cards" id="poseCards"></div></div></section>
+  <section class="row" id="rowModes"><h2 data-i="row_modes"></h2><div class="rowWrap"><div class="cards" id="modeCards"></div></div></section>
+  <section class="row" id="rowCont"><h2 id="rowContH"></h2><div class="rowWrap"><div class="cards" id="contCards"></div></div></section>
   <div class="note" data-i="note"></div>
 </div>
 
@@ -221,7 +314,7 @@ const L = {
     av_grandma: '奶', av_maggie: '我', t_grandma: '奶奶 · 半身', t_maggie: '我', lang_btn: 'English',
     hero_title: '打虎上山', hero_film: '智取威虎山 · 1970', hero_poses: '5 个亮相',
     hero_p: '看到轮廓就跟着亮相。<br>摆稳了，锣鼓「仓」就会亮起来。',
-    hero_play: '▶ 播放', hero_practice: '练习',
+    hero_play: '▶ 播放', hero_practice: 'ⓘ 练习',
     row_poses: '练习亮相 <small>电影会停下来等你</small>', row_modes: '怎么玩 <small>选择动作范围</small>',
     row_cont: '继续观看 <small>从上次的地方接着看</small>',
     note: '摄像头画面只留在这台电脑上，不会上传。影片仅供私人使用。<br>游戏中：H 控制面板 · P 练习 · N 下一个亮相 · S 声音 · F 全屏 · Esc 回首页',
@@ -243,6 +336,10 @@ const L = {
     btn_play: '⏯ 播放/暂停', btn_next: '下一个亮相 ▶', btn_gong: '试锣 仓', btn_fs: '⛶ 全屏', btn_reset: '清空星星',
     film_file: '影片文件：', keys: '按键：N / → 下一个亮相 · P 练习 · G 试锣 · 空格 播放/暂停 · S 声音 · M 模式 · L 语言 · F 全屏 · H 隐藏 · Esc 首页',
     hint: '按 <b>H</b> 打开控制面板 · <b>F</b> 全屏 · <b>P</b> 练习 · <b>N</b> 下一个亮相 · <b>Esc</b> 回首页',
+    who_playing: '谁来玩？', manage: '✎ 管理玩家', done: '完成', add_prof: '添加玩家', prof_ask: '新玩家的名字：',
+    prof_del: n => `删除「${n}」？`, prof_grandma: '奶奶', prof_maggie: 'Maggie', nav_home: '首页', nav_cont: '继续',
+    row_cont_for: n => `${n}，接着玩`, b_new: '新', b_practice: '去练习', b_choose: '选这个', b_sel: '✓ 已选', b_cont: '接着玩',
+    b_pose: '亮相', hero_chip: '🥁 想跟着锣鼓亮个相的时候', t_switch: '换玩家', t_sound: '预告声音',
     home_btn: '⌂ 首页', t_home: '首页 (Esc)', t_controls: '控制面板 (H)', title: '看得见的锣鼓',
   },
   en: {
@@ -250,7 +347,7 @@ const L = {
     av_grandma: 'G', av_maggie: 'M', t_grandma: 'Grandma · half body', t_maggie: 'Maggie', lang_btn: '中文',
     hero_title: 'Up Tiger Mountain', hero_film: 'Taking Tiger Mountain by Strategy · 1970', hero_poses: '5 poses',
     hero_p: 'Copy each pose when its outline appears.<br>Hold it, and the gong 仓 glows.',
-    hero_play: '▶ Play', hero_practice: 'Practice',
+    hero_play: '▶ Play', hero_practice: 'ⓘ Practice',
     row_poses: 'Practice a pose <small>the film waits for you</small>', row_modes: 'How you play <small>choose how much of you counts</small>',
     row_cont: 'Continue the scene <small>pick up where you left off</small>',
     note: 'The camera picture stays on this computer: nothing is uploaded. The film is for private use only.<br>In the game: H controls · P practice · N next pose · S sound · F full screen · Esc home',
@@ -272,6 +369,10 @@ const L = {
     btn_play: '⏯ Play/Pause', btn_next: 'Next pose ▶', btn_gong: 'Test gong 仓', btn_fs: '⛶ Full screen', btn_reset: 'Reset stars',
     film_file: 'Film file:', keys: 'Keys: N / → next pose · P practice · G gong · Space play/pause · S sound · M mode · L language · F full screen · H hide · Esc home',
     hint: 'Press <b>H</b> for controls · <b>F</b> full screen · <b>P</b> practice · <b>N</b> next pose · <b>Esc</b> home',
+    who_playing: "Who's playing?", manage: '✎ Manage Profiles', done: 'Done', add_prof: 'Add Profile', prof_ask: "New player's name:",
+    prof_del: n => `Delete "${n}"?`, prof_grandma: 'Grandma', prof_maggie: 'Maggie', nav_home: 'Home', nav_cont: 'Continue',
+    row_cont_for: n => `Continue Playing for ${n}`, b_new: 'New', b_practice: 'Practice Now', b_choose: 'Choose', b_sel: '✓ Selected', b_cont: 'Play On',
+    b_pose: 'POSE', hero_chip: '🥁 When you want to strike a pose to the gong', t_switch: 'Switch player', t_sound: 'Preview sound',
     home_btn: '⌂ Home', t_home: 'Home (Esc)', t_controls: 'Controls (H)', title: 'Rhythm You Can See',
   },
 };
@@ -310,7 +411,7 @@ addEventListener('resize', fit); fit();
 
 // ---------------- film ----------------
 function setFilm(src) {
-  film.src = src; S.filmOK = false;
+  film.src = src; S.filmOK = false; setHeroVid(src);
   film.addEventListener('loadedmetadata', () => {
     S.filmOK = true; $('placeholder').hidden = true;
     film.currentTime = S.practice ? practicePose().time : D.film.start;
@@ -613,44 +714,131 @@ addEventListener('keydown', e => {
 });
 
 // ---------------- home screen ----------------
-let camStarted = false, player = 'maggie';
-const poseStars = (id, mode) => { const v = S.results[id + '|' + mode]; const n = v ? Math.round(3 * v) : 0; return '★'.repeat(n) + '☆'.repeat(3 - n); };
-function card(cls, html, bg, onClick, label) {
+let camStarted = false;
+// ----- profiles (stored on this computer only) -----
+const PCOL = ['#3d7fe0', '#3fae74', '#d23a2e', '#8e5bd6', '#e08a2e'];
+const esc = x => String(x).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+function loadProfiles() {
+  try { const p = JSON.parse(localStorage.getItem('kanxi_profiles')); if (Array.isArray(p) && p.length) return p; } catch (e) {}
+  return [{ id: 'grandma', mode: 'seated', c: 0 }, { id: 'maggie', c: 1 }];
+}
+let PROFILES = loadProfiles(), player = PROFILES[1] || PROFILES[0], managing = false;
+const saveProfiles = () => localStorage.setItem('kanxi_profiles', JSON.stringify(PROFILES));
+const profName = p => p.name || t('prof_' + p.id);
+const profPic = (p, extra = '') => `<span class="pic" style="background:${PCOL[p.c % 5]}"><img src="avatars/avatar_${p.c % 5 + 1}.png" alt="">${extra}</span>`;
+function renderProfiles() {
+  const pl = $('plist'); pl.innerHTML = '';
+  PROFILES.forEach(p => {
+    const b = document.createElement('button'); b.className = 'prof';
+    b.innerHTML = profPic(p, managing && !p.id ? '<span class="x">✕</span>' : '') + `<span class="name">${esc(profName(p))}</span>`;
+    b.onclick = () => {
+      if (managing) { if (!p.id && confirm(t('prof_del')(profName(p)))) { PROFILES = PROFILES.filter(q => q !== p); saveProfiles(); renderProfiles(); } return; }
+      chooseProfile(p);
+    };
+    pl.append(b);
+  });
+  if (PROFILES.length < 5 && !managing) {
+    const a = document.createElement('button'); a.className = 'prof add';
+    a.innerHTML = `<span class="pic">+</span><span class="name">${t('add_prof')}</span>`;
+    a.onclick = () => {
+      const n = (prompt(t('prof_ask')) || '').trim().slice(0, 24); if (!n) return;
+      const used = PROFILES.map(q => q.c); let c = 0; while (used.includes(c) && c < 4) c++;
+      PROFILES.push({ name: n, c }); saveProfiles(); renderProfiles();
+    };
+    pl.append(a);
+  }
+  $('manageBtn').textContent = managing ? t('done') : t('manage');
+}
+$('manageBtn').onclick = () => { managing = !managing; renderProfiles(); };
+function showProfiles() { managing = false; renderProfiles(); $('profiles').hidden = false; }
+function chooseProfile(p) {
+  player = p; if (p.mode) setMode(p.mode);
+  $('profiles').hidden = true; renderHome(); playHeroVid();
+}
+$('navProfile').onclick = showProfiles;
+
+// ----- hero preview: the film plays silently behind the title -----
+const heroVid = $('heroVid');
+function setHeroVid(src) {
+  const heroVid = $('heroVid');
+  heroVid.classList.remove('on'); heroVid.src = src;
+  heroVid.addEventListener('loadedmetadata', () => { heroVid.currentTime = D.film.start + 2; $('heroSound').hidden = false; playHeroVid(); }, { once: true });
+}
+function playHeroVid() { const heroVid = $('heroVid'); if (heroVid.src && S.onHome && $('profiles').hidden) heroVid.play().catch(() => {}); }
+heroVid.addEventListener('playing', () => heroVid.classList.add('on'));
+heroVid.addEventListener('timeupdate', () => { if (heroVid.currentTime > D.film.end || heroVid.currentTime < D.film.start - 1) heroVid.currentTime = D.film.start; });
+heroVid.addEventListener('error', () => { heroVid.classList.remove('on'); $('heroSound').hidden = true; });
+const heroSoundIcon = () => { $('heroSound').textContent = heroVid.muted ? '🔇' : '🔊'; };
+$('heroSound').onclick = () => { heroVid.muted = !heroVid.muted; heroSoundIcon(); };
+
+// ----- browse page -----
+const poseStars = (id, mode) => { const v = S.results[id + '|' + mode]; const n = v ? Math.round(3 * v) : 0; return n ? '★'.repeat(n) + '☆'.repeat(3 - n) : ''; };
+const badges = (r, w) => `<div class="badges">${r ? `<b class="r">${r}</b>` : ''}${w ? `<b class="w">${w}</b>` : ''}</div>`;
+function card(cls, html, bg, onClick, label, tip) {
   const c = document.createElement('div');
   c.className = 'card ' + cls; c.tabIndex = 0; c.setAttribute('role', 'button'); c.setAttribute('aria-label', label);
+  if (tip) c.title = tip;
   if (bg) c.style.backgroundImage = `url(${bg})`;
   c.innerHTML = html; c.onclick = onClick; c.onkeydown = e => { if (e.key === 'Enter') onClick(); };
   return c;
 }
+function addChevrons(row) {
+  const wrap = row.querySelector('.rowWrap'), cards = row.querySelector('.cards');
+  if (!wrap.querySelector('.chev')) {
+    for (const [cl, dir, sym] of [['l', -1, '‹'], ['r', 1, '›']]) {
+      const b = document.createElement('button'); b.className = 'chev ' + cl; b.textContent = sym; b.tabIndex = -1;
+      b.onclick = () => cards.scrollBy({ left: dir * cards.clientWidth * 0.85, behavior: 'smooth' });
+      wrap.append(b);
+    }
+    cards.addEventListener('scroll', () => addChevrons(row));
+  }
+  const more = cards.scrollWidth > cards.clientWidth + 4;
+  wrap.querySelector('.chev.l').hidden = !more || cards.scrollLeft < 4;
+  wrap.querySelector('.chev.r').hidden = !more || cards.scrollLeft + cards.clientWidth >= cards.scrollWidth - 4;
+}
 function renderHome() {
   const mode = S.mode;
   $('heroMode').textContent = modeName(mode);
-  $('avGrandma').classList.toggle('on', player === 'grandma');
-  $('avMaggie').classList.toggle('on', player === 'maggie');
+  $('navPic').outerHTML = profPic(player).replace('class="pic"', 'class="pic" id="navPic"');
+  heroSoundIcon();
   const pc = $('poseCards'); pc.innerHTML = '';
-  D.poses.forEach((p, i) => pc.append(card('', `<span class="num">${i + 1}</span>
-      <img class="ol" src="${outlineSrc(p, mode)}" alt="">
-      <div class="cap"><b>${i + 1} · ${t('pose_names')[i]}</b>${hintOf(p, mode)}<br><span class="stars">${poseStars(p.id, mode)}</span></div>`,
-    `${IMG}/${p.id}.jpg`, () => startGame({ practice: true, index: i }), `${t('nav_practice')} ${i + 1}`)));
+  D.poses.forEach((p, i) => {
+    const st = poseStars(p.id, mode);
+    pc.append(card('', `<span class="topBadge"><small>${t('b_pose')}</small>${i + 1}</span>
+      <div class="ttl">${t('pose_names')[i]}</div>
+      ${badges(st ? `<span class="stars">${st}</span>` : t('b_new'), t('b_practice'))}`,
+      `${IMG}/${p.id}.jpg`, () => startGame({ practice: true, index: i }), `${t('nav_practice')} ${i + 1}: ${hintOf(p, mode)}`, hintOf(p, mode)));
+  });
   const mc = $('modeCards'); mc.innerHTML = '';
   for (const [m, title, sub] of [['seated', t('half'), t('half_sub')], ['standing', t('full'), t('full_sub')]])
     mc.append(card('mode' + (m === mode ? ' on' : ''), `<img src="outlines/pose_05_liangxiang_${m}.png" alt="">
-        <div class="cap"><b>${title}</b>${sub}${m === mode ? t('selected') : ''}</div>`, null,
-      () => { setMode(m); renderHome(); }, title));
+        <div class="ttl">${title}<small>${sub}</small></div>${badges(m === mode ? t('b_sel') : '', m === mode ? '' : t('b_choose'))}`, null,
+      () => { setMode(m); player.mode = m; saveProfiles(); renderHome(); }, title));
+  $('rowContH').textContent = t('row_cont_for')(profName(player));
   const cc = $('contCards'); cc.innerHTML = '';
   const ft = S.filmOK ? film.currentTime : D.film.start;
   const pct = Math.max(0, Math.min(100, 100 * (ft - D.film.start) / (D.film.end - D.film.start)));
-  cc.append(card('', `<div class="cap"><b>${t('full_scene')}</b>${t('watched')(Math.round(pct))}</div><div class="bar"><i style="width:${pct}%"></i></div>`,
+  cc.append(card('cont', `<div class="ttl">${t('hero_title')}<small>${t('watched')(Math.round(pct))}</small></div>
+      ${badges('', t('b_cont'))}<div class="bar"><i style="width:${pct}%"></i></div>`,
     `${IMG}/pose_01_arms_open.jpg`, () => startGame({ practice: false, resume: true }), t('full_scene')));
+  document.querySelectorAll('#home .row').forEach(addChevrons);
 }
+addEventListener('resize', () => { if (S.onHome) document.querySelectorAll('#home .row').forEach(addChevrons); });
+// nav tabs follow the scroll position
+const tabs = [...document.querySelectorAll('.nav a.tab')];
+$('home').addEventListener('scroll', () => {
+  const y = $('home').scrollTop + 140; let on = tabs[0];
+  for (const a of tabs) { const sec = document.querySelector(a.getAttribute('href')); if (sec && sec.offsetTop <= y) on = a; }
+  tabs.forEach(a => a.classList.toggle('on', a === on));
+});
 function showHome() {
   if (S.filmOK && !film.paused) film.pause();
   if (document.fullscreenElement) document.exitFullscreen();
   $('panel').classList.add('hidden');
-  renderHome(); $('home').hidden = false; S.onHome = true;
+  renderHome(); $('home').hidden = false; S.onHome = true; playHeroVid();
 }
 function startGame({ practice = false, index = 0, resume = false } = {}) {
-  $('home').hidden = true; S.onHome = false;
+  $('home').hidden = true; S.onHome = false; heroVid.pause();
   $('panel').classList.add('hidden');
   $('hint').hidden = false; setTimeout(() => $('hint').hidden = true, 6000);
   S.practiceIndex = index; $('practicePose').value = index;
@@ -663,12 +851,10 @@ function startGame({ practice = false, index = 0, resume = false } = {}) {
 }
 $('heroPlay').onclick = () => startGame({ practice: false });
 $('heroPractice').onclick = () => startGame({ practice: true, index: 0 });
-$('avGrandma').onclick = () => { player = 'grandma'; setMode('seated'); renderHome(); };
-$('avMaggie').onclick = () => { player = 'maggie'; renderHome(); };
 $('homeBtn').onclick = showHome;
-function refreshLangDependent() { fillPoseOptions(); if (S.onHome) renderHome(); }
+function refreshLangDependent() { fillPoseOptions(); if (S.onHome) renderHome(); if (!$('profiles').hidden) renderProfiles(); }
 $('langBtn').onclick = $('langBtn2').onclick = () => setLang(LANG === 'en' ? 'zh' : 'en');
-S.onHome = true; applyLang(); renderHome();
+S.onHome = true; applyLang(); renderHome(); showProfiles();
 requestAnimationFrame(frame);
 window.KANXI_STATE = S;   // for debugging in the console
 window.KANXI_TEST = { features, score, poseScore: (lm, id, mode) => { const f = features(lm); return f ? score(f, D.targets[id][mode], mode) : 0; } };
