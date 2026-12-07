@@ -32,8 +32,6 @@
   #placeholder[hidden] { display: none; }
   #outline { left: 415px; top: 0; width: 450px; height: 600px; opacity: 0;
     filter: drop-shadow(0 0 6px rgba(255,255,255,.55)) drop-shadow(0 0 16px rgba(120,220,255,.35)); }
-  #labelStrip { left: 240px; top: 0; width: 800px; height: 40px; background: rgba(0,0,0,.55);
-    font-size: 26px; line-height: 40px; text-align: center; opacity: 0; white-space: nowrap; overflow: hidden; }
   #captionBand { left: 0; bottom: 0; width: 1280px; height: 120px; background: rgba(0,0,0,.9); }
   #lyric { left: 260px; width: 760px; bottom: 26px; font-size: 32px; line-height: 1.35;
     text-align: center; white-space: pre-line; }
@@ -140,7 +138,6 @@
   .card .bar i { display: block; height: 100%; background: var(--red); }
   .note { color: #777; font-size: 13px; padding: 10px 4vw 40px; line-height: 1.6; }
   html[lang=en] .hero h1 { font-size: 52px; letter-spacing: 1px; }
-  html[lang=en] #labelStrip { font-size: 20px; }
   .langSwitch { font: inherit; font-size: 13px; font-weight: 600; background: transparent; color: #ddd;
     border: 1px solid #777; border-radius: 4px; padding: 4px 10px; cursor: pointer; white-space: nowrap; }
   .langSwitch:hover { border-color: #fff; color: #fff; }
@@ -313,7 +310,7 @@
   @media (prefers-reduced-motion: reduce) { #result .rc { animation: none; } }
   .wDone .pc img.shot { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; }
   .wDone .pc { width: 190px; }
-  /* giant 5-4-3-2-1 countdown while a pose is held */
+  /* giant 3-2-1 countdown while a pose is held */
   #countdown { position: fixed; inset: 0; z-index: 34; display: flex; flex-direction: column-reverse; align-items: center;
     justify-content: center; pointer-events: none; }
   #countdown b { font: 900 min(46vh, 40vw)/1 var(--font); color: rgba(255,255,255,.72); -webkit-text-stroke: 4px #c8321f;
@@ -592,6 +589,52 @@
   .wDots i.cur, .card .bar i { background: #dcae92; }
   .pic.xr, .av.xr { background: var(--ink) !important; }
   #theatre::after { background: radial-gradient(ellipse at 50% 55%, #fbf4ea 0%, #f1dcc6 50%, #d9a98c 100%); }
+  #enterBtn, #enterBtn:hover, #enterBtn:focus-visible { background: #000; color: #fff; box-shadow: 0 0 0 1px #ffffff66; }
+  #enterBtn:hover, #enterBtn:focus-visible { box-shadow: 0 0 0 2px #fff; outline: none; }
+  #sceneRecap { width: min(1100px, 92vw); max-height: 90vh; overflow: auto; box-sizing: border-box; padding: 24px; text-align: center; color: #fff; background: #160e0c; border: 1px solid #796560; border-radius: 12px; }
+  #sceneRecap::backdrop { background: #000d; }
+  #sceneCards { margin-bottom: 20px; }
+  #profileDialog {
+    width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0;
+    box-sizing: border-box; overflow: auto; padding: clamp(32px, 8vh, 96px) max(6vw, calc((100vw - 880px) / 2));
+    color: var(--pearl); background: radial-gradient(ellipse at 22% 40%, #361914 0%, transparent 55%), var(--ink);
+  }
+  #profileDialog[open] { display: flex; flex-direction: column; justify-content: safe center; }
+  #profileDialog::backdrop { background: var(--ink); }
+  #profileDialog h2 { margin: 0 0 clamp(18px, 3vh, 36px); font: 400 clamp(36px, 5vw, 68px)/1.04 var(--serif); }
+  #profileForm { display: grid; grid-template-columns: 1.3fr 1fr; align-items: center; gap: clamp(24px, 5vw, 72px); }
+  #characterList { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px; }
+  #characterList label { position: relative; cursor: pointer; }
+  #characterList input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; margin: 0; }
+  #characterList img, #profileModes button[data-mode] {
+    box-sizing: border-box; border: 1px solid var(--line); border-radius: 4px; background: #100908; color: var(--pearl);
+  }
+  #characterList img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; }
+  #characterList label:hover img, #profileModes button[data-mode]:hover { border-color: var(--blush); }
+  #characterList input:checked + img { border: 2px solid var(--blush); box-shadow: 0 0 24px #c86a4c33; }
+  #characterList label:has(input:checked)::after {
+    content: '✓'; position: absolute; right: 5px; bottom: 5px; border-radius: 50%; width: 20px; height: 20px;
+    text-align: center; line-height: 20px; background: var(--pearl); color: var(--ink); pointer-events: none;
+  }
+  #profileDialog :focus-visible, #characterList input:focus-visible + img { outline: 2px solid var(--pearl); outline-offset: 3px; }
+  .profileDetails { display: grid; gap: 12px; min-width: 0; }
+  #profileName { box-sizing: border-box; width: 100%; background: #100908; border: 1px solid #856857; border-radius: 4px;
+    color: var(--pearl); padding: 12px 14px; font: inherit; }
+  .profileActions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  #profileDialog .btn { margin: 0; }
+  #profileModes { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; }
+  #profileModes button[data-mode] { cursor: pointer; padding: clamp(12px, 2vw, 24px); font: inherit; }
+  #profileModes img { display: block; width: 100%; height: clamp(100px, 23vh, 200px); object-fit: contain; }
+  #profileModes strong { display: block; margin-top: 8px; font: 400 clamp(24px, 3vw, 40px)/1.1 var(--serif); }
+  #profileModes small { display: block; margin-top: 8px; color: var(--tx); }
+  #profileBack { justify-self: start; }
+  @media (max-width: 650px) {
+    #profileForm { grid-template-columns: 1fr; gap: 18px; }
+    #characterList { width: min(100%, 43vh); justify-self: center; gap: 6px; }
+  }
+  #warmup:has(#wDone:not([hidden])) { overflow-y: auto; justify-content: flex-start; }
+  .liveRoutine #rating, .liveRoutine #gong, .liveRoutine #holo, .liveRoutine #grandma .st { display: none; }
+  #routineScore { font: 400 clamp(24px, 4vw, 46px)/1.15 var(--serif); margin: 12px 0 24px; }
 </style>
 </head>
 <body>
@@ -599,7 +642,6 @@
   <video id="film" class="abs" playsinline preload="auto" muted></video>
   <div id="placeholder" class="abs" hidden><span data-i="ph_title"></span><small data-i="ph_sub"></small><button id="pickFilmBtn" data-i="ph_btn"></button></div>
   <img id="outline" class="abs" alt="">
-  <div id="labelStrip" class="abs"></div>
   <div id="captionBand" class="abs"></div>
   <div id="lyric" class="abs"></div>
   <div id="grandma" class="abs side"></div>
@@ -653,11 +695,34 @@
 <button id="homeBtn" data-i="home_btn" data-it="t_home"></button>
 
 <div id="profiles">
-  <h1 data-i="who_playing"></h1>
+  <h1 id="profileTitle" data-i="add_prof"></h1>
   <div class="plist" id="plist"></div>
+  <dialog id="profileDialog" aria-labelledby="profileStepTitle">
+    <h2 id="profileStepTitle"></h2>
+    <form id="profileForm">
+      <div class="characters" id="characterList" role="radiogroup" aria-labelledby="profileStepTitle"></div>
+      <div class="profileDetails"><label for="profileName" data-i="prof_ask"></label>
+      <input id="profileName" maxlength="24" required pattern=".*\S.*" autocomplete="off">
+      <div class="profileActions"><button class="btn play" type="submit" data-i="next_step"></button>
+        <button class="btn more" type="button" id="cancelProfile" data-i="profile_cancel"></button></div>
+      </div>
+    </form>
+    <div id="profileModes" hidden>
+      <button data-mode="seated"><img src="figures/pose_05_liangxiang_seated.png" alt=""><strong data-i="half"></strong><small data-i="half_sub"></small></button>
+      <button data-mode="standing"><img src="figures/pose_05_liangxiang_standing.png" alt=""><strong data-i="full"></strong><small data-i="full_sub"></small></button>
+      <button class="btn more" type="button" id="profileBack" data-i="back_step"></button>
+    </div>
+  </dialog>
   <button class="manageBtn" id="manageBtn"></button>
 </div>
 
+<dialog id="sceneRecap" aria-labelledby="recapTitle">
+  <h1 id="recapTitle" data-i="scene_recap"></h1>
+  <p id="routineScore" hidden></p>
+  <div class="wDone" id="sceneCards"></div>
+  <button class="btn more" id="recapHome" data-i="w_home"></button>
+  <button class="btn play" id="recapReplay" data-i="scene_replay"></button>
+</dialog>
 <div id="warmup" hidden>
   <div class="wTop"><span class="brand"><span data-i="brand"></span></span>
     <div class="wDots" id="wDots"></div><button class="wSkipAll" id="wSkipAll" data-i="w_skip_all"></button></div>
@@ -691,15 +756,13 @@
 </div>
 <div id="theatre" role="dialog" aria-label="Rhythm You Can See">
   <canvas id="tCanvas" aria-hidden="true"></canvas>
-  <div class="tLabels"><span class="tt">{ 看得见的锣鼓 }</span></div>
-  <div class="tGate" id="tGate"><button id="enterBtn" data-i="enter_btn"></button><p data-i="enter_sub"></p></div>
+  <div class="tGate" id="tGate"><button id="enterBtn" data-i="enter_btn"></button></div>
   <button id="tLang" class="langSwitch"></button>
   <button id="tSkip" data-i="t_skip_in"></button>
 </div>
 <div id="toast" hidden role="status"></div>
 <div id="home">
   <nav class="nav" id="nav">
-    <span class="brand"><span data-i="brand"></span></span>
     <a class="tab on" href="#top" data-i="nav_home"></a>
     <a class="tab" href="#rowPoses" data-i="nav_practice"></a>
     <a class="tab" href="#rowModes" data-i="nav_how"></a>
@@ -714,22 +777,38 @@
     <button class="heroSound" id="heroSound" hidden></button>
     <div class="info">
       <h1 data-i="hero_title"></h1>
-      <div class="meta"><span class="age" data-i="hero_age"></span><span id="heroMode" class="tag"></span></div>
-      <p data-i="hero_p"></p>
       <button class="btn play" id="heroPlay" data-i="hero_play"></button><button class="btn more" id="heroPractice" data-i="hero_practice"></button>
     </div>
   </section>
   <section class="row" id="rowPoses"><h2 data-i="row_poses"></h2><div class="rowWrap"><div class="cards" id="poseCards"></div></div></section>
   <section class="row" id="rowOperas"><h2 data-i="row_operas"></h2><div class="rowWrap"><div class="cards" id="operaCards"></div></div></section>
-  <section class="row" id="rowModes"><h2 data-i="row_modes"></h2><div class="rowWrap"><div class="cards" id="modeCards"></div></div></section>
-  <section class="row" id="rowCont"><h2 id="rowContH"></h2><div class="rowWrap"><div class="cards" id="contCards"></div></div></section>
-  <div class="note" data-i="note"></div>
+  <section class="row" id="rowModes" hidden><h2 data-i="row_modes"></h2><div class="rowWrap"><div class="cards" id="modeCards"></div></div></section>
+  <section class="row" id="rowCont" hidden><h2 id="rowContH"></h2><div class="rowWrap"><div class="cards" id="contCards"></div></div></section>
 </div>
 
 <script src="data.js"></script>
 <script src="dance.js"></script>
 <script type="module">
 const D = window.KANXI;
+const sequences = {};
+for (const mode of ['seated', 'standing']) {
+  const extra = D.extraPoses.filter(p => p.mode === mode);
+  for (const p of extra) D.targets[p.id] = { [mode]: p.target };
+  sequences[mode] = [...D.poses, ...extra].sort((a, b) => a.time - b.time);
+}
+const MOVE_SECONDS = 5;
+const standingById = new Map(sequences.standing.map(p => [p.id, p]));
+sequences.standing = D.standingOrder.map((id, i) => ({
+  ...standingById.get(id), time: D.film.start + i * MOVE_SECONDS
+}));
+const sceneEnd = () => S.mode === 'standing' ? D.film.start + sequences.standing.length * MOVE_SECONDS : D.film.end;
+const liveScene = () => S.mode === 'standing' && !S.practice && !S.onHome;
+const activePoses = () => sequences[S.mode];
+function poseName(index) {
+  const pose = activePoses()[index];
+  return pose.name ? pose.name[LANG] : t('pose_names')[D.poses.findIndex(p => p.id === pose.id)];
+}
+
 
 // ---------------- languages: 中文 / English ----------------
 const L = {
@@ -744,13 +823,13 @@ const L = {
     note: '摄像头画面只留在这台电脑上，不会上传。影片仅供私人使用。<br>游戏中：H 控制面板 · P 练习 · N 下一个亮相 · S 声音 · F 全屏 · Esc 回首页',
     pose_names: ['双臂展开', '执鞭', '勒马', '踢腿', '亮相'],
     half: '半身', full: '全身', half_sub: '坐着或站着 · 手臂和头', full_sub: '全身 · 包括腿和踢腿',
-    selected: ' · ✓ 已选', full_scene: '打虎上山 · 整段', watched: p => `2 分 20 秒 · 已看 ${p}%`,
+    selected: ' · ✓ 已选', full_scene: '打虎上山 · 整段', watched: p => `${S.mode === 'standing' ? '1 分 40 秒' : '2 分 20 秒'} · 已看 ${p}%`,
     grandma: s => `奶奶\n坐姿\n${s}`, maggie: (m, s) => `我\n${m}\n${s}`, mode_text: m => `模式：\n${m}`,
     practice_text: (i, n) => `练习\n亮相 ${i} / ${n}\n摆稳以后\n按 N 下一个 ▶`,
     next_moves: 'NEXT 接下来 ↓', perfect: '完美！', ready: p => `准备…\n${p}%`,
     label: (i, m, h) => `亮相 ${i} · ${m} · ${h}`,
     w_skip_all: '跳过热身 →', w_copy: '照着做', w_you: '你', w_kicker: (i, n) => `热身 · ${i} / ${n}`,
-    w_cam_title: '先看看摄像头', w_cam_sub: '坐好或站好，让头、肩膀和双臂都在画面里。', w_cam_ok: '看到你了！✓',
+    w_cam_title: '先看看摄像头', w_full_camera: '往后站，让头、双臂和双脚都在画面里。', w_cam_sub: '坐好或站好，让头、肩膀和双臂都在画面里。', w_cam_ok: '看到你了！✓',
     w_cam_wait: '还没看到你：往后退一点，让肩膀和手臂入镜。', w_cam_none: '摄像头还没开…',
     w_pose_sub: h => h, w_hold: '摆稳…', w_nice: '漂亮！仓！', w_match: p => `匹配 ${p}%`,
     d_btn: '♪ 跟着跳 30 秒', d_kicker: '跟着跳 · 30 秒', d_title: '卡片滑到框里的时候，摆出那个动作', d_sub: '跟着发光的小人做，像照镜子一样。金色卡片是大动作，分数更高。不想做的动作可以跳过。', d_skip: '跳过这个动作 ⏭', d_skipped: '跳过', d_skipped_n: n => `跳过 ${n} 个`,
@@ -761,7 +840,7 @@ const L = {
     d_nofilm: '还没有载入影片：跟着会动的小人跳。载入影片就能听到音乐。', d_card: '跟着跳', d_card_sub: '30 秒 · 手臂和上半身', d_b: '30 秒',
     d_scene: '▶ 整段亮相',
     w_skip: '跳过这个', w_next: '下一个 ▶', w_start: '开始热身 ▶', w_done_title: n => `${n}，准备好了！`,
-    w_done_sub: '五个亮相都练过了。现在跟着整段唱段一起来。', w_play: '▶ 开始整段', w_home: '去首页',
+    w_done_sub: '热身完成。现在跟着整段唱段一起来。', w_play: '▶ 开始整段', w_home: '去首页', scene_recap: '整段回顾', scene_replay: '再玩一次',
     star_word: ['跳过了', '摆住了', '很好', '完美'], star_legend: '★ 摆住这个亮相 · ★★ 摆得 80% 以上 · ★★★ 摆得 90% 以上',
     res_acc: '准确', res_word: ['再接再厉', '摆住了', '很好！', '完美！'],
     holo_match: p => `匹配 ${p}%`, holo_hold: '摆住…', holo_scene: '整段', holo_pose: (i, n) => `亮相 ${i} · ${n}`,
@@ -782,7 +861,7 @@ const L = {
     btn_play: '⏯ 播放/暂停', btn_next: '下一个亮相 ▶', btn_gong: '试锣 仓', btn_fs: '⛶ 全屏', btn_reset: '清空星星',
     film_file: '影片文件：', keys: '按键：N / → 下一个亮相 · P 练习 · G 试锣 · 空格 播放/暂停 · S 声音 · M 模式 · L 语言 · F 全屏 · H 隐藏 · Esc 首页',
     hint: '按 <b>H</b> 打开控制面板 · <b>F</b> 全屏 · <b>P</b> 练习 · <b>N</b> 下一个亮相 · <b>Esc</b> 回首页',
-    who_playing: '谁来玩？', manage: '✎ 管理玩家', done: '完成', add_prof: '添加玩家', prof_ask: '新玩家的名字：',
+    who_playing: '谁来玩？', manage: '✎ 管理玩家', done: '完成', add_prof: '添加玩家', choose_character: '选择角色', choose_mode: '选择动作模式', next_step: '下一步', back_step: '上一步', character: '角色', profile_cancel: '取消', prof_ask: '新玩家的名字：',
     prof_del: n => `删除「${n}」？`, prof_grandma: '奶奶', prof_maggie: 'Maggie', nav_home: '首页', nav_cont: '继续',
     row_cont_for: n => `${n}，接着玩`, b_new: '新', b_practice: '去练习', b_choose: '选这个', b_sel: '✓ 已选', b_cont: '接着玩',
     b_pose: '亮相', hero_chip: '🥁 想跟着锣鼓亮个相的时候', t_switch: '换玩家', t_sound: '预告声音',
@@ -799,13 +878,13 @@ const L = {
     note: 'The camera picture stays on this computer: nothing is uploaded. The film is for private use only.<br>In the game: H controls · P practice · N next pose · S sound · F full screen · Esc home',
     pose_names: ['Arms open', 'Whip out', 'Rein pull', 'High kick', 'Liangxiang'],
     half: 'Half body', full: 'Full body', half_sub: 'sitting or standing · arms and head', full_sub: 'whole body · legs and kicks',
-    selected: ' · ✓ selected', full_scene: 'Up Tiger Mountain · full scene', watched: p => `2 min 20 s · ${p}% watched`,
+    selected: ' · ✓ selected', full_scene: 'Up Tiger Mountain · full scene', watched: p => `${S.mode === 'standing' ? '1 min 40 s' : '2 min 20 s'} · ${p}% watched`,
     grandma: s => `Grandma\nseated\n${s}`, maggie: (m, s) => `Maggie\n${m.toLowerCase()}\n${s}`, mode_text: m => `Mode:\n${m}`,
     practice_text: (i, n) => `PRACTICE\nPose ${i} / ${n}\nhold it, then\nNext pose ▶ (N)`,
     next_moves: 'NEXT MOVES ↓', perfect: 'PERFECT!', ready: p => `READY…\n${p}%`,
     label: (i, m, h) => `Pose ${i} · ${m} · ${h}`,
     w_skip_all: 'Skip warm-up →', w_copy: 'Copy this', w_you: 'You', w_kicker: (i, n) => `Warm-up · ${i} of ${n}`,
-    w_cam_title: "Let's check your camera", w_cam_sub: 'Sit or stand so your head, shoulders and both arms are in the picture.', w_cam_ok: 'We can see you! ✓',
+    w_cam_title: "Let's check your camera", w_full_camera: 'Step back until your head, arms, and feet are all in the picture.', w_cam_sub: 'Sit or stand so your head, shoulders and both arms are in the picture.', w_cam_ok: 'We can see you! ✓',
     w_cam_wait: "Can't see you yet: move back so your shoulders and arms are in the picture.", w_cam_none: 'Starting the camera…',
     w_pose_sub: h => h, w_hold: 'Hold it…', w_nice: 'Nice! 仓!', w_match: p => `Match ${p}%`,
     d_btn: '♪ Dance 30 s', d_kicker: 'Dance along · 30 seconds', d_title: 'Hit each pose as its card reaches the box', d_sub: 'Copy the glowing dancer like a mirror. Gold cards are big moves worth more. Skip any move you don’t want to do.', d_skip: 'Skip this move ⏭', d_skipped: 'SKIPPED', d_skipped_n: n => `${n} skipped`,
@@ -816,7 +895,7 @@ const L = {
     d_nofilm: 'No film loaded: follow the moving figure. Load the film to hear the music.', d_card: 'Dance Along', d_card_sub: '30 seconds · arms and upper body', d_b: '30 s',
     d_scene: '▶ Pose scene',
     w_skip: 'Skip this pose', w_next: 'Next ▶', w_start: 'Start warm-up ▶', w_done_title: n => `You're ready, ${n}!`,
-    w_done_sub: "You've tried all five poses. Now do them with the whole scene.", w_play: '▶ Play the scene', w_home: 'Go to home',
+    w_done_sub: "Your warm-up is complete. Now do them with the whole scene.", w_play: '▶ Play the scene', w_home: 'Go to home', scene_recap: 'Your scene recap', scene_replay: 'Play again',
     star_word: ['Skipped', 'Held it', 'Great', 'Perfect'], star_legend: '★ held the pose · ★★ held it at 80%+ · ★★★ held it at 90%+',
     res_acc: 'accurate', res_word: ['Keep going', 'Held it!', 'Great!', 'Perfect!'],
     holo_match: p => `Match ${p}%`, holo_hold: 'Hold it…', holo_scene: 'Scene', holo_pose: (i, n) => `Pose ${i} · ${n}`,
@@ -837,7 +916,7 @@ const L = {
     btn_play: '⏯ Play/Pause', btn_next: 'Next pose ▶', btn_gong: 'Test gong 仓', btn_fs: '⛶ Full screen', btn_reset: 'Reset stars',
     film_file: 'Film file:', keys: 'Keys: N / → next pose · P practice · G gong · Space play/pause · S sound · M mode · L language · F full screen · H hide · Esc home',
     hint: 'Press <b>H</b> for controls · <b>F</b> full screen · <b>P</b> practice · <b>N</b> next pose · <b>Esc</b> home',
-    who_playing: "Who's playing?", manage: '✎ Manage Profiles', done: 'Done', add_prof: 'Add Profile', prof_ask: "New player's name:",
+    who_playing: "Who's playing?", manage: '✎ Manage Profiles', done: 'Done', add_prof: 'Add Profile', choose_character: "Choose your character", choose_mode: "Choose how you’ll play", next_step: "Next", back_step: "Back", character: "Character", profile_cancel: "Cancel", prof_ask: "New player's name:",
     prof_del: n => `Delete "${n}"?`, prof_grandma: 'Grandma', prof_maggie: 'Maggie', nav_home: 'Home', nav_cont: 'Continue',
     row_cont_for: n => `Continue Playing for ${n}`, b_new: 'New', b_practice: 'Practice Now', b_choose: 'Choose', b_sel: '✓ Selected', b_cont: 'Play On',
     b_pose: 'POSE', hero_chip: '🥁 When you want to strike a pose to the gong', t_switch: 'Switch player', t_sound: 'Preview sound',
@@ -866,6 +945,7 @@ const S = {
   mode: 'seated', practice: false, practiceIndex: 0, threshold: 0.7, demo: false, selfview: true,
   outlineEnv: 0, gongEnv: 0, testGongUntil: -1,
   holdStart: null, matchUntil: -1, curPose: null, best: 0, score: 0, tracking: false,
+  sceneShots: {},
   results: {},            // `${pose_id}|${mode}` -> best score
   filmOK: false, landmarker: null, lastVideoTime: -1, lm: null,
 };
@@ -901,16 +981,17 @@ function clipTime() {
 }
 
 // ---------------- poses / lookup (same rules as pose_lookup) ----------------
-const outlineSrc = (p, mode) => `figures/${p.id}_${mode}.png`;   // bold glowing versions of outlines/
+const outlineSrc = (p, mode) => p.figure || `figures/${p.id}_${mode}.png`;   // bold glowing versions of outlines/
 function currentPose(t = clipTime()) {
-  return D.poses.find(p => t >= p.time - D.outlineBefore && t <= p.time + D.outlineAfter) || null;
+  if (liveScene()) return activePoses()[Math.floor((t - D.film.start) / MOVE_SECONDS)] || null;
+  return activePoses().find(p => t >= p.time - D.outlineBefore && t <= p.time + D.outlineAfter) || null;
 }
 function nextPoses(n = 3, t = clipTime()) {
-  const ahead = D.poses.filter(p => p.time > t).map(p => p.id);
-  for (const p of D.poses) { if (ahead.length >= n) break; ahead.push(p.id); }
+  const ahead = activePoses().filter(p => p.time > t).map(p => p.id);
+  for (const p of activePoses()) { if (ahead.length >= n) break; ahead.push(p.id); }
   return ahead.slice(0, n);
 }
-function practicePose() { return D.poses[S.practiceIndex]; }
+function practicePose() { return activePoses()[S.practiceIndex]; }
 function lyricLine(t = clipTime()) {
   const i = D.lyrics.findIndex(l => t >= l.start && t < l.end);
   if (i < 0) return '';
@@ -979,10 +1060,11 @@ function scoreOne(f, tg, mode) {
   let num = 0, den = 0;
   for (const k in tg) {
     if (mode === 'seated' && !UPPER.includes(k)) continue;
-    den += WEIGHT[k];
+    const weight = mode === 'standing' && /^(knee|ankle)/.test(k) ? 1.5 : WEIGHT[k];
+    den += weight;
     if (k in f) {
       const err = Math.abs(f[k] - tg[k]) / SCALE[k];
-      num += WEIGHT[k] * (err <= EASY ? 1 : Math.max(0, 1 - (err - EASY) / (1 - EASY)));
+      num += weight * (err <= EASY ? 1 : Math.max(0, 1 - (err - EASY) / (1 - EASY)));
     }
   }
   return den ? num / den : 0;
@@ -1034,9 +1116,9 @@ function trackAttempt(att, sc, now) {
 function showResult(att) {
   if (!att) { $('result').hidden = true; return; }
   if (att.stars > 0) { att.stars = heldStars(att.best); award(att.id, S.mode, att.best); }   // held it: stars come only from the % shown
-  const i = D.poses.findIndex(p => p.id === att.id);
-  $('rcImg').src = att.shot || outlineSrc(D.poses[i], S.mode);
-  $('rcPose').textContent = `${i + 1} · ${t('pose_names')[i]}`;
+  const i = activePoses().findIndex(p => p.id === att.id);
+  $('rcImg').src = att.shot || outlineSrc(activePoses()[i], S.mode);
+  $('rcPose').textContent = `${i + 1} · ${poseName(i)}`;
   $('rcPct').innerHTML = `${Math.round(100 * att.best)}%<i>${t('res_acc')}</i>`;
   $('rcStars').textContent = starStr(att.stars);
   $('rcWord').textContent = t('res_word')[att.stars];
@@ -1045,8 +1127,8 @@ function showResult(att) {
 const starStr = n => '★'.repeat(n) + '☆'.repeat(3 - n);
 const poseStarCount = (id, mode) => S.results[id + '|' + mode] || 0;
 function stars(mode) {   // total for the side column, e.g. "★ 7 / 15"
-  const got = D.poses.reduce((a, p) => a + poseStarCount(p.id, mode), 0);
-  return `★ ${got} / ${3 * D.poses.length}`;
+  const got = activePoses().reduce((a, p) => a + poseStarCount(p.id, mode), 0);
+  return `★ ${got} / ${3 * activePoses().length}`;
 }
 function tickMatch(now) {
   const cur = currentPose(), mode = S.mode;
@@ -1058,11 +1140,11 @@ function tickMatch(now) {
   if (pid !== S.curPose) { S.curPose = pid; S.best = 0; S.holdStart = null; }
   if (S.demo) {   // DEMO: pretend a match during the 0.5 s after each pose time
     const t = clipTime();
-    if (D.poses.some(p => t - p.time >= 0 && t - p.time <= 0.5)) S.matchUntil = now + 0.05;
+    if (activePoses().some(p => t - p.time >= 0 && t - p.time <= 0.5)) S.matchUntil = now + 0.05;
   } else if (pid && sc >= S.threshold) {
     if (S.holdStart === null) { S.holdStart = now; S.holdMin = sc; }
     S.holdMin = Math.min(S.holdMin, sc);
-    if (now - S.holdStart >= HOLD) { S.matchUntil = now + MATCH_ON; award(pid, mode, S.holdMin); }
+    if (now - S.holdStart >= (mode === 'standing' ? 0.85 : HOLD)) { S.matchUntil = now + MATCH_ON; award(pid, mode, S.holdMin); }
   } else S.holdStart = null;
   S.score = sc;
   return now < S.matchUntil ? 1 : 0;
@@ -1165,7 +1247,7 @@ function drawSkeleton() {
 // ---------------- envelopes (never flash: WCAG 2.3.1) ----------------
 // outline: rise 0.3 s, fall 0.6 s · gong: rise >= 0.35 s, fall >= 1 s
 const htmlCache = {};
-const CD = 5;   // seconds of countdown each pose stays on screen
+const CD = 3;   // seconds of countdown each pose stays on screen
 function renderCountdown() {
   const c = S.cd;
   // in the warm-up and the dance, the message goes in a pill on your camera panel, clear of the title
@@ -1184,6 +1266,21 @@ const approach = (v, target, up, down, dt) =>
 
 // ---------------- main loop ----------------
 let last = performance.now();
+function recordLiveMove() {
+  const pose = currentPose();
+  if (!pose) return;
+  const t = film.currentTime;
+  const attempt = S.sceneShots[pose.id] ||= { mode: 'standing', best: 0, stars: 0, integral: 0, lastTime: pose.time };
+  const elapsed = Math.max(0, Math.min(0.2, t - attempt.lastTime));
+  attempt.lastTime = t;
+  if (!elapsed) return;
+  const f = S.lm && features(S.lm);
+  S.tracking = !!f;
+  const accuracy = f ? score(f, D.targets[pose.id].standing, 'standing') : 0;
+  attempt.integral = Math.min(MOVE_SECONDS, attempt.integral + elapsed * accuracy);
+  attempt.best = attempt.integral / MOVE_SECONDS;
+  attempt.stars = attempt.best >= S.threshold ? heldStars(attempt.best) : 0;
+}
 function frame(nowMs) {
   const dt = Math.min(0.1, (nowMs - last) / 1000); last = nowMs;
   const now = nowMs / 1000;
@@ -1194,44 +1291,48 @@ function frame(nowMs) {
       const pt = practicePose().time;
       if (!film.paused) film.pause();
       if (Math.abs(film.currentTime - pt) > 0.05 && !film.seeking) film.currentTime = pt;
-    } else if (film.currentTime >= D.film.end || film.currentTime < D.film.start - 1) {
+    } else if (!S.onHome && film.currentTime >= sceneEnd()) {
+      finishScene();
+    } else if (film.currentTime < D.film.start - 1) {
       film.currentTime = D.film.start;
     }
   }
 
-  // scene: the film stops on each pose for a 5-4-3-2-1 countdown, then carries on
+  // scene: the film stops on each pose for a 3-2-1 countdown, then carries on
   S.cd = null;
-  if (S.filmOK && !S.practice && !S.onHome) {
-    if (!S.frozen || film.currentTime < D.poses[0].time - 1) S.frozen = new Set();
+  if (S.filmOK && S.mode === 'seated' && !S.practice && !S.onHome) {
+    if (!S.frozen || film.currentTime < activePoses()[0].time - 1) S.frozen = new Set();
     if (!S.freeze && !film.paused) {
-      const p = D.poses.find(p => film.currentTime >= p.time && film.currentTime < p.time + 0.6 && !S.frozen.has(p.id));
+      const p = activePoses().find(p => film.currentTime >= p.time && film.currentTime < p.time + 0.6 && !S.frozen.has(p.id));
       if (p) { S.freeze = { id: p.id, t0: now, att: newAttempt(p.id) }; S.frozen.add(p.id); film.pause(); }
     }
     if (S.freeze) {
-      const left = CD - (now - S.freeze.t0), i = D.poses.findIndex(p => p.id === S.freeze.id);
+      const left = CD - (now - S.freeze.t0), i = activePoses().findIndex(p => p.id === S.freeze.id);
       if (left > 0) {
         trackAttempt(S.freeze.att, S.score, now);
-        S.cd = { n: Math.ceil(left), ok: S.holdStart !== null, sub: S.holdStart !== null ? t('cd_hold') : `${i + 1} · ${t('pose_names')[i]}` };
-      } else if (!S.freeze.shown) { S.freeze.shown = now; showResult(S.freeze.att); }
+        S.cd = { n: Math.ceil(left), ok: S.holdStart !== null, sub: S.holdStart !== null ? t('cd_hold') : `${i + 1} · ${poseName(i)}` };
+      } else if (!S.freeze.shown) { S.freeze.shown = now; showResult(S.freeze.att);
+        S.sceneShots[S.freeze.id] = { ...S.freeze.att, mode: S.mode }; }
       else if (now - S.freeze.shown > 3.2) { showResult(null); S.freeze = null; film.play().catch(() => {}); }
     }
   }
   detect();
   warmTick(now, dt);
   danceTick(now, dt);
-  const match = tickMatch(now);
+  const live = liveScene();
+  $('stage').classList.toggle('liveRoutine', live);
+  const match = live ? 0 : tickMatch(now);
+  if (live && S.filmOK && !film.paused) recordLiveMove();
   const trig = Math.max(match, now < S.testGongUntil ? 1 : 0);
   const cur = currentPose();
   S.outlineEnv = approach(S.outlineEnv, cur ? 1 : 0, 3.33, 1.67, dt);
   S.gongEnv = approach(S.gongEnv, trig, 2.86, 1.0, dt);
 
   // layer 3: outline + label strip
-  const shown = cur || D.poses.find(p => p.time > clipTime()) || D.poses[0];
+  const shown = cur || activePoses().find(p => p.time > clipTime()) || activePoses()[0];
   const src = outlineSrc(shown, S.mode);
   if (!$('outline').src.endsWith(src)) $('outline').src = src;
   $('outline').style.opacity = S.outlineEnv;
-  $('labelStrip').style.opacity = S.outlineEnv;
-  if (cur) $('labelStrip').textContent = t('label')(D.poses.indexOf(cur) + 1, modeName(S.mode), hintOf(cur, S.mode));
 
   // layer 2: lyrics
   // a typed line in the chosen language covers the film's burned-in English subtitles; with no typed line, the band
@@ -1242,10 +1343,10 @@ function frame(nowMs) {
   setHTML('grandma', `<span class="av xr"><img src="avatars/xray/op_${player.c % 9 + 1}.jpg" alt=""></span>
     <b>${esc(profName(player))}</b><span class="st">${stars(S.mode)}</span>`);
   {
-    const i = S.practice ? S.practiceIndex : D.poses.findIndex(p => p.id === nextPoses(1)[0]);
-    const p = D.poses[Math.max(0, i)];
+    const i = S.practice ? S.practiceIndex : activePoses().findIndex(p => p.id === nextPoses(1)[0]);
+    const p = activePoses()[Math.max(0, i)];
     setHTML('nextMoves', `<small>${S.practice ? t('side_practice') : t('side_next')}</small>
-      <img src="${outlineSrc(p, S.mode)}" alt=""><b>${Math.max(0, i) + 1} · ${t('pose_names')[Math.max(0, i)]}</b>
+      <img src="${outlineSrc(p, S.mode)}" alt=""><b>${Math.max(0, i) + 1} · ${poseName(Math.max(0, i))}</b>
       ${S.practice ? `<span>${t('side_keys')}</span>` : ''}`);
   }
   $('rating').textContent = S.gongEnv > 0.05 ? t('perfect')
@@ -1258,7 +1359,7 @@ function frame(nowMs) {
   renderCountdown();
   // holographic completion bar: the match for the current pose, or how far through the scene you are
   {
-    const active = cur && (S.outlineEnv > 0.05 || S.freeze), i = active ? D.poses.indexOf(cur) : -1;
+    const active = cur && (S.outlineEnv > 0.05 || S.freeze), i = active ? activePoses().indexOf(cur) : -1;
     const won = active && (now < S.matchUntil || (S.freeze && poseStarCount(cur.id, S.mode) > 0 && S.frozenWin === cur.id));
     if (active && now < S.matchUntil) S.frozenWin = cur.id;
     if (!active) S.frozenWin = null;
@@ -1268,7 +1369,7 @@ function frame(nowMs) {
     $('holoFill').classList.toggle('done', !!won);
     $('holoMark').style.display = active && !won ? '' : 'none';
     $('holoMark').style.left = `calc(${100 * S.threshold}% - 1px)`;
-    setHTML('holoL', active ? t('holo_pose')(i + 1, t('pose_names')[i]) : t('holo_scene'));
+    setHTML('holoL', active ? t('holo_pose')(i + 1, poseName(i)) : t('holo_scene'));
     setHTML('holoR', !active ? `${Math.round(100 * prog)}%`
       : won ? `<span class="gold">仓 ${starStr(poseStarCount(cur.id, S.mode))}</span>`
       : S.holdStart !== null ? t('holo_hold') : t('holo_match')(Math.round(100 * S.score)));
@@ -1288,7 +1389,7 @@ function frame(nowMs) {
 function status(t) { $('status').textContent = t; }
 function fillPoseOptions() {
   const sel = $('practicePose'), v = S.practiceIndex; sel.innerHTML = '';
-  D.poses.forEach((p, i) => sel.add(new Option(`${i + 1} · ${t('pose_names')[i]}`, i)));
+  activePoses().forEach((p, i) => sel.add(new Option(`${i + 1} · ${poseName(i)}`, i)));
   sel.value = v;
 }
 fillPoseOptions();
@@ -1296,8 +1397,16 @@ function setPractice(on) {
   S.practice = on; $('practice').checked = on;
   if (!on && S.filmOK) { film.currentTime = Math.max(D.film.start, practicePose().time - 3); film.play().catch(() => {}); }
 }
-function nextPose() { S.practiceIndex = (S.practiceIndex + 1) % D.poses.length; $('practicePose').value = S.practiceIndex; }
-function setMode(m) { S.mode = m; $('mode').value = m; }
+function nextPose() { S.practiceIndex = (S.practiceIndex + 1) % activePoses().length; $('practicePose').value = S.practiceIndex; }
+function setMode(m) {
+  if (m !== S.mode) {
+    S.freeze = null; S.curPose = null; S.holdStart = null; showResult(null);
+    S.mode = m; S.practiceIndex = Math.min(S.practiceIndex, activePoses().length - 1);
+    fillPoseOptions();
+    if (S.filmOK && !S.onHome && !S.practice) film.play().catch(() => {});
+  }
+  $('mode').value = m;
+}
 function togglePlay() { if (S.practice) return; film.paused ? film.play().catch(() => {}) : film.pause(); }
 function fullscreen() { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
 
@@ -1318,6 +1427,7 @@ $('fsBtn').onclick = fullscreen;
 $('resetBtn').onclick = () => S.results = {};
 $('gear').onclick = () => $('panel').classList.toggle('hidden');
 addEventListener('keydown', e => {
+  if ($('profileDialog').open || $('sceneRecap').open) return;
   if (e.target.tagName === 'INPUT' && e.target.type === 'range') return;
   const k = e.key.toLowerCase();
   if (k === 'l') { setLang(LANG === 'en' ? 'zh' : 'en'); return; }
@@ -1328,7 +1438,7 @@ addEventListener('keydown', e => {
     return;
   }
   if (W.on) {
-    if (k === 'n' || k === 'arrowright' || k === 'enter') { if (W.step <= D.poses.length) wGo(W.step + 1); }
+    if (k === 'n' || k === 'arrowright' || k === 'enter') { if (W.step <= activePoses().length) wGo(W.step + 1); }
     else if (k === 'arrowleft' && W.step > 0) wGo(W.step - 1);
     else if (k === 'escape') endWarmup(false);
     return;
@@ -1358,9 +1468,12 @@ let PROFILES = loadProfiles(), player = PROFILES[1] || PROFILES[0], managing = f
 const saveProfiles = () => localStorage.setItem('kanxi_profiles', JSON.stringify(PROFILES));
 const profName = p => p.name || t('prof_' + p.id);
 const profPic = (p, extra = '') => `<span class="pic xr"><img src="avatars/xray/op_${p.c % 9 + 1}.jpg" alt="">${extra}</span>`;
+let openingProfile = true;
 function renderProfiles() {
+  $('profileTitle').textContent = t(openingProfile ? 'add_prof' : 'who_playing');
+  $('manageBtn').hidden = openingProfile;
   const pl = $('plist'); pl.innerHTML = '';
-  PROFILES.forEach(p => {
+  if (!openingProfile) PROFILES.forEach(p => {
     const b = document.createElement('button'); b.className = 'prof';
     b.innerHTML = profPic(p, managing && !p.id ? '<span class="x">✕</span>' : '') + `<span class="name">${esc(profName(p))}</span>`;
     b.onclick = () => {
@@ -1369,25 +1482,55 @@ function renderProfiles() {
     };
     pl.append(b);
   });
-  if (PROFILES.length < 5 && !managing) {
+  {
     const a = document.createElement('button'); a.className = 'prof add';
     a.innerHTML = `<span class="pic">+</span><span class="name">${t('add_prof')}</span>`;
     a.onclick = () => {
-      const n = (prompt(t('prof_ask')) || '').trim().slice(0, 24); if (!n) return;
-      const used = PROFILES.map(q => q.c); let c = 0; while (used.includes(c) && c < 8) c++;
-      PROFILES.push({ name: n, c }); saveProfiles(); renderProfiles();
+      $('characterList').replaceChildren();
+      for (let c = 0; c < 9; c++) {
+        const option = document.createElement('label');
+        option.innerHTML = `<input type="radio" name="character" value="${c}" aria-label="${t('character')} ${c + 1}" required><img src="avatars/xray/op_${c + 1}.jpg" alt="">`;
+        $('characterList').append(option);
+      }
+      $('profileForm').reset();
+      profileStep(false);
+      $('profileDialog').showModal();
+      $('characterList').querySelector('input').focus();
     };
     pl.append(a);
   }
   $('manageBtn').textContent = managing ? t('done') : t('manage');
 }
+$('cancelProfile').onclick = () => $('profileDialog').close();
+function profileStep(mode) {
+  $('profileForm').hidden = mode;
+  $('profileModes').hidden = !mode;
+  $('profileStepTitle').textContent = t(mode ? 'choose_mode' : 'choose_character');
+}
+$('profileForm').onsubmit = e => {
+  e.preventDefault();
+  profileStep(true);
+  $('profileModes').querySelector('button').focus();
+};
+$('profileBack').onclick = () => { profileStep(false); $('profileName').focus(); };
+for (const button of $('profileModes').querySelectorAll('[data-mode]')) {
+  button.onclick = () => {
+    const p = { name: $('profileName').value.trim(), c: Number($('profileForm').elements.character.value), mode: button.dataset.mode };
+    PROFILES.push(p);
+    saveProfiles();
+    $('profileDialog').close();
+    openingProfile = false;
+    chooseProfile(p);
+  };
+}
 $('manageBtn').onclick = () => { managing = !managing; renderProfiles(); };
 function showProfiles() { managing = false; renderProfiles(); $('profiles').hidden = false; }
 function chooseProfile(p) {
+  if (player !== p) { S.sceneShots = {}; if (S.filmOK) film.currentTime = D.film.start; }
   player = p; if (p.mode) setMode(p.mode);
   $('profiles').hidden = true; renderHome(); startWarmup();
 }
-$('navProfile').onclick = showProfiles;
+$('navProfile').onclick = () => { openingProfile = false; showProfiles(); };
 
 // ----- warm-up: guided practice of every pose, right after "Who's playing?" -----
 const W = { on: false, step: 0, hold: null, passedAt: null, env: 0, track: 0, best: {} };
@@ -1403,32 +1546,30 @@ function endWarmup(play) {
 function wGo(step) {
   showResult(null);
   W.step = step; W.hold = null; W.passedAt = null; W.t0 = null; W.again = false; W.shownAt = null;
-  W.att = step >= 1 && step <= D.poses.length ? newAttempt(D.poses[step - 1].id) : null;
+  W.att = step >= 1 && step <= activePoses().length ? newAttempt(activePoses()[step - 1].id) : null;
   renderWarmup();
 }
 function wButton(cls, key, fn) { const b = document.createElement('button'); b.className = 'btn ' + cls; b.innerHTML = t(key); b.onclick = fn; return b; }
 function renderWarmup() {
-  const n = D.poses.length, done = W.step > n, pose = W.step >= 1 && !done ? D.poses[W.step - 1] : null;
+  const n = activePoses().length, done = W.step > n, pose = W.step >= 1 && !done ? activePoses()[W.step - 1] : null;
   $('wDots').innerHTML = Array.from({ length: n + 1 }, (_, i) => `<i class="${i < W.step ? 'done' : i === W.step ? 'cur' : ''}"></i>`).join('');
   $('wSkipAll').hidden = done;
   $('wStage').hidden = done; $('wMeter').hidden = done || W.step === 0; $('wDone').hidden = !done;
   const btns = $('wBtns'); btns.innerHTML = '';
   if (done) {
     $('wKicker').textContent = ''; $('wTitle').textContent = t('w_done_title')(profName(player)); $('wSub').textContent = t('w_done_sub');
-    $('wDone').innerHTML = D.poses.map((p, i) => { const k = W.best[p.id] || 0;
-      const sh = W.shots[p.id];
-      return `<div class="pc">${sh && sh.shot ? `<img class="shot" src="${sh.shot}" alt="">` : `<img src="${outlineSrc(p, S.mode)}" alt="">`}<b>${i + 1} · ${t('pose_names')[i]}</b><span>${starStr(k)}</span><em>${sh ? Math.round(100 * sh.best) + '% · ' : ''}${t('star_word')[k]}</em></div>`; }).join('');
+    $('wDone').innerHTML = recapCards(W.shots);
     btns.append(wButton('play', 'w_play', () => endWarmup(true)), wButton('more', 'w_home', () => endWarmup(false)));
     return;
   }
   $('wKicker').textContent = t('w_kicker')(W.step + 1, n + 1);
   if (W.step === 0) {
-    $('wTitle').textContent = t('w_cam_title'); $('wSub').textContent = t('w_cam_sub');
-    $('wImg').src = outlineSrc(D.poses[0], S.mode); $('wTarget').hidden = true;
+    $('wTitle').textContent = t('w_cam_title'); $('wSub').textContent = t(S.mode === 'standing' ? 'w_full_camera' : 'w_cam_sub');
+    $('wImg').src = outlineSrc(activePoses()[0], S.mode); $('wTarget').hidden = true;
     btns.append(wButton('play', 'w_start', () => wGo(1)));
   } else {
     $('wTarget').hidden = false;
-    $('wTitle').textContent = `${W.step} · ${t('pose_names')[W.step - 1]}`; $('wSub').textContent = hintOf(pose, S.mode);
+    $('wTitle').textContent = `${W.step} · ${poseName(W.step - 1)}`; $('wSub').textContent = hintOf(pose, S.mode);
     $('wImg').src = outlineSrc(pose, S.mode);
     btns.append(wButton('more', 'w_skip', () => wGo(W.step + 1)), wButton('play', 'w_next', () => wGo(W.step + 1)));
   }
@@ -1455,28 +1596,28 @@ function warmTick(now, dt) {
   if (cam.srcObject && wCam.srcObject !== cam.srcObject) { wCam.srcObject = cam.srcObject; wCam.play().catch(() => {}); }
   const live = camLive();
   $('wNoCam').hidden = live; if (!live) $('wNoCam').textContent = t('w_cam_none');
-  const n = D.poses.length;
+  const n = activePoses().length;
   if (W.step > n) return;
   const f = S.lm ? features(S.lm) : null;
   let passed = false;
   if (W.step === 0) {
     W.track = f ? W.track + dt : 0;
-    $('wSub').textContent = !S.landmarker ? t('w_cam_sub') : W.track > 0.8 ? t('w_cam_ok') : f ? t('w_cam_sub') : t('w_cam_wait');
+    $('wSub').textContent = !S.landmarker ? t(S.mode === 'standing' ? 'w_full_camera' : 'w_cam_sub') : W.track > 0.8 ? t('w_cam_ok') : f ? t(S.mode === 'standing' ? 'w_full_camera' : 'w_cam_sub') : t(S.mode === 'standing' ? 'w_full_camera' : 'w_cam_wait');
     passed = W.track > 0.8;
     wDraw(passed);
     if (passed && W.passedAt === null) W.passedAt = now;
   } else {
-    const pose = D.poses[W.step - 1];
+    const pose = activePoses()[W.step - 1];
     const sc = f ? score(f, D.targets[pose.id][S.mode], S.mode) : 0;
     if (W.passedAt === null) {
       if (sc >= wThr()) { if (W.hold === null) { W.hold = now; W.holdMin = sc; } W.holdMin = Math.min(W.holdMin, sc); }
       else W.hold = null;
     }
-    passed = W.passedAt !== null || (W.hold !== null && now - W.hold >= 0.6);
+    passed = W.passedAt !== null || (W.hold !== null && now - W.hold >= (S.mode === 'standing' ? 0.85 : 0.6));
     if (passed && W.passedAt === null) {
       W.passedAt = now; W.best[pose.id] = 1;
     }
-    // the pose stays up for a 5-4-3-2-1 countdown; held by the end -> next pose, otherwise count again
+    // the pose stays up for a 3-2-1 countdown; held by the end -> next pose, otherwise count again
     if (W.t0 === null) W.t0 = now;
     const left = CD - (now - W.t0);
     if (left > 0 && W.att) trackAttempt(W.att, sc, now);
@@ -1822,16 +1963,15 @@ function addChevrons(row) {
 }
 function renderHome() {
   const mode = S.mode;
-  $('heroMode').textContent = modeName(mode);
   $('navPic').outerHTML = profPic(player).replace('<span class="pic', '<span id="navPic" class="pic');
   heroSoundIcon();
   const pc = $('poseCards'); pc.innerHTML = '';
-  D.poses.forEach((p, i) => {
+  activePoses().forEach((p, i) => {
     const st = poseStars(p.id, mode);
     pc.append(card('', `<span class="topBadge"><small>${t('b_pose')}</small>${i + 1}</span>
-      <div class="ttl">${t('pose_names')[i]}</div>
+      <div class="ttl">${poseName(i)}</div>
       ${badges(st ? `<span class="stars">${st}</span>` : t('b_new'), t('b_practice'))}`,
-      `${IMG}/${p.id}.jpg`, () => startGame({ practice: true, index: i }), `${t('nav_practice')} ${i + 1}: ${hintOf(p, mode)}`, hintOf(p, mode)));
+      p.figure || `${IMG}/${p.id}.jpg`, () => startGame({ practice: true, index: i }), `${t('nav_practice')} ${i + 1}: ${hintOf(p, mode)}`, hintOf(p, mode)));
   });
   const mc = $('modeCards'); mc.innerHTML = '';
   for (const [m, title, sub] of [['seated', t('half'), t('half_sub')], ['standing', t('full'), t('full_sub')]])
@@ -1841,7 +1981,7 @@ function renderHome() {
   $('rowContH').textContent = t('row_cont_for')(profName(player));
   const cc = $('contCards'); cc.innerHTML = '';
   const ft = S.filmOK ? film.currentTime : D.film.start;
-  const pct = Math.max(0, Math.min(100, 100 * (ft - D.film.start) / (D.film.end - D.film.start)));
+  const pct = Math.max(0, Math.min(100, 100 * (ft - D.film.start) / (sceneEnd() - D.film.start)));
   cc.append(card('cont', `<div class="ttl">${t('hero_title')}<small>${t('watched')(Math.round(pct))}</small></div>
       ${badges('', t('b_cont'))}<div class="bar"><i style="width:${pct}%"></i></div>`,
     `${IMG}/pose_01_arms_open.jpg`, () => startGame({ practice: false, resume: true }), t('full_scene')));
@@ -2200,15 +2340,51 @@ $('tSkip').onclick = endTheatre;
 addEventListener('keydown', e => { if (e.key === 'Escape' && !$('theatre').hidden) endTheatre(); });
 setTimeout(() => { if (!TH.t0) $('enterBtn').focus(); }, 50);
 addEventListener('resize', () => { if (S.onHome) document.querySelectorAll('#home .row').forEach(addChevrons); });
-// nav tabs follow the scroll position
 const tabs = [...document.querySelectorAll('.nav a.tab')];
+function selectHomeTab(tab) {
+  const target = tab.hash.slice(1);
+  const detail = target === 'rowModes' || target === 'rowCont';
+  for (const section of document.querySelectorAll('#home > section')) {
+    section.hidden = detail ? section.id !== target : ['rowModes', 'rowCont'].includes(section.id);
+  }
+  tabs.forEach(a => a.classList.toggle('on', a === tab));
+  if (target === 'rowPoses') $('rowPoses').scrollIntoView({ block: 'start' });
+  else $('home').scrollTop = 0;
+  document.querySelectorAll('#home .row:not([hidden])').forEach(addChevrons);
+}
+for (const tab of tabs) tab.onclick = e => { e.preventDefault(); selectHomeTab(tab); };
 $('home').addEventListener('scroll', () => {
   $('nav').classList.toggle('solid', $('home').scrollTop > 40);
-  const y = $('home').scrollTop + 140; let on = tabs[0];
-  for (const a of tabs) { const sec = document.querySelector(a.getAttribute('href')); if (sec && sec.offsetTop <= y) on = a; }
-  tabs.forEach(a => a.classList.toggle('on', a === on));
+  if (!$('top').hidden) {
+    const active = $('rowPoses').offsetTop <= $('home').scrollTop + 140 ? tabs[1] : tabs[0];
+    tabs.forEach(a => a.classList.toggle('on', a === active));
+  }
 });
+function recapCards(shots) {
+  return activePoses().map((p, i) => { const sh = shots[p.id], k = sh?.stars || 0;
+      return `<div class="pc">${sh && sh.shot ? `<img class="shot" src="${sh.shot}" alt="">` : `<img src="${outlineSrc(p, sh?.mode || S.mode)}" alt="">`}<b>${i + 1} · ${poseName(i)}</b><span>${starStr(k)}</span><em>${sh ? Math.round(100 * sh.best) + '% · ' : ''}${t('star_word')[k]}</em></div>`; }).join('');
+}
+
+function finishScene() {
+  film.pause();
+  S.onHome = true;
+  S.freeze = null;
+  showResult(null);
+  const total = $('routineScore');
+  total.hidden = S.mode !== 'standing';
+  if (!total.hidden) {
+    const average = activePoses().reduce((sum, p) => sum + (S.sceneShots[p.id]?.best || 0), 0) / activePoses().length;
+    total.textContent = (LANG === 'zh' ? '总分 ' : 'Overall score ') + pctOf(average) + '%';
+  }
+  $('sceneCards').innerHTML = recapCards(S.sceneShots);
+  $('sceneRecap').showModal();
+}
+$('recapHome').onclick = () => { $('sceneRecap').close(); showHome(); };
+$('recapReplay').onclick = () => { $('sceneRecap').close(); startGame(); };
+$('sceneRecap').oncancel = e => { e.preventDefault(); $('recapHome').click(); };
+
 function showHome() {
+  selectHomeTab(tabs[0]);
   showResult(null); if (S.freeze) S.freeze = null;
   if (S.filmOK && !film.paused) film.pause();
   if (document.fullscreenElement) document.exitFullscreen();
@@ -2216,6 +2392,7 @@ function showHome() {
   renderHome(); $('home').hidden = false; S.onHome = true; playHeroVid();
 }
 function startGame({ practice = false, index = 0, resume = false } = {}) {
+  if (!resume || film.currentTime >= sceneEnd()) { resume = false; S.sceneShots = {}; S.frozen = new Set(); }
   $('home').hidden = true; S.onHome = false; heroVid.pause();
   setSound(S.soundOn !== false);   // film sound on by default (this click lets the browser play it); S turns it off
   $('panel').classList.add('hidden');

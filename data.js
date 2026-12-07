@@ -74,3 +74,661 @@ window.KANXI = {
       seated:   { wrist_l_y: 1.4, wrist_r_y: -0.06, elbow_l_angle: 162, elbow_r_angle: 152, arm_l_raise: 117, arm_r_raise: 162, head_turn: 0 } },
   },
 };
+
+// Original movement prompts timed within the excerpt.
+window.KANXI.extraPoses = [
+  {
+    "id": "open_guard",
+    "time": 2790,
+    "mode": "seated",
+    "name": {
+      "en": "Open guard",
+      "zh": "护胸开掌"
+    },
+    "hint_en": {
+      "seated": "Hold one forearm across your chest and extend the other low."
+    },
+    "hint": {
+      "seated": "一臂护胸，另一臂斜向下伸。"
+    },
+    "figure": "figures/open_guard_seated.svg",
+    "target": {
+      "wrist_l_y": -0.17,
+      "wrist_r_y": -0.69,
+      "arm_l_raise": 115.6,
+      "arm_r_raise": 145.3,
+      "elbow_l_angle": 31.2,
+      "elbow_r_angle": 176.3,
+      "head_turn": 0
+    }
+  },
+  {
+    "id": "lift_palms",
+    "time": 2799,
+    "mode": "seated",
+    "name": {
+      "en": "Raised guard",
+      "zh": "双臂上举"
+    },
+    "hint_en": {
+      "seated": "Lift both elbows to shoulder height and bend your forearms upward."
+    },
+    "hint": {
+      "seated": "双肘抬到肩高，小臂向上。"
+    },
+    "figure": "figures/lift_palms_seated.svg",
+    "target": {
+      "wrist_l_y": 0.54,
+      "wrist_r_y": 0.54,
+      "arm_l_raise": 178.0,
+      "arm_r_raise": 178.0,
+      "elbow_l_angle": 88.0,
+      "elbow_r_angle": 88.0,
+      "head_turn": 0
+    }
+  },
+  {
+    "id": "side_reach",
+    "time": 2817,
+    "mode": "seated",
+    "name": {
+      "en": "Side reach",
+      "zh": "平伸双臂"
+    },
+    "hint_en": {
+      "seated": "Open both arms straight out to the sides."
+    },
+    "hint": {
+      "seated": "双臂向两侧平伸。"
+    },
+    "figure": "figures/side_reach_seated.svg",
+    "target": {
+      "wrist_l_y": 0.0,
+      "wrist_r_y": 0.0,
+      "arm_l_raise": 180.0,
+      "arm_r_raise": 180.0,
+      "elbow_l_angle": 180.0,
+      "elbow_r_angle": 180.0,
+      "head_turn": 0
+    }
+  },
+  {
+    "id": "brow",
+    "time": 2838,
+    "mode": "seated",
+    "name": {
+      "en": "Lookout",
+      "zh": "搭手远望"
+    },
+    "hint_en": {
+      "seated": "Bring one hand above your brow and extend the other arm sideways."
+    },
+    "hint": {
+      "seated": "一手抬到眉上，另一臂向侧面平伸。"
+    },
+    "figure": "figures/brow_seated.svg",
+    "target": {
+      "wrist_l_y": 0.0,
+      "wrist_r_y": 0.56,
+      "arm_l_raise": 180.0,
+      "arm_r_raise": 135.0,
+      "elbow_l_angle": 180.0,
+      "elbow_r_angle": 91.5,
+      "head_turn": 0
+    }
+  },
+  {
+    "id": "diagonal",
+    "time": 2861,
+    "mode": "seated",
+    "name": {
+      "en": "Diagonal reach",
+      "zh": "斜展双臂"
+    },
+    "hint_en": {
+      "seated": "Reach one hand diagonally up and the other diagonally down."
+    },
+    "hint": {
+      "seated": "一手斜向上伸，另一手斜向下伸。"
+    },
+    "figure": "figures/diagonal_seated.svg",
+    "target": {
+      "wrist_l_y": 0.73,
+      "wrist_r_y": -0.69,
+      "arm_l_raise": 144.2,
+      "arm_r_raise": 145.3,
+      "elbow_l_angle": 178.1,
+      "elbow_r_angle": 176.3,
+      "head_turn": 0
+    }
+  },
+  {
+    "id": "gather",
+    "time": 2873,
+    "mode": "seated",
+    "name": {
+      "en": "Gather the reins",
+      "zh": "双手收缰"
+    },
+    "hint_en": {
+      "seated": "Bend both elbows and draw your hands toward your chest."
+    },
+    "hint": {
+      "seated": "双肘弯曲，将双手收至胸前。"
+    },
+    "figure": "figures/gather_seated.svg",
+    "target": {
+      "wrist_l_y": -0.17,
+      "wrist_r_y": -0.17,
+      "arm_l_raise": 115.6,
+      "arm_r_raise": 115.6,
+      "elbow_l_angle": 31.2,
+      "elbow_r_angle": 31.2,
+      "head_turn": 0
+    }
+  },
+  {
+    "id": "sky",
+    "time": 2897,
+    "mode": "seated",
+    "name": {
+      "en": "Overhead reach",
+      "zh": "双手托举"
+    },
+    "hint_en": {
+      "seated": "Reach both arms upward, keeping your shoulders relaxed."
+    },
+    "hint": {
+      "seated": "双臂向上伸展，双肩放松。"
+    },
+    "figure": "figures/sky_seated.svg",
+    "target": {
+      "wrist_l_y": 1.15,
+      "wrist_r_y": 1.15,
+      "arm_l_raise": 111.0,
+      "arm_r_raise": 111.0,
+      "elbow_l_angle": 168.7,
+      "elbow_r_angle": 168.7,
+      "head_turn": 0
+    }
+  },
+  {
+    "id": "closing",
+    "time": 2914,
+    "mode": "seated",
+    "name": {
+      "en": "Closing salute",
+      "zh": "收势礼"
+    },
+    "hint_en": {
+      "seated": "Bring one hand to your chest and extend the other arm sideways."
+    },
+    "hint": {
+      "seated": "一手收至胸前，另一臂向侧面平伸。"
+    },
+    "figure": "figures/closing_seated.svg",
+    "target": {
+      "wrist_l_y": -0.17,
+      "wrist_r_y": 0.0,
+      "arm_l_raise": 115.6,
+      "arm_r_raise": 180.0,
+      "elbow_l_angle": 31.2,
+      "elbow_r_angle": 180.0,
+      "head_turn": 0
+    }
+  },
+  {
+    "id": "wide_guard",
+    "time": 2817,
+    "mode": "standing",
+    "name": {
+      "en": "Wide stance guard",
+      "zh": "开步护胸"
+    },
+    "hint_en": {
+      "standing": "Step wide, soften both knees and hold one hand at your chest."
+    },
+    "hint": {
+      "standing": "双脚分开，双膝微屈，一手护胸。"
+    },
+    "figure": "figures/wide_guard_standing.svg",
+    "target": {
+      "wrist_l_y": -0.17,
+      "wrist_r_y": 0.0,
+      "arm_l_raise": 115.6,
+      "arm_r_raise": 180.0,
+      "elbow_l_angle": 31.2,
+      "elbow_r_angle": 180.0,
+      "head_turn": 0,
+      "lean": 0,
+      "knee_l_angle": 150.4,
+      "knee_r_angle": 150.4,
+      "ankle_spread": 2.58,
+      "ankle_lift": 0.0
+    }
+  },
+  {
+    "id": "side_lunge",
+    "time": 2873,
+    "mode": "standing",
+    "name": {
+      "en": "Side lunge",
+      "zh": "侧弓步"
+    },
+    "hint_en": {
+      "standing": "Shift into a side lunge with one knee bent and reach diagonally."
+    },
+    "hint": {
+      "standing": "向一侧移重心屈膝，手臂斜向上伸。"
+    },
+    "figure": "figures/side_lunge_standing.svg",
+    "target": {
+      "wrist_l_y": 0.73,
+      "wrist_r_y": -0.69,
+      "arm_l_raise": 144.2,
+      "arm_r_raise": 145.3,
+      "elbow_l_angle": 178.1,
+      "elbow_r_angle": 176.3,
+      "head_turn": 0,
+      "lean": 0,
+      "knee_l_angle": 112.7,
+      "knee_r_angle": 177.2,
+      "ankle_spread": 2.75,
+      "ankle_lift": 0.04
+    }
+  },
+  {
+    "id": "knee_drive",
+    "time": 2897,
+    "mode": "standing",
+    "name": {
+      "en": "Knee lift",
+      "zh": "提膝亮掌"
+    },
+    "hint_en": {
+      "standing": "Lift one knee and open both arms to balance."
+    },
+    "hint": {
+      "standing": "抬起一膝，双臂展开保持平衡。"
+    },
+    "figure": "figures/knee_drive_standing.svg",
+    "target": {
+      "wrist_l_y": 0.0,
+      "wrist_r_y": 0.0,
+      "arm_l_raise": 180.0,
+      "arm_r_raise": 180.0,
+      "elbow_l_angle": 180.0,
+      "elbow_r_angle": 180.0,
+      "head_turn": 0,
+      "lean": 0,
+      "knee_l_angle": 75.2,
+      "knee_r_angle": 178.2,
+      "ankle_spread": 1.46,
+      "ankle_lift": 0.83
+    }
+  }
+];
+
+window.KANXI.extraPoses.push(...[
+  {
+    "id": "split_reach",
+    "time": 0,
+    "mode": "standing",
+    "name": {
+      "en": "Split reach",
+      "zh": "分臂斜展"
+    },
+    "hint_en": {
+      "standing": "Widen your stance and reach high and low."
+    },
+    "hint": {
+      "standing": "双脚分开，一臂斜举，一臂斜伸。"
+    },
+    "figure": "figures/split_reach_standing.svg",
+    "target": {
+      "wrist_l_y": 0.73,
+      "wrist_r_y": -0.69,
+      "arm_l_raise": 144.2,
+      "arm_r_raise": 145.3,
+      "elbow_l_angle": 178.1,
+      "elbow_r_angle": 176.3,
+      "head_turn": 0,
+      "lean": 0,
+      "knee_l_angle": 150.4,
+      "knee_r_angle": 150.4,
+      "ankle_spread": 2.58,
+      "ankle_lift": 0.0
+    }
+  },
+  {
+    "id": "high_guard",
+    "time": 0,
+    "mode": "standing",
+    "name": {
+      "en": "High guard",
+      "zh": "高架掌"
+    },
+    "hint_en": {
+      "standing": "Bend both arms upward and sink into a wide stance."
+    },
+    "hint": {
+      "standing": "双臂屈肘上举，屈膝开步。"
+    },
+    "figure": "figures/high_guard_standing.svg",
+    "target": {
+      "wrist_l_y": 0.54,
+      "wrist_r_y": 0.54,
+      "arm_l_raise": 178.0,
+      "arm_r_raise": 178.0,
+      "elbow_l_angle": 88.0,
+      "elbow_r_angle": 88.0,
+      "head_turn": 0,
+      "lean": 0,
+      "knee_l_angle": 150.4,
+      "knee_r_angle": 150.4,
+      "ankle_spread": 2.58,
+      "ankle_lift": 0.0
+    }
+  },
+  {
+    "id": "knee_salute",
+    "time": 0,
+    "mode": "standing",
+    "name": {
+      "en": "Knee salute",
+      "zh": "提膝行礼"
+    },
+    "hint_en": {
+      "standing": "Lift a knee and bring your hand to your brow."
+    },
+    "hint": {
+      "standing": "提起一膝，一手抬到眉前。"
+    },
+    "figure": "figures/knee_salute_standing.svg",
+    "target": {
+      "wrist_l_y": -0.17,
+      "wrist_r_y": 0.56,
+      "arm_l_raise": 115.6,
+      "arm_r_raise": 135.0,
+      "elbow_l_angle": 31.2,
+      "elbow_r_angle": 91.5,
+      "head_turn": 0,
+      "lean": 0,
+      "knee_l_angle": 75.2,
+      "knee_r_angle": 178.2,
+      "ankle_spread": 1.46,
+      "ankle_lift": 0.83
+    }
+  },
+  {
+    "id": "lunge_open",
+    "time": 0,
+    "mode": "standing",
+    "name": {
+      "en": "Open lunge",
+      "zh": "弓步展臂"
+    },
+    "hint_en": {
+      "standing": "Lunge sideways and open both arms."
+    },
+    "hint": {
+      "standing": "向侧面弓步，两臂平展。"
+    },
+    "figure": "figures/lunge_open_standing.svg",
+    "target": {
+      "wrist_l_y": 0.0,
+      "wrist_r_y": 0.0,
+      "arm_l_raise": 180.0,
+      "arm_r_raise": 180.0,
+      "elbow_l_angle": 180.0,
+      "elbow_r_angle": 180.0,
+      "head_turn": 0,
+      "lean": 0,
+      "knee_l_angle": 112.7,
+      "knee_r_angle": 177.2,
+      "ankle_spread": 2.75,
+      "ankle_lift": 0.04
+    }
+  },
+  {
+    "id": "low_guard",
+    "time": 0,
+    "mode": "standing",
+    "name": {
+      "en": "Low guard",
+      "zh": "低位护势"
+    },
+    "hint_en": {
+      "standing": "Bend both knees, one hand low and the other at your chest."
+    },
+    "hint": {
+      "standing": "双膝弯曲，一手下伸，一手护胸。"
+    },
+    "figure": "figures/low_guard_standing.svg",
+    "target": {
+      "wrist_l_y": -1.12,
+      "wrist_r_y": -0.17,
+      "arm_l_raise": 115.7,
+      "arm_r_raise": 115.6,
+      "elbow_l_angle": 178.3,
+      "elbow_r_angle": 31.2,
+      "head_turn": 0,
+      "lean": 0,
+      "knee_l_angle": 150.4,
+      "knee_r_angle": 150.4,
+      "ankle_spread": 2.58,
+      "ankle_lift": 0.0
+    }
+  },
+  {
+    "id": "sky_reach",
+    "time": 0,
+    "mode": "standing",
+    "name": {
+      "en": "Sky reach",
+      "zh": "托天式"
+    },
+    "hint_en": {
+      "standing": "Stand tall and lift both hands overhead."
+    },
+    "hint": {
+      "standing": "站直，将双手举过头顶。"
+    },
+    "figure": "figures/sky_reach_standing.svg",
+    "target": {
+      "wrist_l_y": 1.15,
+      "wrist_r_y": 1.15,
+      "arm_l_raise": 111.0,
+      "arm_r_raise": 111.0,
+      "elbow_l_angle": 168.7,
+      "elbow_r_angle": 168.7,
+      "head_turn": 0,
+      "lean": 0,
+      "knee_l_angle": 180.0,
+      "knee_r_angle": 180.0,
+      "ankle_spread": 0.83,
+      "ankle_lift": 0.0
+    }
+  },
+  {
+    "id": "side_block",
+    "time": 0,
+    "mode": "standing",
+    "name": {
+      "en": "Side block",
+      "zh": "侧身格挡"
+    },
+    "hint_en": {
+      "standing": "Lunge, bend one elbow upward and extend the other arm."
+    },
+    "hint": {
+      "standing": "侧弓步，一侧屈肘向上，另一臂平伸。"
+    },
+    "figure": "figures/side_block_standing.svg",
+    "target": {
+      "wrist_l_y": 0.54,
+      "wrist_r_y": 0.0,
+      "arm_l_raise": 178.0,
+      "arm_r_raise": 180.0,
+      "elbow_l_angle": 88.0,
+      "elbow_r_angle": 180.0,
+      "head_turn": 0,
+      "lean": 0,
+      "knee_l_angle": 112.7,
+      "knee_r_angle": 177.2,
+      "ankle_spread": 2.75,
+      "ankle_lift": 0.04
+    }
+  },
+  {
+    "id": "knee_arrow",
+    "time": 0,
+    "mode": "standing",
+    "name": {
+      "en": "Knee lift and reach",
+      "zh": "提膝斜指"
+    },
+    "hint_en": {
+      "standing": "Lift your knee and reach up at an angle."
+    },
+    "hint": {
+      "standing": "提膝，一臂斜向上伸。"
+    },
+    "figure": "figures/knee_arrow_standing.svg",
+    "target": {
+      "wrist_l_y": 0.73,
+      "wrist_r_y": -0.17,
+      "arm_l_raise": 144.2,
+      "arm_r_raise": 115.6,
+      "elbow_l_angle": 178.1,
+      "elbow_r_angle": 31.2,
+      "head_turn": 0,
+      "lean": 0,
+      "knee_l_angle": 75.2,
+      "knee_r_angle": 178.2,
+      "ankle_spread": 1.46,
+      "ankle_lift": 0.83
+    }
+  },
+  {
+    "id": "double_low",
+    "time": 0,
+    "mode": "standing",
+    "name": {
+      "en": "Low sweep",
+      "zh": "低位双展"
+    },
+    "hint_en": {
+      "standing": "Take a wide bent-knee stance with both hands low and out."
+    },
+    "hint": {
+      "standing": "屈膝开步，双手向两侧斜下伸展。"
+    },
+    "figure": "figures/double_low_standing.svg",
+    "target": {
+      "wrist_l_y": -0.69,
+      "wrist_r_y": -0.69,
+      "arm_l_raise": 145.3,
+      "arm_r_raise": 145.3,
+      "elbow_l_angle": 176.3,
+      "elbow_r_angle": 176.3,
+      "head_turn": 0,
+      "lean": 0,
+      "knee_l_angle": 150.4,
+      "knee_r_angle": 150.4,
+      "ankle_spread": 2.58,
+      "ankle_lift": 0.0
+    }
+  },
+  {
+    "id": "lunge_salute",
+    "time": 0,
+    "mode": "standing",
+    "name": {
+      "en": "Lunge salute",
+      "zh": "弓步望远"
+    },
+    "hint_en": {
+      "standing": "Lunge sideways, one hand at your brow and one arm extended."
+    },
+    "hint": {
+      "standing": "侧弓步，一手搭眉，另一臂平伸。"
+    },
+    "figure": "figures/lunge_salute_standing.svg",
+    "target": {
+      "wrist_l_y": 0.0,
+      "wrist_r_y": 0.56,
+      "arm_l_raise": 180.0,
+      "arm_r_raise": 135.0,
+      "elbow_l_angle": 180.0,
+      "elbow_r_angle": 91.5,
+      "head_turn": 0,
+      "lean": 0,
+      "knee_l_angle": 112.7,
+      "knee_r_angle": 177.2,
+      "ankle_spread": 2.75,
+      "ankle_lift": 0.04
+    }
+  },
+  {
+    "id": "rising_guard",
+    "time": 0,
+    "mode": "standing",
+    "name": {
+      "en": "Rising guard",
+      "zh": "举掌护胸"
+    },
+    "hint_en": {
+      "standing": "Stand tall with one hand overhead and the other at your chest."
+    },
+    "hint": {
+      "standing": "站直，一手高举，一手护胸。"
+    },
+    "figure": "figures/rising_guard_standing.svg",
+    "target": {
+      "wrist_l_y": 1.15,
+      "wrist_r_y": -0.17,
+      "arm_l_raise": 111.0,
+      "arm_r_raise": 115.6,
+      "elbow_l_angle": 168.7,
+      "elbow_r_angle": 31.2,
+      "head_turn": 0,
+      "lean": 0,
+      "knee_l_angle": 180.0,
+      "knee_r_angle": 180.0,
+      "ankle_spread": 0.83,
+      "ankle_lift": 0.0
+    }
+  },
+  {
+    "id": "closing_guard",
+    "time": 0,
+    "mode": "standing",
+    "name": {
+      "en": "Closing guard",
+      "zh": "收势护胸"
+    },
+    "hint_en": {
+      "standing": "Finish in a wide stance with elbows bent and hands drawn in."
+    },
+    "hint": {
+      "standing": "双脚分开，屈肘收手护胸。"
+    },
+    "figure": "figures/closing_guard_standing.svg",
+    "target": {
+      "wrist_l_y": -0.17,
+      "wrist_r_y": -0.17,
+      "arm_l_raise": 115.6,
+      "arm_r_raise": 115.6,
+      "elbow_l_angle": 31.2,
+      "elbow_r_angle": 31.2,
+      "head_turn": 0,
+      "lean": 0,
+      "knee_l_angle": 150.4,
+      "knee_r_angle": 150.4,
+      "ankle_spread": 2.58,
+      "ankle_lift": 0.0
+    }
+  }
+]);
+window.KANXI.standingOrder = ["pose_01_arms_open", "split_reach", "wide_guard", "high_guard", "pose_02_whip_out", "knee_salute", "lunge_open", "low_guard", "sky_reach", "pose_03_rein_pull", "side_block", "knee_arrow", "double_low", "side_lunge", "lunge_salute", "rising_guard", "knee_drive", "pose_04_high_kick", "closing_guard", "pose_05_liangxiang"];
