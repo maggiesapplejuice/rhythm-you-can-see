@@ -5,9 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>看得见的锣鼓 · Rhythm You Can See</title>
 <style>
-  :root { --gold: #ffc840; --cyan: #78dcff; --amber: #ffb43c; }
+  :root { --gold: #ffc840; --cyan: #78dcff; --amber: #ffb43c;
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", "PingFang SC", "Hiragino Sans GB",
+      "Microsoft YaHei", "Segoe UI", Roboto, Arial, sans-serif; }
+  /* one font everywhere: form controls don't inherit it on their own */
+  button, input, select, textarea, option { font-family: inherit; }
   html, body { margin: 0; height: 100%; background: #000; color: #fff; overflow: hidden;
-    font-family: "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif; }
+    font-family: var(--font); }
   /* 1280x720 stage, scaled to fit the window with black bars (never stretched) */
   #stage { position: absolute; left: 50%; top: 50%; width: 1280px; height: 720px;
     transform-origin: 0 0; background: #000; overflow: hidden; }
@@ -16,7 +20,7 @@
   #placeholder { left: 240px; top: 0; width: 800px; height: 600px; display: flex; align-items: center;
     justify-content: center; flex-direction: column; gap: 18px; font-size: 34px; color: #888; text-align: center; }
   #placeholder small { font-size: 20px; color: #aaa; max-width: 640px; line-height: 1.4; }
-  #pickFilmBtn { font: 600 24px system-ui, sans-serif; padding: 12px 28px; border-radius: 6px; border: 0;
+  #pickFilmBtn { font: 600 24px var(--font); padding: 12px 28px; border-radius: 6px; border: 0;
     background: #e50914; color: #fff; cursor: pointer; }
   #pickFilmBtn:hover { background: #f6121d; }
   #placeholder[hidden] { display: none; }
@@ -164,8 +168,8 @@
   .card .topBadge small { display: block; font-size: 9px; letter-spacing: 1px; }
   .card .ttl { position: absolute; left: 6%; top: 46%; transform: translateY(-50%); max-width: 62%; font-size: clamp(22px, 2.2vw, 38px);
     font-weight: 700; line-height: 1.05; color: #fff; text-shadow: 0 2px 14px #000, 0 0 3px #000;
-    font-family: Georgia, 'Songti SC', 'STSong', serif; }
-  .card .ttl small { display: block; font: 500 14px system-ui, sans-serif; color: #ddd; margin-top: 6px; }
+    letter-spacing: -.5px; }
+  .card .ttl small { display: block; font-size: 14px; font-weight: 500; letter-spacing: 0; color: #ddd; margin-top: 6px; }
   .card .badges { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); display: flex; white-space: nowrap; z-index: 1; }
   .card .badges b { font-size: 15px; font-weight: 700; padding: 5px 11px; }
   .card .badges .r { background: #e50914; color: #fff; border-radius: 4px 0 0 0; }
