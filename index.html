@@ -240,7 +240,6 @@
   .wSkipAll { background: none; border: 1px solid #777; color: #ddd; border-radius: 40px; padding: 8px 18px; font-size: 15px;
     font-weight: 600; cursor: pointer; }
   .wSkipAll:hover { border-color: #fff; color: #fff; }
-  .wSkipAll.dSkip { border-color: #c9f6ff; color: #fff; font-weight: 700; }
   .wSkipAll:disabled { opacity: .4; cursor: default; }
   .wHead { text-align: center; margin: 5vh 0 2.2vh; }
   .wHead small { display: block; color: #c8321f; font-weight: 800; letter-spacing: 2px; font-size: 15px; text-transform: uppercase; margin-bottom: 6px; }
@@ -320,77 +319,6 @@
   @keyframes cdPop { from { transform: scale(1.25); opacity: .3; } 20% { transform: scale(1); opacity: .9; } to { transform: scale(.94); opacity: .75; } }
   @media (prefers-reduced-motion: reduce) { #countdown b { animation: none; } }
 
-  /* ---------- dance along: 30 seconds of continuous upper-body moves ---------- */
-  #dance { position: fixed; inset: 0; z-index: 33; display: flex; flex-direction: column; align-items: center; justify-content: safe center;
-    overflow-y: auto; padding: 84px 0 10px;
-    background: radial-gradient(ellipse 120% 80% at 50% -10%, #241446 0%, #0d0820 45%, #040208 100%);
-    --h: min(54vh, calc((94vw - 28px) / 3.111)); }
-  #dance[hidden] { display: none; }
-  .dTimer { font: 400 40px/1 var(--display); letter-spacing: 2px; color: #c9f6ff; text-shadow: 0 0 12px #36e3ff; min-width: 90px; text-align: right; }
-  #dance .wHead { margin: 0 0 1.8vh; }
-  #dance .wTop .brand { margin-right: auto; }
-  #dance .wTop { position: fixed; z-index: 2; padding-bottom: 12px; background: linear-gradient(#0d0820, #0d082000); }
-  #dance .wHead small { color: #36e3ff; }
-  .dCoach { width: calc(var(--h) * 4 / 3); background: radial-gradient(circle at 50% 40%, #2a2240, #0d0a18); }
-  .dCoach video, .dCoach canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .dCoach video { object-fit: fill; filter: saturate(.9) brightness(.85); }
-  .dCoach video[hidden] { display: none; }
-  .dYou { position: relative; }
-  .dPop { position: absolute; left: 0; right: 0; top: 34%; text-align: center; pointer-events: none; font: 400 calc(var(--h) * .22)/1 var(--display);
-    letter-spacing: 4px; opacity: 0; }
-  .dPop.on { animation: dPop 1.1s ease-out both; }
-  .dPop.r3 { color: #fff3c4; text-shadow: 0 0 16px #ffb300, 0 0 40px #ff8a00, 0 3px 0 #000; }
-  .dPop.r2 { color: #c8ffd9; text-shadow: 0 0 16px #2ecc71, 0 0 36px #1fae5c, 0 3px 0 #000; }
-  .dPop.r1 { color: #d3f4ff; text-shadow: 0 0 14px #36a9ff, 0 3px 0 #000; }
-  .dPop.r0 { color: #bbb; text-shadow: 0 3px 0 #000; }
-  @keyframes dPop { 0% { opacity: 0; transform: scale(.6); } 18% { opacity: 1; transform: scale(1.06); } 30% { transform: scale(1); } 75% { opacity: 1; } 100% { opacity: 0; transform: translateY(-14px); } }
-  @media (prefers-reduced-motion: reduce) { .dPop.on { animation: dPopR 1.1s linear both; } @keyframes dPopR { 0%, 80% { opacity: 1; } 100% { opacity: 0; } } }
-  .dStreak { position: absolute; right: 14px; bottom: 12px; background: #000a; border-radius: 40px; padding: 6px 14px; font-size: 17px; font-weight: 800;
-    color: #ffe9a6; text-shadow: 0 0 10px #ff9a1f; }
-  .dStreak:empty { display: none; }
-  .dLane { width: calc(var(--h) * 3.111 + 28px); display: flex; align-items: center; gap: 14px; margin-top: 14px; }
-  .dLane small { color: #9a8fc0; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; font-size: 13px; white-space: nowrap; }
-  .dLane canvas { flex: 1; height: 86px; min-width: 0; }
-  #dance .wMeter { width: calc(var(--h) * 3.111 + 28px); }
-  #dance .wBar b.st { background: #ffe9a6; box-shadow: 0 0 8px #ffb300; width: 2px; }
-  #dance .wBar b.st::after { content: '★'; position: absolute; top: -1px; left: 4px; font-size: 13px; color: #ffe9a6; line-height: 22px; }
-  .dNote { color: #aaa; font-size: 15px; margin-top: 8px; text-align: center; }
-  .dNote:empty { display: none; }
-  .dEnd { display: flex; flex-direction: column; align-items: center; gap: 18px; }
-  .dEnd[hidden] { display: none; }
-  .dBig { display: flex; align-items: baseline; gap: 22px; }
-  .dBig b { font: 400 min(120px, 15vh)/1 var(--display); letter-spacing: 2px; color: #fff; text-shadow: 0 0 24px #8a7dff, 0 0 60px #36e3ff88; }
-  .dBig span { font-size: 54px; color: #ffd76a; letter-spacing: 6px; text-shadow: 0 0 18px #ff9a1f; }
-  .dBig em { font-style: normal; font-size: 20px; font-weight: 800; color: #ffe9a6; background: #c8321f; border-radius: 40px; padding: 6px 14px; align-self: center; }
-  .dCounts { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
-  .dCounts span { background: #ffffff12; border-radius: 40px; padding: 8px 16px; font-size: 17px; font-weight: 700; }
-  .dCounts i { font-style: normal; font-family: var(--display); font-size: 22px; letter-spacing: 1px; margin-right: 8px; }
-  .dCounts .r3 i { color: #ffd76a; } .dCounts .r2 i { color: #7dffa8; } .dCounts .r1 i { color: #7fd0ff; } .dCounts .r0 i { color: #aaa; }
-  .dShots { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
-  .dShots .pc { width: min(230px, 21vw, 26vh); background: #f4f1ea; color: #111; border-radius: 8px; padding: 8px 8px 10px; box-shadow: 0 16px 40px #000a; }
-  .dShots .pc:nth-child(odd) { transform: rotate(-2deg); } .dShots .pc:nth-child(even) { transform: rotate(1.5deg); }
-  .dShots img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; background: #222; }
-  .dShots .pc div { display: flex; justify-content: space-between; align-items: baseline; margin-top: 7px; }
-  .dShots b { font: 400 24px/1 var(--display); letter-spacing: 1px; color: #c8321f; } .dShots em { font-style: normal; font-size: 14px; color: #555; font-weight: 700; }
-  .cdMsg { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 2; white-space: nowrap;
-    background: rgba(0,0,0,.72); border-radius: 40px; padding: 9px 22px; font-size: clamp(18px, 1.7vw, 26px); font-weight: 800; color: #fff; }
-  .cdMsg.ok { color: #7dffa8; box-shadow: 0 0 0 2px #2ecc71; }
-  .cdMsg[hidden] { display: none; }
-  .dMoveName { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); white-space: nowrap; background: rgba(0,0,0,.7);
-    border-radius: 40px; padding: 7px 18px; font-size: clamp(16px, 1.5vw, 22px); font-weight: 800; color: #c9f6ff; box-shadow: 0 0 0 1px #36e3ff66; }
-  .dMoveName:empty { display: none; }
-  .dMoveName.g { color: #ffe9a6; box-shadow: 0 0 0 2px #ffb300, 0 0 18px #ff9a1f88; }
-  .dCoach video { filter: brightness(.38) saturate(.7) blur(1px) !important; }
-  .dPop.r4 { color: #fff3c4; text-shadow: 0 0 16px #ffb300, 0 0 40px #ff8a00, 0 3px 0 #000; }
-  #dance .dPop.r3 { color: #ffe0f7; text-shadow: 0 0 16px #ff5fd2, 0 0 36px #b07dff, 0 3px 0 #000; }
-  .dPop.rg { color: #fff3c4; text-shadow: 0 0 18px #ffb300, 0 0 50px #ff8a00, 0 3px 0 #000; font-size: calc(var(--h) * .28); }
-  .dStreak b { font-family: var(--display); font-size: 24px; font-weight: 400; letter-spacing: 1px; }
-  #dance .wBar b.st.sup { background: #ff7be0; box-shadow: 0 0 8px #ff5fd2; }
-  #dance .wBar b.st.sup::after { content: '✦'; color: #ffb6ee; }
-  .dBig i.sup { font-style: normal; font: 400 54px/1 var(--display); letter-spacing: 3px; color: #ffd9f6;
-    text-shadow: 0 0 18px #ff5fd2, 0 0 40px #8a7dff; }
-  .dCounts .r4 i { color: #ffd76a; } .dCounts .r3 i { color: #ff9be6; } .dCounts .gold i { color: #ffcf5a; }
-  .dShots .pc.g { box-shadow: 0 0 0 3px #ffcf5a, 0 16px 40px #000a; }
   /* profile picker */
   #profiles { --red: #c8321f; position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column; align-items: center; justify-content: center;
     background: radial-gradient(ellipse 120% 80% at 50% -10%, #4b1517 0%, #210909 45%, #080303 100%); }
@@ -542,7 +470,7 @@
 
   #toast { background: #1c0a08e6; color: var(--tx); box-shadow: 0 0 0 1px var(--line), 0 20px 40px #0c0504; border-radius: 40px; font-weight: 500; font-size: 15px; backdrop-filter: blur(10px); }
 
-  /* profiles, warm-up, dance: the same void, lit from above */
+  /* profiles, warm-up: the same void, lit from above */
   #profiles { background: radial-gradient(ellipse 22% 60% at 50% -10%, #ffd2b82a, #0c050400 70%), radial-gradient(ellipse 50% 12% at 50% 100%, #e5482a1c, #0c050400 70%), #0c0504; }
   #profiles .brand { position: absolute; left: 6vw; top: 6vh; }
   #profiles h1 { font: 400 clamp(40px, 4.4vw, 68px)/1 var(--serif); color: #fff; margin-bottom: 46px; text-shadow: 0 0 40px #c86a4c33; }
@@ -552,9 +480,8 @@
   .prof:hover .pic, .prof:focus-visible .pic { outline-color: #fff; box-shadow: 0 0 40px #c86a4c55; }
   .prof.add .pic { background: #160807; color: #fff; }
   .manageBtn { background: none; border-color: var(--line); color: var(--tx); font-weight: 500; font-size: 17px; }
-  #warmup, #dance { background: radial-gradient(ellipse 36% 55% at 50% -8%, #ffd2b81f, #0c050400 70%), #0c0504; }
-  #dance > .wTop { background: linear-gradient(#0c0504, #0c050400); }
-  .wHead small, #dance .wHead small { color: var(--mut); font-weight: 500; letter-spacing: .04em; text-transform: none; }
+  #warmup { background: radial-gradient(ellipse 36% 55% at 50% -8%, #ffd2b81f, #0c050400 70%), #0c0504; }
+  .wHead small { color: var(--mut); font-weight: 500; letter-spacing: .04em; text-transform: none; }
   .wHead h1 { font: 400 clamp(32px, 3.8vw, 56px)/1.05 var(--serif); color: #fff; }
   html[lang=zh] .wHead h1 { font-family: var(--han); font-weight: 300; letter-spacing: .08em; }
   .wDots i { height: 2px; border-radius: 0; } .wDots i.cur { background: #fff; box-shadow: 0 0 8px #c86a4c; }
@@ -584,7 +511,7 @@
   .hero::after { background: linear-gradient(90deg, #0c0504f0 0%, #24121066 32%, #0000 58%), linear-gradient(0deg, var(--ink) 0%, #0000 24%); }
   .hero .meta .age { border-color: #dcae9266; }
   #profiles { background: radial-gradient(ellipse 24% 60% at 50% -10%, #c8584022, #0000 70%), radial-gradient(ellipse 55% 14% at 50% 100%, #5e1d1722, #0000 70%), var(--ink); }
-  #warmup, #dance { background: radial-gradient(ellipse 36% 55% at 50% -8%, #c858401c, #0000 70%), var(--ink); }
+  #warmup { background: radial-gradient(ellipse 36% 55% at 50% -8%, #c858401c, #0000 70%), var(--ink); }
   .card.mode { background: radial-gradient(ellipse 50% 90% at 70% 0%, #86301f2a, #0000 70%), #160807; }
   .wDots i.cur, .card .bar i { background: #dcae92; }
   .pic.xr, .av.xr { background: var(--ink) !important; }
@@ -737,24 +664,6 @@
   <div class="wMeter" id="wMeter"><div class="wBar"><i id="wFill"></i><b id="wMark"></b></div><div class="wPct" id="wPct"></div></div>
   <div class="wBtns" id="wBtns"></div>
 </div>
-<div id="dance" hidden>
-  <div class="wTop"><span class="brand"><span data-i="brand"></span></span>
-    <div class="dTimer" id="dTimer"></div><button class="wSkipAll dSkip" id="dSkip" data-i="d_skip"></button><button class="wSkipAll" id="dExit" data-i="d_exit"></button></div>
-  <div class="wHead"><small id="dKicker"></small><h1 id="dTitle"></h1><p id="dSub"></p></div>
-  <div class="wStage" id="dStage">
-    <div class="wPanel dCoach"><video id="dFilm" playsinline preload="auto"></video><canvas id="dCoach" width="960" height="720"></canvas>
-      <span class="wTag" data-i="d_coach"></span><div class="dMoveName" id="dMoveName"></div></div>
-    <div class="wPanel wYou dYou" id="dYou"><video id="dCam" playsinline muted></video><canvas id="dSk" width="1280" height="720"></canvas>
-      <span class="wTag" data-i="w_you"></span><div class="wNoCam" id="dNoCam" hidden></div>
-      <div class="dPop" id="dPop" aria-live="polite"></div><div class="dStreak" id="dStreak"></div>
-      <div class="wGong" id="dGong" aria-hidden="true">仓</div><div class="cdMsg" id="dCdMsg" hidden aria-live="polite"></div></div>
-  </div>
-  <div class="dLane" id="dLane"><small data-i="d_next"></small><canvas id="dNext" width="1400" height="172"></canvas></div>
-  <div class="wMeter" id="dMeter"><div class="wBar" id="dBar"><i id="dFill"></i></div><div class="wPct" id="dScore"></div></div>
-  <div class="dNote" id="dNote"></div>
-  <div class="dEnd" id="dEnd" hidden></div>
-  <div class="wBtns" id="dBtns"></div>
-</div>
 <div id="theatre" role="dialog" aria-label="Rhythm You Can See">
   <canvas id="tCanvas" aria-hidden="true"></canvas>
   <div class="tGate" id="tGate"><button id="enterBtn" data-i="enter_btn"></button></div>
@@ -788,7 +697,6 @@
 </div>
 
 <script src="data.js"></script>
-<script src="dance.js"></script>
 <script type="module">
 const D = window.KANXI;
 const sequences = {};
@@ -833,13 +741,6 @@ const L = {
     w_cam_title: '先看看摄像头', w_full_camera: '往后站，让头、双臂和双脚都在画面里。', w_cam_sub: '坐好或站好，让头、肩膀和双臂都在画面里。', w_cam_ok: '看到你了！✓',
     w_cam_wait: '还没看到你：往后退一点，让肩膀和手臂入镜。', w_cam_none: '摄像头还没开…',
     w_pose_sub: h => h, w_hold: '摆稳…', w_nice: '漂亮！仓！', w_match: p => `匹配 ${p}%`,
-    d_btn: '♪ 跟着跳 30 秒', d_kicker: '跟着跳 · 30 秒', d_title: '卡片滑到框里的时候，摆出那个动作', d_sub: '跟着发光的小人做，像照镜子一样。金色卡片是大动作，分数更高。不想做的动作可以跳过。', d_skip: '跳过这个动作 ⏭', d_skipped: '跳过', d_skipped_n: n => `跳过 ${n} 个`,
-    d_coach: '跟着做', d_next: '接下来', d_ready: '准备跟着跳！', d_exit: '退出 ✕', d_rate: ['错过', '还行', '不错', '很棒', '完美'], d_yeah: '好！', d_gold: '金色动作', d_combo: '连击', d_superstar: '超级明星',
-    d_moves: { open: '双臂展开', shan: '山膀', tuo: '托掌', whip: '执鞭', rein: '勒马', up: '双托掌', cross: '云手', liang: '亮相！' },
-    d_streak: n => `🔥 连续 ${n} 个`, d_pts: n => `${n} 分`, d_end_title: n => `${n}，跳得真好！`, d_end_low: n => `${n}，加油！`, d_end_sub: '这是你跳得最好的几个瞬间。',
-    d_best_streak: n => `最长连击 ${n}`, d_new_best: '新纪录！', d_prev_best: p => `你的最好成绩 ${p}%`, d_again: '↻ 再跳一次',
-    d_nofilm: '还没有载入影片：跟着会动的小人跳。载入影片就能听到音乐。', d_card: '跟着跳', d_card_sub: '30 秒 · 手臂和上半身', d_b: '30 秒',
-    d_scene: '▶ 整段亮相',
     w_skip: '跳过这个', w_next: '下一个 ▶', w_start: '开始热身 ▶', w_done_title: n => `${n}，准备好了！`,
     w_done_sub: '热身完成。现在跟着整段唱段一起来。', w_play: '▶ 开始整段', w_home: '去首页', scene_recap: '整段回顾', scene_replay: '再玩一次',
     star_word: ['跳过了', '摆住了', '很好', '完美'], star_legend: '★ 摆住这个亮相 · ★★ 摆得 80% 以上 · ★★★ 摆得 90% 以上',
@@ -888,13 +789,6 @@ const L = {
     w_cam_title: "Let's check your camera", w_full_camera: 'Step back until your head, arms, and feet are all in the picture.', w_cam_sub: 'Sit or stand so your head, shoulders and both arms are in the picture.', w_cam_ok: 'We can see you! ✓',
     w_cam_wait: "Can't see you yet: move back so your shoulders and arms are in the picture.", w_cam_none: 'Starting the camera…',
     w_pose_sub: h => h, w_hold: 'Hold it…', w_nice: 'Nice! 仓!', w_match: p => `Match ${p}%`,
-    d_btn: '♪ Dance 30 s', d_kicker: 'Dance along · 30 seconds', d_title: 'Hit each pose as its card reaches the box', d_sub: 'Copy the glowing dancer like a mirror. Gold cards are big moves worth more. Skip any move you don’t want to do.', d_skip: 'Skip this move ⏭', d_skipped: 'SKIPPED', d_skipped_n: n => `${n} skipped`,
-    d_coach: 'Copy me', d_next: 'Coming up', d_ready: 'Get ready to dance!', d_exit: 'Exit ✕', d_rate: ['MISS', 'OK', 'GOOD', 'SUPER', 'PERFECT'], d_yeah: 'YEAH!', d_gold: 'Gold moves', d_combo: 'combo', d_superstar: 'SUPERSTAR',
-    d_moves: { open: 'Arms open · 双臂展开', shan: 'Mountain arm · 山膀', tuo: 'Palm over head · 托掌', whip: 'Whip up · 执鞭', rein: 'Rein pull · 勒马', up: 'Both palms up · 双托掌', cross: 'Cloud hands · 云手', liang: 'Strike a pose! · 亮相' },
-    d_streak: n => `🔥 ${n} in a row`, d_pts: n => `${n} pts`, d_end_title: n => `Great dancing, ${n}!`, d_end_low: n => `Nice try, ${n}!`, d_end_sub: 'Here are your best moments.',
-    d_best_streak: n => `Best streak ${n}`, d_new_best: 'New best!', d_prev_best: p => `Your best ${p}%`, d_again: '↻ Dance again',
-    d_nofilm: 'No film loaded: follow the moving figure. Load the film to hear the music.', d_card: 'Dance Along', d_card_sub: '30 seconds · arms and upper body', d_b: '30 s',
-    d_scene: '▶ Pose scene',
     w_skip: 'Skip this pose', w_next: 'Next ▶', w_start: 'Start warm-up ▶', w_done_title: n => `You're ready, ${n}!`,
     w_done_sub: "Your warm-up is complete. Now do them with the whole scene.", w_play: '▶ Play the scene', w_home: 'Go to home', scene_recap: 'Your scene recap', scene_replay: 'Play again',
     star_word: ['Skipped', 'Held it', 'Great', 'Perfect'], star_legend: '★ held the pose · ★★ held it at 80%+ · ★★★ held it at 90%+',
@@ -1154,7 +1048,7 @@ function trackAttempt(att, sc, now) {
   }
 }
 function showResult(att) {
-  if (!att || (typeof DN !== 'undefined' && DN.on)) { $('result').hidden = true; return; }   // no snapshot cards over dance along
+  if (!att) { $('result').hidden = true; return; }
   if (att.stars > 0) { att.stars = heldStars(att.best); if (!W.on) award(att.id, S.mode, att.best); }   // held it: stars come only from the % shown
   const i = activePoses().findIndex(p => p.id === att.id);
   $('rcImg').src = att.shot || outlineSrc(activePoses()[i], S.mode);
@@ -1298,9 +1192,9 @@ const htmlCache = {};
 const CD = 3;   // seconds of countdown each pose stays on screen
 function renderCountdown() {
   const c = S.cd;
-  // in the warm-up and the dance, the message goes in a pill on your camera panel, clear of the title
-  const pill = W.on ? 'wCdMsg' : (typeof DN !== 'undefined' && DN.on) ? 'dCdMsg' : null;
-  for (const id of ['wCdMsg', 'dCdMsg']) if (id !== pill || !c) $(id).hidden = true;
+  // in the warm-up, the message goes in a pill on your camera panel, clear of the title
+  const pill = W.on ? 'wCdMsg' : null;
+  for (const id of ['wCdMsg']) if (id !== pill || !c) $(id).hidden = true;
   if (!c) { if (!$('countdown').hidden) { $('countdown').hidden = true; htmlCache.countdown = ''; } return; }
   $('countdown').hidden = false;
   if (pill) {
@@ -1366,7 +1260,6 @@ function frame(nowMs) {
   }
   detect();
   warmTick(now, dt);
-  danceTick(now, dt);
   const live = liveScene();
   $('stage').classList.toggle('liveRoutine', live);
   const match = live || S.onHome ? 0 : tickMatch(now);
@@ -1478,12 +1371,6 @@ addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT' && e.target.type === 'range') return;
   const k = e.key.toLowerCase();
   if (k === 'l') { setLang(LANG === 'en' ? 'zh' : 'en'); return; }
-  if (DN.on) {
-    if (k === 'escape') endDance('home');
-    else if (k === 'enter' && DN.phase === 'end') endDance('again');
-    else if (k === 's' && DN.phase !== 'end') dSkipNext();
-    return;
-  }
   if (W.on) {
     if (k === 'n' || k === 'arrowright' || k === 'enter') { if (W.step <= activePoses().length) wGo(W.step + 1); }
     else if (k === 'arrowleft' && W.step > 0) wGo(W.step - 1);
@@ -1639,7 +1526,7 @@ function wDraw(good) {
   for (const i of [0, 11, 12, 13, 14, 15, 16]) { const p = S.lm[i]; if ((p.visibility ?? 1) < VIS) continue; wctx.beginPath(); wctx.arc(X(p), Y(p), 9, 0, 7); wctx.fill(); }
 }
 function warmTick(now, dt) {
-  if (!W.on || DN.on) return;
+  if (!W.on) return;
   if (cam.srcObject && wCam.srcObject !== cam.srcObject) { wCam.srcObject = cam.srcObject; wCam.play().catch(() => {}); }
   const live = camLive();
   $('wNoCam').hidden = live; if (!live) $('wNoCam').textContent = t('w_cam_none');
@@ -1688,280 +1575,6 @@ function warmTick(now, dt) {
 }
 
 
-// ----- the move set: Peking-opera arm positions, drawn as clean glowing figures -----
-// Each arm: [upper-arm direction, forearm direction] in degrees: 0 = straight down, 90 = straight out to the side,
-// 180 = straight up, below 0 = across the body. "a" is the arm on the left of the picture, "b" the right.
-const MOVES = {
-  open:   { a: [105, 120], b: [105, 120] },     // 双臂展开 arms open wide
-  shanL:  { a: [92, 72],   b: [35, -70] },      // 山膀 one arm out, rounded; other hand on the hip
-  shanR:  { a: [35, -70],  b: [92, 72] },
-  tuoL:   { a: [150, 235], b: [35, -70] },      // 托掌 one hand curved over the head, other hand on the hip
-  tuoR:   { a: [35, -70],  b: [150, 235] },
-  whipL:  { a: [135, 145], b: [55, 55] },        // 执鞭 whip arm up and out, other hand low
-  whipR:  { a: [55, 55],   b: [135, 145] },
-  rein:   { a: [40, -80],  b: [40, -80] },      // 勒马 both fists pulled in to the chest
-  up:     { a: [160, 185], b: [160, 185] },     // 双托掌 both hands up over the head
-  crossL: { a: [70, -35],  b: [100, 112] },     // 云手 one forearm across the chest, the other arm sweeping out
-  crossR: { a: [100, 112], b: [70, -35] },
-  liangL: { a: [168, 178], b: [90, 90] },       // 亮相 one hand high, one straight out (gold move)
-  liangR: { a: [90, 90],   b: [168, 178] },
-};
-// figure in "body units": shoulders 1 apart, upper arm .78, forearm .72, torso 1.45
-function moveJoints(m) {
-  const P = {}, rad = d => d * Math.PI / 180;
-  P.ls = [-.5, 0]; P.rs = [.5, 0]; P.lh = [-.36, 1.45]; P.rh = [.36, 1.45]; P.nose = [0, -.62]; P.le = [-.16, -.66]; P.re = [.16, -.66];
-  const arm = (s, [u, f], side) => {   // side -1 = picture-left arm (goes out to the left)
-    const e = [s[0] + side * Math.sin(rad(u)) * .78, s[1] + Math.cos(rad(u)) * .78];
-    const w = [e[0] + side * Math.sin(rad(f)) * .72, e[1] + Math.cos(rad(f)) * .72];
-    return [e, w];
-  };
-  [P.lel, P.lw] = arm(P.ls, MOVES[m].a, -1); [P.rel, P.rw] = arm(P.rs, MOVES[m].b, 1);
-  return P;
-}
-const IDLE = { a: [10, 4], b: [10, 4] };
-// a move as camera landmarks, so it can be scored with the same features() as the player
-function moveLandmarks(P) {
-  const lm = Array.from({ length: 33 }, () => ({ x: .5, y: 2, visibility: 0 }));
-  const put = (i, [x, y]) => lm[i] = { x: .5 + x * .09 / ASPECT, y: .35 + y * .09, visibility: 1 };
-  // the picture-left arm is the person's right side (landmarks 12 / 14 / 16)
-  put(0, P.nose); put(7, P.re); put(8, P.le); put(12, P.ls); put(11, P.rs); put(14, P.lel); put(13, P.rel);
-  put(16, P.lw); put(15, P.rw); put(24, P.lh); put(23, P.rh);
-  return lm;
-}
-const MOVE_F = {}; for (const m in MOVES) MOVE_F[m] = features(moveLandmarks(moveJoints(m)));
-
-// ----- dance along: 30 seconds, Just-Dance style -----
-// Move cards slide along a lane to a hit marker. Each move is rated when it lands: how close your arms were to
-// the position (best moment from just before the hit to 0.65 s after, so you may be a little late).
-// SUPER and PERFECT build a x2 / x3 / x4 multiplier; GOOD drops it one step; OK or MISS ends it.
-const DZ = window.KANXI_DANCE;
-const DS_SCALE = { wrist_l_y: .45, wrist_r_y: .45, elbow_l_angle: 50, elbow_r_angle: 50, arm_l_raise: 40, arm_r_raise: 40 };
-const DS_W = { wrist_l_y: 2, wrist_r_y: 2, elbow_l_angle: 1.2, elbow_r_angle: 1.2, arm_l_raise: 1.3, arm_r_raise: 1.3 };
-const D_RATE = [0.55, 0.72, 0.86, 0.95];          // OK, GOOD, SUPER, PERFECT (about 40° / 35° / 25° / 15° off)
-const D_PTS = [0, 30, 60, 80, 100], D_GOLD_PTS = 200;
-const D_BEFORE = 0.45, D_AFTER = 0.75, D_HOLD = 0.3;
-function dOne(f, g, swap) {
-  let n = 0, d = 0;
-  for (const k in DS_SCALE) {
-    if (!(k in g)) continue;
-    d += DS_W[k]; const fk = swap ? (SWAP[k] || k) : k;
-    if (fk in f) { const e = Math.abs(f[fk] - g[k]) / DS_SCALE[k]; n += DS_W[k] * Math.max(0, 1 - e * e); }
-  }
-  return d ? n / d : 0;
-}
-const dScore = (f, m) => f ? Math.max(dOne(f, MOVE_F[m], false), dOne(f, MOVE_F[m], true)) : 0;   // either arm may lead
-const dRating = s => s >= D_RATE[3] ? 4 : s >= D_RATE[2] ? 3 : s >= D_RATE[1] ? 2 : s >= D_RATE[0] ? 1 : 0;
-// stars come from the ratings alone (the % of a perfect run); the multiplier only adds to the big points number
-const D_MAX = DZ ? DZ.moves.reduce((s, mv) => s + (mv.gold ? D_GOLD_PTS : D_PTS[4]), 0) : 1;
-const D_STARS = [.35, .55, .75, .9];             // ★ ★★ ★★★ and SUPERSTAR
-const dStars = p => D_STARS.filter(x => p >= x).length;
-// skipped moves leave the total, so skipping never costs stars
-const dMax = () => Math.max(1, D_MAX - (DN.skipMax || 0));
-const DN = { on: false };
-const dFilm = $('dFilm'), dCam = $('dCam'), dSkCtx = $('dSk').getContext('2d'), dCoachCtx = $('dCoach').getContext('2d'), dNextCtx = $('dNext').getContext('2d');
-const dHasFilm = () => !!(S.filmOK && film.currentSrc);
-const moveName = m => t('d_moves')[m.replace(/[LR]$/, '')];
-function startDance() {
-  if (!DZ) return;
-  W.on = false; $('warmup').hidden = true; showResult(null); heroVid.pause();
-  if (S.filmOK && !film.paused) film.pause();
-  Object.assign(DN, { on: true, phase: 'intro', next: 0, open: [], points: 0, level: 1, streak: 0, bestStreak: 0,
-    counts: [0, 0, 0, 0, 0], gold: 0, base: 0, skip: new Set(), skipMax: 0, moments: [], env: 0, hitEnv: 0, popAt: -9, prevBest: player.danceBest || 0, tf: DZ.start - 3.4 });
-  const useFilm = dHasFilm();
-  dFilm.hidden = !useFilm;
-  if (useFilm) {
-    if (dFilm.src !== film.currentSrc) dFilm.src = film.currentSrc;
-    dFilm.muted = false; dFilm.volume = 1;
-    const go = () => { dFilm.currentTime = DN.tf; dFilm.play().catch(() => { dFilm.muted = true; dFilm.play().catch(() => {}); }); };
-    dFilm.readyState >= 1 ? go() : dFilm.addEventListener('loadedmetadata', go, { once: true });
-  }
-  $('dance').hidden = false; renderDance();
-}
-function endDance(where) {
-  DN.on = false; dFilm.pause(); $('dance').hidden = true; S.cd = null;
-  if (where === 'again') { startDance(); return; }
-  if (where === 'scene') { startGame({ practice: false }); return; }
-  renderHome(); playHeroVid();
-}
-// film time of the dance: the film itself when it plays, otherwise a clock
-function dTime(dt) {
-  if (!dFilm.hidden && !dFilm.paused && dFilm.readyState >= 2) DN.tf = dFilm.currentTime;
-  else DN.tf += dt;
-  return DN.tf;
-}
-const D_WORDS = ['MISS', 'OK', 'GOOD', 'SUPER', 'PERFECT'];
-function renderDance() {
-  const end = DN.phase === 'end';
-  $('dStage').hidden = end; $('dLane').hidden = end; $('dMeter').hidden = end; $('dEnd').hidden = !end; $('dTimer').hidden = end; $('dSkip').hidden = end;
-  const btns = $('dBtns'); btns.innerHTML = '';
-  if (end) {
-    const pct = Math.round(100 * DN.base / dMax()), st = dStars(pct / 100);
-    const newBest = pct > DN.prevBest;
-    if (newBest) { player.danceBest = pct; saveProfiles(); }
-    $('dKicker').textContent = ''; $('dTitle').textContent = t(pct >= 50 ? 'd_end_title' : 'd_end_low')(profName(player)); $('dSub').textContent = ''; $('dNote').textContent = '';
-    const shots = [...DN.moments].sort((a, b) => b.score - a.score).slice(0, 4).sort((a, b) => a.i - b.i);
-    const nGold = DZ.moves.filter(m => m.gold).length;
-    $('dEnd').innerHTML = `<div class="dBig"><b>${pct}%</b></div>
-      <div class="dShots">${shots.map(m => `<div class="pc${m.gold ? ' g' : ''}"><img src="${m.shot}" alt=""><div><b>${m.word}</b></div></div>`).join('')}</div>`;
-    btns.append(wButton('play', 'd_again', () => endDance('again')), wButton('more', 'w_home', () => endDance('home')));
-    return;
-  }
-  $('dKicker').textContent = ''; $('dTitle').textContent = t('d_title'); $('dSub').textContent = t('d_sub');
-  $('dNote').textContent = '';
-  $('dBar').querySelectorAll('b.st').forEach(b => b.remove());
-}
-// ---- the coach: a big glowing figure that moves into each position and lands it on the hit ----
-const lerpMove = (A, B, u) => ({ a: [0, 1].map(k => A.a[k] + (B.a[k] - A.a[k]) * u), b: [0, 1].map(k => A.b[k] + (B.b[k] - A.b[k]) * u) });
-const ease = u => u < .5 ? 2 * u * u : 1 - 2 * (1 - u) * (1 - u);
-function coachPose(tf) {
-  const mv = DZ.moves; let i = -1;
-  while (i + 1 < mv.length && mv[i + 1].t <= tf) i++;
-  const cur = i < 0 ? IDLE : MOVES[mv[i].m], nx = mv[i + 1];
-  if (!nx) return { pose: cur, i, target: i };
-  const prevT = i < 0 ? DZ.start - 1 : mv[i].t, trans = Math.min(0.6, (nx.t - prevT) * .6);
-  if (tf < nx.t - trans) return { pose: cur, i, target: i < 0 ? 0 : i };
-  return { pose: lerpMove(cur, MOVES[nx.m], ease((tf - (nx.t - trans)) / trans)), i, target: i + 1 };
-}
-function drawPerson(ctx, pose, cx, cy, k, o) {
-  MOVES._tmp = pose; const P = moveJoints('_tmp'); delete MOVES._tmp;
-  const X = p => cx + p[0] * k, Y = p => cy + p[1] * k;
-  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  // legs: still, dimmer (this is an upper-body dance)
-  if (o.legs) {
-    ctx.strokeStyle = o.dim; ctx.lineWidth = o.w * .8; ctx.shadowBlur = 0;
-    for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(X([s * .36, 1.45]), Y([0, 1.45])); ctx.lineTo(X([s * .5, 2.35]), Y([0, 2.35])); ctx.lineTo(X([s * .55, 3.15]), Y([0, 3.15])); ctx.stroke(); }
-  }
-  ctx.strokeStyle = o.color; ctx.lineWidth = o.w; ctx.shadowColor = o.glow; ctx.shadowBlur = o.w * o.blur;
-  const line = (...pts) => { ctx.beginPath(); ctx.moveTo(X(pts[0]), Y(pts[0])); for (const p of pts.slice(1)) ctx.lineTo(X(p), Y(p)); ctx.stroke(); };
-  line(P.ls, P.rs); line(P.ls, P.lh, P.rh, P.rs);
-  line(P.ls, P.lel, P.lw); line(P.rs, P.rel, P.rw);
-  ctx.beginPath(); ctx.arc(X(P.nose), Y([0, -.68]), .3 * k, 0, 7); ctx.stroke();
-  ctx.fillStyle = o.hand; ctx.shadowBlur = o.w;
-  for (const w of [P.lw, P.rw]) { ctx.beginPath(); ctx.arc(X(w), Y(w), o.w * .85, 0, 7); ctx.fill(); }
-  ctx.shadowBlur = 0;
-}
-function dDrawCoach(tf, now) {
-  const c = dCoachCtx; c.clearRect(0, 0, 960, 720);
-  const { pose, i, target } = coachPose(tf), mv = DZ.moves[i];
-  const gold = mv && mv.gold && tf - mv.t < 1.2;
-  DN.hitEnv = approach(DN.hitEnv, mv && tf - mv.t < .35 ? 1 : 0, 3.33, 1.4, Math.min(.1, now - (DN.lastNow || now))); DN.lastNow = now;
-  drawPerson(c, pose, 480, 255, 104, { w: 17 + 5 * DN.hitEnv, blur: 1.3 + 1.2 * DN.hitEnv, legs: true, hand: '#fff',
-    color: gold ? '#fff1c2' : '#dffbff', glow: gold ? '#ffae00' : '#36e3ff', dim: dFilm.hidden ? 'rgba(160,210,255,.35)' : 'rgba(220,240,255,.45)' });
-  // name of the position he is in or moving into, so you learn the opera vocabulary
-  const up = DZ.moves[target];
-  const name = up ? moveName(up.m) + (DN.skip.has(target) ? ` · ${t('d_skipped')}` : '') : '';
-  if ($('dMoveName').textContent !== name) $('dMoveName').textContent = name;
-  $('dMoveName').classList.toggle('g', !!(up && up.gold));
-}
-// ---- the lane: cards slide from the right to the hit marker on the left ----
-const LANE_X = 110, LANE_PX = 230;   // marker position, pixels per second
-function dDrawLane(tf) {
-  const c = dNextCtx, Wd = 1400, Hd = 172; c.clearRect(0, 0, Wd, Hd);
-  // glowing rail
-  const g = c.createLinearGradient(0, 0, Wd, 0); g.addColorStop(0, 'rgba(54,227,255,.55)'); g.addColorStop(1, 'rgba(138,125,255,.08)');
-  c.fillStyle = g; c.beginPath(); c.roundRect(20, 78, Wd - 40, 16, 8); c.fill();
-  // hit marker
-  c.strokeStyle = '#fff'; c.lineWidth = 5; c.shadowColor = '#36e3ff'; c.shadowBlur = 18 + 20 * DN.hitEnv;
-  c.beginPath(); c.roundRect(LANE_X - 72, 8, 144, Hd - 16, 18); c.stroke(); c.shadowBlur = 0;
-  for (const [i, mv] of DZ.moves.entries()) {
-    const x = LANE_X + (mv.t - tf) * LANE_PX;
-    if (x < -90 || x > Wd + 90) continue;
-    const past = mv.t < tf, a = (past ? Math.max(0, 1 - (tf - mv.t) / .6) : 1) * (DN.skip.has(i) ? .28 : 1);
-    if (a <= 0) continue;
-    c.globalAlpha = a;
-    c.fillStyle = mv.gold ? 'rgba(255,190,60,.28)' : 'rgba(255,255,255,.09)';
-    c.beginPath(); c.roundRect(x - 64, 14, 128, Hd - 28, 14); c.fill();
-    if (mv.gold) { c.strokeStyle = '#ffcf5a'; c.lineWidth = 3; c.shadowColor = '#ff9a1f'; c.shadowBlur = 14; c.stroke(); c.shadowBlur = 0; }
-    drawPerson(c, MOVES[mv.m], x, 66, 29, { w: 6.5, blur: 1.2, legs: false, hand: '#fff',
-      color: mv.gold ? '#fff1c2' : '#e6fdff', glow: mv.gold ? '#ffae00' : '#8a7dff' });
-  }
-  c.globalAlpha = 1;
-}
-function dSkeleton(good) {
-  dSkCtx.clearRect(0, 0, 1280, 720);
-  if (!S.lm) return;
-  const [X, Y] = coverMap(1280, 720);
-  dSkCtx.strokeStyle = good ? 'rgba(120,255,160,.95)' : 'rgba(255,255,255,.9)'; dSkCtx.lineWidth = 7; dSkCtx.lineCap = 'round';
-  dSkCtx.shadowColor = good ? '#2ecc71' : '#000'; dSkCtx.shadowBlur = 12;
-  for (const [a, b] of SKEL) { const p = S.lm[a], q = S.lm[b];
-    if ((p.visibility ?? 1) < VIS || (q.visibility ?? 1) < VIS) continue;
-    dSkCtx.beginPath(); dSkCtx.moveTo(X(p), Y(p)); dSkCtx.lineTo(X(q), Y(q)); dSkCtx.stroke(); }
-  dSkCtx.shadowBlur = 0;
-}
-// skip: the move being scored now, or else the next one coming; each press skips one more.
-// A skipped move gets no rating, keeps your combo, and leaves the star total.
-function dSkipTarget() {
-  if (!DN.on || DN.phase === 'end') return -1;
-  let i = DN.open.length ? DN.open[0].i : DN.next;
-  while (i < DZ.moves.length && DN.skip.has(i)) i++;
-  return i < DZ.moves.length ? i : -1;
-}
-function dSkipNext() {
-  const i = dSkipTarget(); if (i < 0) return;
-  const mv = DZ.moves[i];
-  DN.skip.add(i); DN.skipMax += mv.gold ? D_GOLD_PTS : D_PTS[4];
-  DN.open = DN.open.filter(w => w.i !== i);
-  const pop = $('dPop'); pop.className = 'dPop'; void pop.offsetWidth;
-  pop.className = 'dPop on r0'; pop.textContent = t('d_skipped');
-}
-function dFinish(w) {
-  const mv = DZ.moves[w.i];
-  // you have to hold the position: the score is your best 0.3-second stretch, so sweeping through it doesn't count
-  let sc = 0; const sm = w.scores;
-  for (let a = 0; a < sm.length; a++) {
-    let sum = 0, n = 0; for (let b = a; b < sm.length && sm[b][0] - sm[a][0] <= D_HOLD; b++) { sum += sm[b][1]; n++; }
-    if (sm[sm.length - 1][0] - sm[a][0] >= D_HOLD * .8) sc = Math.max(sc, sum / n);
-  }
-  let r = dRating(sc), word, pts;
-  if (mv.gold) { const hit = r >= 2; word = hit ? t('d_yeah') : t('d_rate')[0]; pts = hit ? D_GOLD_PTS : 0; if (hit) DN.gold++; r = hit ? 4 : 0; }
-  else { word = t('d_rate')[r]; pts = D_PTS[r]; }
-  DN.counts[r]++;
-  DN.points += pts * DN.level; DN.base += pts;
-  DN.level = r >= 3 ? Math.min(4, DN.level + 1) : r === 2 ? Math.max(1, DN.level - 1) : 1;
-  DN.streak = r >= 3 ? DN.streak + 1 : r === 2 ? DN.streak : 0; DN.bestStreak = Math.max(DN.bestStreak, DN.streak);
-  if (w.shot) DN.moments.push({ i: w.i, m: mv.m, gold: mv.gold, score: sc, word, shot: w.shot });
-  const pop = $('dPop'); pop.className = 'dPop'; void pop.offsetWidth;
-  pop.className = 'dPop on ' + (mv.gold && r ? 'rg' : 'r' + r); pop.textContent = word;
-  if (r >= 4 || (mv.gold && r)) DN.popAt = performance.now() / 1000;
-}
-function danceTick(now, dt) {
-  if (!DN.on) return;
-  if (cam.srcObject && dCam.srcObject !== cam.srcObject) { dCam.srcObject = cam.srcObject; dCam.play().catch(() => {}); }
-  const live = camLive();
-  $('dNoCam').hidden = live; if (!live) $('dNoCam').textContent = t('w_cam_none');
-  if (DN.phase === 'end') return;
-  const tf = dTime(dt);
-  dDrawCoach(tf, now); dDrawLane(tf);
-  const f = S.lm ? features(S.lm) : null;
-  if (DN.phase === 'intro') {
-    const left = DZ.start - tf;
-    if (left > 0) S.cd = left <= 3 ? { n: Math.ceil(left), ok: false, sub: t('d_ready') } : null;
-    else DN.phase = 'play';
-  }
-  // open a scoring window for each move from just before its hit until a little after
-  while (DN.next < DZ.moves.length && tf >= DZ.moves[DN.next].t - D_BEFORE) { if (!DN.skip.has(DN.next)) DN.open.push({ i: DN.next, scores: [], best: 0, shot: null, at: -9 }); DN.next++; }
-  let live2 = 0;
-  for (const w of DN.open) {
-    const sc = dScore(f, DZ.moves[w.i].m); w.scores.push([tf, sc]); live2 = Math.max(live2, sc);
-    if (sc > w.best + .02 && now - w.at > .2) { w.best = sc; w.at = now; w.shot = snapshot() || w.shot; }
-  }
-  while (DN.open.length && tf >= DZ.moves[DN.open[0].i].t + D_AFTER) dFinish(DN.open.shift());
-  dSkeleton(live2 >= D_RATE[1]);
-  if (tf >= DZ.end) { DN.phase = 'end'; dFilm.pause(); S.cd = null; renderDance(); return; }
-  // score bar, timer, multiplier, gong glow (rises and fades, never flashes)
-  const pct = DN.base / dMax();
-  $('dFill').style.width = Math.min(100, 100 * pct) + '%'; $('dFill').classList.toggle('ok', pct >= D_STARS[2]);
-  $('dScore').textContent = Math.round(100 * Math.min(1, pct)) + '%';
-  const left = Math.max(0, Math.ceil(Math.min(DZ.end - DZ.start, DZ.end - tf)));
-  $('dTimer').textContent = `0:${String(left).padStart(2, '0')}`;
-  const skb = $('dSkip'); if (skb) skb.disabled = dSkipTarget() < 0;
-  setHTML('dStreak', '');
-  DN.env = approach(DN.env, now - DN.popAt < 0.6 ? 1 : 0, 2.86, 1.0, dt);
-  $('dGong').style.opacity = DN.env;
-  $('dYou').style.boxShadow = DN.env > .05 ? `0 0 0 4px rgba(255,200,80,${DN.env}), 0 0 40px rgba(255,160,40,${.6 * DN.env})` : '0 0 0 1px #ffffff1a';
-}
-$('dExit').onclick = () => endDance('home');
-$('dSkip').onclick = dSkipNext;
 
 
 // ----- hero preview: the film plays silently behind the title -----
@@ -1971,7 +1584,7 @@ function setHeroVid(src) {
   heroVid.classList.remove('on'); heroVid.src = src;
   heroVid.addEventListener('loadedmetadata', () => { heroVid.currentTime = D.film.start + 2; $('heroSound').hidden = false; playHeroVid(); }, { once: true });
 }
-function playHeroVid() { const heroVid = $('heroVid'); if (heroVid.src && S.onHome && $('profiles').hidden && $('warmup').hidden && $('dance').hidden) heroVid.play().catch(() => {}); }
+function playHeroVid() { const heroVid = $('heroVid'); if (heroVid.src && S.onHome && $('profiles').hidden && $('warmup').hidden) heroVid.play().catch(() => {}); }
 heroVid.addEventListener('playing', () => heroVid.classList.add('on'));
 heroVid.addEventListener('timeupdate', () => { if (heroVid.currentTime > D.film.end || heroVid.currentTime < D.film.start - 1) heroVid.currentTime = D.film.start; });
 heroVid.addEventListener('error', () => { heroVid.classList.remove('on'); $('heroSound').hidden = true; });
@@ -2463,13 +2076,13 @@ function startGame({ practice = false, index = 0, resume = false } = {}) {
 $('heroPlay').onclick = () => startGame({ practice: false });
 $('heroPractice').onclick = () => { $('heroVid').pause(); startWarmup(); };
 $('homeBtn').onclick = showHome;
-function refreshLangDependent() { fillPoseOptions(); if (S.onHome) renderHome(); if (!$('profiles').hidden) renderProfiles(); if (typeof W !== 'undefined' && W.on) renderWarmup(); if (typeof DN !== 'undefined' && DN.on) renderDance(); }
+function refreshLangDependent() { fillPoseOptions(); if (S.onHome) renderHome(); if (!$('profiles').hidden) renderProfiles(); if (typeof W !== 'undefined' && W.on) renderWarmup(); }
 $('langBtn').onclick = $('langBtn2').onclick = $('tLang').onclick = () => setLang(LANG === 'en' ? 'zh' : 'en');
 S.onHome = true; applyLang(); renderHome(); showProfiles();
 startCamera();
 requestAnimationFrame(frame);
 window.KANXI_STATE = S;   // for debugging in the console
-window.KANXI_TEST = { dance: { coachPose, moveLandmarks, moveJoints, MOVES, DN }, features, score, poseScore: (lm, id, mode) => { const f = features(lm); return f ? score(f, D.targets[id][mode], mode) : 0; } };
+window.KANXI_TEST = { features, score, poseScore: (lm, id, mode) => { const f = features(lm); return f ? score(f, D.targets[id][mode], mode) : 0; } };
 </script>
 </body>
 </html>
