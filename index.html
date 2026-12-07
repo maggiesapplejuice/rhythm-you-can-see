@@ -834,6 +834,17 @@ function setLang(l) { LANG = l; localStorage.setItem('kanxi_language', l); apply
 
 const $ = id => document.getElementById(id);
 const film = $('film'), cam = $('cam'), skel = $('skel'), sctx = skel.getContext('2d');
+// a short clip of just the scene (cut from 46:10, 160 s long) works as well as the whole film:
+// its times are shifted so the rest of the code still sees the film's own timestamps
+const CLIP_START = 2770;
+const vt = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, 'currentTime');
+function filmClock(v) {
+  const off = () => v.duration < D.film.start ? CLIP_START : 0;
+  Object.defineProperty(v, 'currentTime', { configurable: true,
+    get() { return vt.get.call(this) + off(); }, set(x) { vt.set.call(this, Math.max(0, x - off())); } });
+  return v;
+}
+filmClock(film); filmClock($('heroVid'));
 
 // ---------------- state ----------------
 const S = {
@@ -864,7 +875,7 @@ function readCovers(src) {
   if (coverReader) { coverReader.removeAttribute('src'); coverReader.load(); }
   coverImages.clear();
   $('poseCards').querySelectorAll('[data-cover]').forEach(card => card.style.backgroundImage = '');
-  const reader = coverReader = document.createElement('video');
+  const reader = coverReader = filmClock(document.createElement('video'));
   reader.muted = true; reader.playsInline = true; reader.preload = 'auto';
   const entries = Object.entries(coverTimes).sort((a,b) => a[1]-b[1]);
   let index = 0;
