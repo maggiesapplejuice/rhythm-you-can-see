@@ -446,68 +446,68 @@
   /* ================= design system v6: a pavilion of light in a black void =================
      Black, white and ice-blue light only. Thin serif titles, small grotesk labels in a row across the top,
      glass panels with hairline light edges. Light rises and fades; nothing flashes. */
-  :root { --ice: #dfeaff; --blue: #8fb8ff; --tx: #eef2f8; --mut: #8b93a3; --line: #dfeaff2e; --glass: #0d1118b3;
+  :root { --ice: #ffd2b8; --blue: #e5482a; --tx: #f6e6d0; --mut: #a07462; --line: #ffd2b82e; --glass: #1c0a08b3;
     --serif: "Cormorant Garamond", "Noto Serif SC", "Songti SC", serif; --han: "Noto Serif SC", "Songti SC", serif; }
 
   /* walk-in */
-  #theatre { position: fixed; inset: 0; z-index: 120; background: #000; overflow: hidden; }
+  #theatre { position: fixed; inset: 0; z-index: 120; background: #0c0504; overflow: hidden; }
   #theatre[hidden] { display: none; }
   #tCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   #theatre::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 1.2s ease-in;
-    background: radial-gradient(ellipse at 50% 55%, #fff 0%, #eef4ff 45%, #cfdcf2 100%); }
+    background: radial-gradient(ellipse at 50% 55%, #fff 0%, #ffe2cc 45%, #f0a383 100%); }
   #theatre.white::after { opacity: 1; }
   #theatre.out { opacity: 0; transition: opacity .9s ease; }
   .tLabels { position: absolute; left: 6vw; right: 6vw; top: 6vh; z-index: 3; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; align-items: start;
     color: var(--tx); font-size: clamp(12px, 1vw, 15px); line-height: 1.35; transition: opacity .8s ease; }
   .tLabels .tt { font: 300 clamp(26px, 2.6vw, 44px)/1 var(--han); letter-spacing: .08em; color: #fff; }
-  .tLabels span:not(.tt) { color: #cfd6e2; }
+  .tLabels span:not(.tt) { color: #e8cdb8; }
   .tGate { position: absolute; left: 50%; bottom: 9vh; transform: translateX(-50%); z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 14px;
     transition: opacity .8s ease; }
   #theatre.go .tGate, #theatre.go .tLabels, #theatre.go #tLang { opacity: 0; pointer-events: none; }
-  #enterBtn { font: 500 19px/1 var(--font); color: #0b0f16; background: linear-gradient(180deg, #fff, #d9e4f5); border: 0; border-radius: 40px; padding: 17px 38px;
-    cursor: pointer; box-shadow: 0 0 0 1px #ffffff55, 0 0 50px #bcd2ff66; }
-  #enterBtn:hover, #enterBtn:focus-visible { box-shadow: 0 0 0 2px #fff, 0 0 70px #bcd2ffaa; outline: none; }
-  .tGate p { margin: 0; color: #b9c2d2; font-size: 14px; letter-spacing: .02em; }
-  #tSkip { position: absolute; right: 3vw; bottom: 4vh; z-index: 4; font: 500 15px/1 var(--font); color: var(--tx); background: #0008; border: 1px solid var(--line);
+  #enterBtn { font: 500 19px/1 var(--font); color: #1a0706; background: linear-gradient(180deg, #fff, #f2c9a8); border: 0; border-radius: 40px; padding: 17px 38px;
+    cursor: pointer; box-shadow: 0 0 0 1px #ffd9c055, 0 0 50px #c86a4c66; }
+  #enterBtn:hover, #enterBtn:focus-visible { box-shadow: 0 0 0 2px #fff, 0 0 70px #c86a4caa; outline: none; }
+  .tGate p { margin: 0; color: #d2b29c; font-size: 14px; letter-spacing: .02em; }
+  #tSkip { position: absolute; right: 3vw; bottom: 4vh; z-index: 4; font: 500 15px/1 var(--font); color: var(--tx); background: #0c050488; border: 1px solid var(--line);
     border-radius: 40px; padding: 10px 18px; cursor: pointer; }
   #tLang { position: absolute; right: 6vw; top: calc(6vh + 64px); z-index: 4; transition: opacity .8s; }
-  #theatre.noGL { background: radial-gradient(ellipse 30% 50% at 50% 60%, #dfeaff33, #0000 70%), #000; }
+  #theatre.noGL { background: radial-gradient(ellipse 30% 50% at 50% 60%, #ffd2b833, #0c050400 70%), #0c0504; }
 
   /* home */
-  #home { background: #000; }
+  #home { background: #0c0504; }
   .nav, .nav.solid { padding: 20px 4vw; gap: 4px; }
-  .nav { background: linear-gradient(180deg, #000c, #0000); }
-  .nav.solid { background: #000e; backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--line); }
+  .nav { background: linear-gradient(180deg, #0c0504cc, #0c050400); }
+  .nav.solid { background: #0c0504ee; backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--line); }
   #home .nav { z-index: 10; }
   .brand, html[lang=zh] .brand, #profiles .brand, .wTop .brand { font: 300 24px/1 var(--han); letter-spacing: .1em; text-transform: none; color: #fff; text-shadow: none; transform: none; }
   html[lang=en] .brand { font-family: var(--serif); font-weight: 500; font-size: 23px; letter-spacing: .04em; }
   .brand::before { content: '{ '; color: var(--mut); } .brand::after { content: ' }'; color: var(--mut); }
   .nav .brand { margin-right: 26px; }
-  .nav a.tab { font-size: 14px; color: #aab2c0; padding: 8px 14px; border-radius: 0; }
+  .nav a.tab { font-size: 14px; color: #c9a690; padding: 8px 14px; border-radius: 0; }
   .nav a.tab:hover { color: #fff; background: none; }
   .nav a.tab.on { background: none; color: #fff; font-weight: 500; box-shadow: inset 0 -1px 0 #fff; }
-  .langSwitch { border-color: var(--line); color: var(--tx); border-radius: 40px; padding: 6px 14px; font-weight: 500; background: #0006; }
-  .camDot { background: #0006; box-shadow: inset 0 0 0 1px var(--line); }
+  .langSwitch { border-color: var(--line); color: var(--tx); border-radius: 40px; padding: 6px 14px; font-weight: 500; background: #0c050466; }
+  .camDot { background: #0c050466; box-shadow: inset 0 0 0 1px var(--line); }
 
-  .hero { height: max(100vh, 620px); min-height: 620px; margin: -80px 0 0; border-radius: 0; box-shadow: none; overflow: hidden; background: #000 !important; }
-  .hero::after { background: linear-gradient(90deg, #000e 0%, #0008 30%, #0000 55%), linear-gradient(0deg, #000 0%, #0000 22%); }
-  .heroMedia { position: absolute; inset: 0; background: #000 center / cover no-repeat; }
+  .hero { height: max(100vh, 620px); min-height: 620px; margin: -80px 0 0; border-radius: 0; box-shadow: none; overflow: hidden; background: #0c0504 !important; }
+  .hero::after { background: linear-gradient(90deg, #0c0504ee 0%, #0c050488 30%, #0c050400 55%), linear-gradient(0deg, #0c0504 0%, #0c050400 22%); }
+  .heroMedia { position: absolute; inset: 0; background: #0c0504 center / cover no-repeat; }
   .hero video, .heroSound { display: none !important; }
   .heroTop { position: absolute; z-index: 2; left: 4vw; right: 4vw; top: 104px; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr;
-    font-size: 14px; color: #cfd6e2; font-variant-numeric: tabular-nums; }
+    font-size: 14px; color: #e8cdb8; font-variant-numeric: tabular-nums; }
   .heroTop span:last-child { text-align: right; }
   .hero .info { z-index: 2; left: 4vw; bottom: 15%; max-width: min(42vw, 700px); }
   .hero h1, html[lang=en] .hero h1 { font: 400 clamp(54px, 6vw, 112px)/.95 var(--serif); letter-spacing: -.01em; text-transform: none; color: #fff;
-    text-shadow: 0 0 40px #bcd2ff33; margin-bottom: 20px; }
+    text-shadow: 0 0 40px #c86a4c33; margin-bottom: 20px; }
   html[lang=zh] .hero h1 { font-family: var(--han); font-weight: 300; letter-spacing: .1em; }
-  .hero .meta { font-weight: 400; font-size: 14px; color: #aab2c0; margin-bottom: 16px; gap: 0; }
+  .hero .meta { font-weight: 400; font-size: 14px; color: #c9a690; margin-bottom: 16px; gap: 0; }
   .hero .meta .age { border: 1px solid var(--line); color: #fff; border-radius: 40px; padding: 2px 10px; }
   .hero .meta > span + span::before { content: '·'; color: var(--mut); margin: 0 10px; }
-  .hero p { font-size: 18px; color: #d5dbe5; max-width: 520px; }
+  .hero p { font-size: 18px; color: #ecd6c4; max-width: 520px; }
   .btn { font-weight: 500; font-size: 18px; padding: 13px 30px; border-radius: 40px; }
-  .btn.play { background: linear-gradient(180deg, #fff, #d9e4f5); color: #0b0f16; box-shadow: 0 0 40px #bcd2ff44; }
+  .btn.play { background: linear-gradient(180deg, #fff, #f2c9a8); color: #1a0706; box-shadow: 0 0 40px #c86a4c44; }
   .btn.play:hover { background: #fff; }
-  .btn.more, .btn.more:hover { background: #0007; color: var(--tx); box-shadow: inset 0 0 0 1px var(--line); margin-left: 10px; backdrop-filter: blur(8px); }
+  .btn.more, .btn.more:hover { background: #0c050477; color: var(--tx); box-shadow: inset 0 0 0 1px var(--line); margin-left: 10px; backdrop-filter: blur(8px); }
   .btn.more:hover { box-shadow: inset 0 0 0 1px #fff; }
 
   #rowPoses { margin-top: -6vh; }
@@ -515,60 +515,83 @@
   .row h2 { display: flex; align-items: baseline; gap: 14px; font: 400 26px/1.1 var(--serif); color: #fff; margin: 18px 0 14px; letter-spacing: .01em; }
   html[lang=zh] .row h2 { font-family: var(--han); font-weight: 300; font-size: 23px; letter-spacing: .12em; }
   .row h2::after { content: attr(data-n); margin-left: auto; font: 400 14px var(--font); color: var(--mut); font-variant-numeric: tabular-nums; }
-  .card { border-radius: 3px; background-color: #07090d; box-shadow: 0 0 0 1px #ffffff14; }
-  .card:not(.mode):not(.op) { filter: grayscale(.75) brightness(.9) contrast(1.05); transition: transform .25s ease, box-shadow .25s ease, filter .35s ease; }
-  .card:hover, .card:focus-visible { transform: scale(1.05); filter: none; box-shadow: 0 0 0 1px #ffffffaa, 0 0 40px #bcd2ff33, 0 18px 40px #000; }
-  .card .ttl { font-weight: 600; text-shadow: 0 1px 14px #000, 0 0 3px #000; }
-  .card .topBadge { background: #000c; color: #fff; font: 400 20px/1 var(--serif); border-radius: 0 0 3px 0; padding: 6px 10px 7px; box-shadow: inset 0 0 0 1px var(--line); }
+  .card { border-radius: 3px; background-color: #160807; box-shadow: 0 0 0 1px #ffd9c014; }
+  .card:not(.mode):not(.op) { filter: sepia(.5) saturate(1.1) hue-rotate(-10deg) brightness(.88) contrast(1.08); transition: transform .25s ease, box-shadow .25s ease, filter .35s ease; }
+  .card:hover, .card:focus-visible { transform: scale(1.05); filter: none; box-shadow: 0 0 0 1px #ffd9c0aa, 0 0 40px #c86a4c33, 0 18px 40px #0c0504; }
+  .card .ttl { font-weight: 600; text-shadow: 0 1px 14px #0c0504, 0 0 3px #0c0504; }
+  .card .topBadge { background: #0c0504cc; color: #fff; font: 400 20px/1 var(--serif); border-radius: 0 0 3px 0; padding: 6px 10px 7px; box-shadow: inset 0 0 0 1px var(--line); }
   .card .topBadge small { color: var(--mut); font: 500 9px var(--font); letter-spacing: .12em; }
   .card .badges { left: 12px; bottom: 12px; transform: none; gap: 6px; }
   .card .badges b { font-size: 13px; font-weight: 500; padding: 5px 11px; border-radius: 40px !important; }
-  .card .badges .r { background: #fff; color: #0b0f16; }
-  .card .badges .w { background: #000a; color: var(--tx); box-shadow: inset 0 0 0 1px #ffffff44; backdrop-filter: blur(6px); }
-  .card .badges .stars { color: #0b0f16; }
-  .card .bar { background: #ffffff22; height: 2px; } .card .bar i { background: #fff; box-shadow: 0 0 8px #bcd2ff; }
+  .card .badges .r { background: #fff; color: #1a0706; }
+  .card .badges .w { background: #0c0504aa; color: var(--tx); box-shadow: inset 0 0 0 1px #ffd9c044; backdrop-filter: blur(6px); }
+  .card .badges .stars { color: #1a0706; }
+  .card .bar { background: #ffd9c022; height: 2px; } .card .bar i { background: #fff; box-shadow: 0 0 8px #c86a4c; }
   .card.cont .badges { bottom: 14px; }
-  .card.mode { background: radial-gradient(ellipse 50% 90% at 70% 0%, #bcd2ff22, #0000 70%), #07090d; }
-  .card.mode.on { box-shadow: inset 0 0 0 1px #fff, 0 0 30px #bcd2ff22; }
-  .chev { background: #000b; }
+  .card.mode { background: radial-gradient(ellipse 50% 90% at 70% 0%, #c86a4c22, #0c050400 70%), #160807; }
+  .card.mode.on { box-shadow: inset 0 0 0 1px #fff, 0 0 30px #c86a4c22; }
+  .chev { background: #0c0504bb; }
 
   /* opera tiles: the pavilion seen from a different angle for each opera */
-  .card.op { background: #000 center / cover no-repeat; }
-  .card.op::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #000d 0%, #0007 45%, #0000 75%), linear-gradient(0deg, #000a, #0000 45%); }
-  .card.op.live { filter: grayscale(.75) brightness(.9); }
+  .card.op { background: #0c0504 center / cover no-repeat; }
+  .card.op::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #0c0504dd 0%, #0c050477 45%, #0c050400 75%), linear-gradient(0deg, #0c0504aa, #0c050400 45%); }
+  .card.op.live { filter: sepia(.5) saturate(1.1) hue-rotate(-10deg) brightness(.88); }
   .card.op.live:hover { filter: none; }
-  .card.op .idx { position: absolute; z-index: 2; left: 7%; top: 12%; font: 400 13px var(--font); color: #cfd6e2; font-variant-numeric: tabular-nums; }
+  .card.op .idx { position: absolute; z-index: 2; left: 7%; top: 12%; font: 400 13px var(--font); color: #e8cdb8; font-variant-numeric: tabular-nums; }
   .card.op .ttl { z-index: 2; top: auto; bottom: 14%; left: 7%; transform: none; max-width: 62%; font: 400 clamp(22px, 1.8vw, 30px)/1.02 var(--serif); color: #fff; }
   html[lang=zh] .card.op .ttl { font-family: var(--han); font-weight: 300; letter-spacing: .08em; }
   .card.op .ttl small { font: 400 12px var(--font); color: var(--mut); margin-top: 8px; letter-spacing: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .card.op .badges { z-index: 2; left: auto; right: 14px; bottom: 14px; }
 
-  #toast { background: #0d1118e6; color: var(--tx); box-shadow: 0 0 0 1px var(--line), 0 20px 40px #000; border-radius: 40px; font-weight: 500; font-size: 15px; backdrop-filter: blur(10px); }
+  #toast { background: #1c0a08e6; color: var(--tx); box-shadow: 0 0 0 1px var(--line), 0 20px 40px #0c0504; border-radius: 40px; font-weight: 500; font-size: 15px; backdrop-filter: blur(10px); }
 
   /* profiles, warm-up, dance: the same void, lit from above */
-  #profiles { background: radial-gradient(ellipse 22% 60% at 50% -10%, #dfeaff2a, #0000 70%), radial-gradient(ellipse 50% 12% at 50% 100%, #8fb8ff1c, #0000 70%), #000; }
+  #profiles { background: radial-gradient(ellipse 22% 60% at 50% -10%, #ffd2b82a, #0c050400 70%), radial-gradient(ellipse 50% 12% at 50% 100%, #e5482a1c, #0c050400 70%), #0c0504; }
   #profiles .brand { position: absolute; left: 6vw; top: 6vh; }
-  #profiles h1 { font: 400 clamp(40px, 4.4vw, 68px)/1 var(--serif); color: #fff; margin-bottom: 46px; text-shadow: 0 0 40px #bcd2ff33; }
+  #profiles h1 { font: 400 clamp(40px, 4.4vw, 68px)/1 var(--serif); color: #fff; margin-bottom: 46px; text-shadow: 0 0 40px #c86a4c33; }
   html[lang=zh] #profiles h1 { font-family: var(--han); font-weight: 300; letter-spacing: .12em; }
-  .prof { color: #aab2c0; font-weight: 400; }
-  .prof .pic { border-radius: 4px; box-shadow: 0 0 0 1px #ffffff22, 0 16px 30px #000; }
-  .prof:hover .pic, .prof:focus-visible .pic { outline-color: #fff; box-shadow: 0 0 40px #bcd2ff55; }
-  .prof.add .pic { background: #07090d; color: #fff; }
+  .prof { color: #c9a690; font-weight: 400; }
+  .prof .pic { border-radius: 4px; box-shadow: 0 0 0 1px #ffd9c022, 0 16px 30px #0c0504; }
+  .prof:hover .pic, .prof:focus-visible .pic { outline-color: #fff; box-shadow: 0 0 40px #c86a4c55; }
+  .prof.add .pic { background: #160807; color: #fff; }
   .manageBtn { background: none; border-color: var(--line); color: var(--tx); font-weight: 500; font-size: 17px; }
-  #warmup, #dance { background: radial-gradient(ellipse 36% 55% at 50% -8%, #dfeaff1f, #0000 70%), #000; }
-  #dance > .wTop { background: linear-gradient(#000, #0000); }
+  #warmup, #dance { background: radial-gradient(ellipse 36% 55% at 50% -8%, #ffd2b81f, #0c050400 70%), #0c0504; }
+  #dance > .wTop { background: linear-gradient(#0c0504, #0c050400); }
   .wHead small, #dance .wHead small { color: var(--mut); font-weight: 500; letter-spacing: .04em; text-transform: none; }
   .wHead h1 { font: 400 clamp(32px, 3.8vw, 56px)/1.05 var(--serif); color: #fff; }
   html[lang=zh] .wHead h1 { font-family: var(--han); font-weight: 300; letter-spacing: .08em; }
-  .wDots i { height: 2px; border-radius: 0; } .wDots i.cur { background: #fff; box-shadow: 0 0 8px #bcd2ff; }
+  .wDots i { height: 2px; border-radius: 0; } .wDots i.cur { background: #fff; box-shadow: 0 0 8px #c86a4c; }
   .wSkipAll { border-color: var(--line); font-weight: 500; }
-  .wPanel { border-radius: 3px; box-shadow: 0 0 0 1px #ffffff1f, 0 20px 40px #000; }
+  .wPanel { border-radius: 3px; box-shadow: 0 0 0 1px #ffd9c01f, 0 20px 40px #0c0504; }
 
   @media (max-width: 760px) {
     .tLabels, .heroTop { grid-template-columns: 1fr 1fr; row-gap: 6px; }
     .tLabels span:nth-child(n+3), .heroTop span:nth-child(n+3) { display: none; }
     .hero .info { max-width: 90vw; }
   }
+  .pic.xr, .av.xr { background: #0c0504 !important; overflow: hidden; }
+  .pic.xr img, .av.xr img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* ================= design system v8: opera red =================
+     Taken from the costume photo: oxblood shadows, crimson and cinnabar silk, vermilion light,
+     persimmon highlights, blush skin and pearl-ivory headdress beads, all under a fine film grain. */
+  :root { --ink: #0c0504; --oxblood: #3a0a07; --crimson: #8c1410; --cinnabar: #c8281a; --vermilion: #e5482a;
+    --persimmon: #f07a45; --blush: #f2b89a; --pearl: #fbeee0; --tx: #f6e6d0; --line: #ffd2b830; }
+  body { background: var(--ink); }
+  body::after { content: ''; position: fixed; inset: 0; z-index: 9999; pointer-events: none; opacity: .13; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .brand::before, .brand::after { color: #b4583d; }
+  .nav a.tab.on { box-shadow: inset 0 -1px 0 #dcae92; }
+  #enterBtn, .btn.play { background: linear-gradient(180deg, var(--pearl), var(--blush)); color: var(--ink); }
+  .btn.play:hover { background: var(--pearl); }
+  .hero::after { background: linear-gradient(90deg, #0c0504f0 0%, #24121066 32%, #0000 58%), linear-gradient(0deg, var(--ink) 0%, #0000 24%); }
+  .hero .meta .age { border-color: #dcae9266; }
+  #profiles { background: radial-gradient(ellipse 24% 60% at 50% -10%, #c8584022, #0000 70%), radial-gradient(ellipse 55% 14% at 50% 100%, #5e1d1722, #0000 70%), var(--ink); }
+  #warmup, #dance { background: radial-gradient(ellipse 36% 55% at 50% -8%, #c858401c, #0000 70%), var(--ink); }
+  .card.mode { background: radial-gradient(ellipse 50% 90% at 70% 0%, #86301f2a, #0000 70%), #160807; }
+  .wDots i.cur, .card .bar i { background: #dcae92; }
+  .pic.xr, .av.xr { background: var(--ink) !important; }
+  #theatre::after { background: radial-gradient(ellipse at 50% 55%, #fbf4ea 0%, #f1dcc6 50%, #d9a98c 100%); }
 </style>
 </head>
 <body>
@@ -630,7 +653,6 @@
 <button id="homeBtn" data-i="home_btn" data-it="t_home"></button>
 
 <div id="profiles">
-  <span class="brand"><span data-i="brand"></span></span>
   <h1 data-i="who_playing"></h1>
   <div class="plist" id="plist"></div>
   <button class="manageBtn" id="manageBtn"></button>
@@ -669,7 +691,7 @@
 </div>
 <div id="theatre" role="dialog" aria-label="Rhythm You Can See">
   <canvas id="tCanvas" aria-hidden="true"></canvas>
-  <div class="tLabels"><span class="tt">{ 看得见的锣鼓 }</span><span>Peking Opera<br>京剧</span><span>Taking Tiger Mountain<br>智取威虎山 · 1970</span><span>Rhythm You Can See<br>仓 · 才 · 台</span></div>
+  <div class="tLabels"><span class="tt">{ 看得见的锣鼓 }</span></div>
   <div class="tGate" id="tGate"><button id="enterBtn" data-i="enter_btn"></button><p data-i="enter_sub"></p></div>
   <button id="tLang" class="langSwitch"></button>
   <button id="tSkip" data-i="t_skip_in"></button>
@@ -689,7 +711,6 @@
   </nav>
   <section class="hero" id="top">
     <div class="heroMedia" id="heroMedia"><video id="heroVid" muted playsinline preload="auto"></video></div>
-    <div class="heroTop"><span>京剧 · Peking Opera</span><span data-i="hero_film"></span><span data-i="hero_poses"></span><span>46:20 — 48:40</span></div>
     <button class="heroSound" id="heroSound" hidden></button>
     <div class="info">
       <h1 data-i="hero_title"></h1>
@@ -1205,7 +1226,7 @@ function frame(nowMs) {
   $('lyric').textContent = lyricLine();
 
   // layer 4: game text
-  setHTML('grandma', `<span class="av" style="background:${PCOL[player.c % 5]}"><img src="avatars/avatar_${player.c % 5 + 1}.svg" alt=""></span>
+  setHTML('grandma', `<span class="av xr"><img src="avatars/xray/op_${player.c % 9 + 1}.jpg" alt=""></span>
     <b>${esc(profName(player))}</b><span class="st">${stars(S.mode)}</span>`);
   {
     const i = S.practice ? S.practiceIndex : D.poses.findIndex(p => p.id === nextPoses(1)[0]);
@@ -1323,7 +1344,7 @@ function loadProfiles() {
 let PROFILES = loadProfiles(), player = PROFILES[1] || PROFILES[0], managing = false;
 const saveProfiles = () => localStorage.setItem('kanxi_profiles', JSON.stringify(PROFILES));
 const profName = p => p.name || t('prof_' + p.id);
-const profPic = (p, extra = '') => `<span class="pic" style="background:${PCOL[p.c % 5]}"><img src="avatars/avatar_${p.c % 5 + 1}.svg" alt="">${extra}</span>`;
+const profPic = (p, extra = '') => `<span class="pic xr"><img src="avatars/xray/op_${p.c % 9 + 1}.jpg" alt="">${extra}</span>`;
 function renderProfiles() {
   const pl = $('plist'); pl.innerHTML = '';
   PROFILES.forEach(p => {
@@ -1340,7 +1361,7 @@ function renderProfiles() {
     a.innerHTML = `<span class="pic">+</span><span class="name">${t('add_prof')}</span>`;
     a.onclick = () => {
       const n = (prompt(t('prof_ask')) || '').trim().slice(0, 24); if (!n) return;
-      const used = PROFILES.map(q => q.c); let c = 0; while (used.includes(c) && c < 4) c++;
+      const used = PROFILES.map(q => q.c); let c = 0; while (used.includes(c) && c < 8) c++;
       PROFILES.push({ name: n, c }); saveProfiles(); renderProfiles();
     };
     pl.append(a);
@@ -1843,7 +1864,7 @@ function operaCards() {
 let toastT = 0;
 function showToast(msg) { const el = $('toast'); el.textContent = msg; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => el.hidden = true, 3800); }
 // ----- the opening: pieces of an opera house float in the dark, drawn as white X-ray linework.
-// The click (which also lets the browser play sound) pulls them together into a stage on a rock, one piece per
+// The click (which also lets the browser play sound) pulls them together into a floating stage, one piece per
 // drum hit. On the gong, light pours down one side, the picture melts into pixel streaks, and it fades to
 // "Who's playing?". Everything is original: built from simple shapes in code, sounds made with Web Audio.
 function drumHit(ac, out, at, v) {
@@ -1996,18 +2017,7 @@ async function buildXilou() {
   const slabs = [];
   for (let k = 0; k < 14; k++) { const g = new THREE.Group(); wbox(g, 2 + Math.random() * 4, .22 + Math.random() * .3, 1.2 + Math.random() * 1.6, 0, 0, 0, Math.random() < .5); root.add(g); slabs.push(g); }
 
-  // the rock the stage sits on
-  const rockGeo = new THREE.IcosahedronGeometry(1, 5); const rp = rockGeo.attributes.position;
-  for (let i = 0; i < rp.count; i++) {
-    let x = rp.getX(i), y = rp.getY(i), z = rp.getZ(i);
-    const n = 1 + .22 * Math.sin(3.1 * x + 1.3) * Math.sin(3.7 * y + .7) * Math.sin(2.9 * z + 2.1) + .1 * Math.sin(9 * x + 2) * Math.sin(8 * z) + .05 * Math.sin(17 * y + 5 * x) + (Math.random() - .5) * .05;
-    x *= 6.2 * n; y *= 2.4 * n; z *= 4.6 * n; if (y > -.05) y = -.05 + (y + .05) * .04;
-    rp.setXYZ(i, x, y, z);
-  }
-  rockGeo.computeVertexNormals();
-  const rock = new THREE.Group(); root.add(rock);
-  rock.add(new THREE.Mesh(rockGeo, new THREE.MeshStandardMaterial({ color: 0x59606b, roughness: 1, metalness: 0, flatShading: true })));
-  rock.add(new THREE.Points(rockGeo, new THREE.PointsMaterial({ color: 0xdfe8ff, size: .025, transparent: true, opacity: .35, blending: THREE.AdditiveBlending, depthWrite: false })));
+  const rock = new THREE.Group();   // no rock: the stage floats in the dark
   const key = new THREE.DirectionalLight(0xffffff, 3.2); key.position.set(-4, 10, 6); scene.add(key);
   scene.add(new THREE.AmbientLight(0x30384a, .6));
 
@@ -2083,6 +2093,17 @@ async function buildXilou() {
         for (int i = 1; i <= 28; i++) { float f = float(i) / 28.0; vec3 s = texture2D(tDiffuse, vec2(q.x, q.y + f * len)).rgb; m = max(m, s * (1.0 - f) * 0.94); }
         m += (h(uv * uRes + fract(uTime)) - 0.5) * 0.035;
         m *= 0.965 + 0.035 * sin(uv.y * uRes.y * 3.14159);
+        // soft opera grade: warm brown-black shadows, muted brick reds, cream highlights (most of the light stays cream)
+        float l = clamp(pow(clamp(dot(m, vec3(.2126, .7152, .0722)), 0.0, 1.0), 1.0 / 2.2) + (h(uv * uRes * 1.7 + uTime) - 0.5) * 0.05, 0.0, 1.0);
+        vec3 g = vec3(0.043,0.027,0.024);
+        g = mix(g, vec3(0.141,0.071,0.063), smoothstep(0.00, 0.18, l));
+        g = mix(g, vec3(0.306,0.114,0.090), smoothstep(0.18, 0.38, l));
+        g = mix(g, vec3(0.525,0.188,0.122), smoothstep(0.38, 0.56, l));
+        g = mix(g, vec3(0.706,0.345,0.239), smoothstep(0.56, 0.72, l));
+        g = mix(g, vec3(0.863,0.682,0.573), smoothstep(0.72, 0.85, l));
+        g = mix(g, vec3(0.973,0.937,0.894), smoothstep(0.85, 1.00, l));
+        vec3 lin = pow(clamp(m, 0.0, 1.0), vec3(1.0 / 2.2)); g = mix(g, vec3(dot(lin, vec3(.33))) * vec3(1.0, .93, .86), 0.18);
+        m = pow(g, vec3(2.2));
         gl_FragColor = vec4(m, 1.0);
       }` });
   composer.addPass(melt); composer.addPass(new OutputPass());
