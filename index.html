@@ -851,7 +851,7 @@ const L = {
     cam_none: '没有找到摄像头。接上摄像头后点「再试一次」。', cam_insecure: '这个网址不能用摄像头。请用 localhost 或 https 打开。',
     cam_model: '动作识别没有载入。检查网络后点「再试一次」。',
     pip_off: '摄像头未开', pip_loading: '正在载入动作识别…', pip_back: '往后退：让肩膀和手臂入镜',
-    ph_title: '还没有载入影片', ph_sub: '请选择你自己的《智取威虎山》（1970）影片文件。影片只在你的浏览器里播放，不会上传。', ph_btn: '选择影片文件',
+    ph_title: '选择影片以开始游戏', ph_sub: '请选择你自己的《智取威虎山》（1970）影片文件。影片只在你的浏览器里播放，不会上传。', ph_btn: '选择影片文件',
     st_film: '找不到影片：请在控制面板里选择影片文件。', st_ask: '正在请求摄像头…',
     st_load: '正在载入动作识别（第一次要几秒钟）…', st_on: '摄像头已开。请让肩膀和手臂出现在右下角画面里。',
     st_fail: e => `摄像头或动作识别失败：${e}。可以打开「演示」试试。`,
@@ -906,7 +906,7 @@ const L = {
     cam_none: 'No camera found. Plug one in, then click Try again.', cam_insecure: 'This address can\'t use the camera. Open the game from localhost or an https address.',
     cam_model: 'Body tracking didn\'t load. Check your internet connection, then click Try again.',
     pip_off: 'camera off', pip_loading: 'loading body tracking…', pip_back: 'move back: show shoulders + arms',
-    ph_title: 'No film loaded yet', ph_sub: 'Choose your own copy of Taking Tiger Mountain by Strategy (1970). It plays only in your browser and is never uploaded.', ph_btn: 'Choose film file',
+    ph_title: 'Choose the film to start playing', ph_sub: 'Choose your own copy of Taking Tiger Mountain by Strategy (1970). It plays only in your browser and is never uploaded.', ph_btn: 'Choose film file',
     st_film: 'Film not found: choose the film file in the panel.', st_ask: 'Asking for the camera…',
     st_load: 'Loading body tracking (first time takes a few seconds)…', st_on: 'Camera on. Get your shoulders and arms in the corner view.',
     st_fail: e => `Camera or tracking failed: ${e}. Turn on "Demo match" to try without it.`,
@@ -1128,9 +1128,17 @@ function showResult(att) {
 }
 const starStr = n => '★'.repeat(n) + '☆'.repeat(3 - n);
 const poseStarCount = (id, mode) => S.results[id + '|' + mode] || 0;
-function stars(mode) {   // total for the side column, e.g. "★ 7 / 15"
-  const got = activePoses().reduce((a, p) => a + poseStarCount(p.id, mode), 0);
-  return `★ ${got} / ${3 * activePoses().length}`;
+function sceneTotals() {
+  const poses = activePoses();
+  const attempts = poses.map(p => S.sceneShots[p.id]).filter(a => a && a.mode === S.mode);
+  return { moves: poses.length, completed: S.mode === 'standing' ? poses.filter(p => S.sceneShots[p.id]?.mode === 'standing' && film.currentTime >= p.time + MOVE_SECONDS).length : attempts.length, stars: attempts.reduce((sum, a) => sum + a.stars, 0) };
+}
+function renderPlayerBadge() {
+  const total = sceneTotals();
+  const earned = S.practice ? activePoses().reduce((sum, p) => sum + poseStarCount(p.id, S.mode), 0) : total.stars;
+  setHTML('grandma', `<span class="av xr"><img src="avatars/xray/op_${player.c % 9 + 1}.jpg" alt=""></span>
+    <b>${esc(profName(player))}</b><span class="st">★ ${earned} / ${3 * total.moves}</span>
+    ${S.practice ? '' : `<small>${LANG === 'zh' ? '动作' : 'Moves'} ${total.completed} / ${total.moves}</small>`}`);
 }
 function tickMatch(now) {
   const cur = currentPose(), mode = S.mode;
@@ -1342,8 +1350,7 @@ function frame(nowMs) {
   { const line = lyricLine(); $('lyric').textContent = line; $('captionBand').style.visibility = line ? 'visible' : 'hidden'; }
 
   // layer 4: game text
-  setHTML('grandma', `<span class="av xr"><img src="avatars/xray/op_${player.c % 9 + 1}.jpg" alt=""></span>
-    <b>${esc(profName(player))}</b><span class="st">${stars(S.mode)}</span>`);
+  renderPlayerBadge();
   {
     const i = S.practice ? S.practiceIndex : activePoses().findIndex(p => p.id === nextPoses(1)[0]);
     const p = activePoses()[Math.max(0, i)];
@@ -2373,10 +2380,14 @@ function finishScene() {
   S.freeze = null;
   showResult(null);
   const total = $('routineScore');
-  total.hidden = S.mode !== 'standing';
-  if (!total.hidden) {
-    const average = activePoses().reduce((sum, p) => sum + (S.sceneShots[p.id]?.best || 0), 0) / activePoses().length;
-    total.textContent = (LANG === 'zh' ? '总分 ' : 'Overall score ') + pctOf(average) + '%';
+  total.hidden = false;
+  const tally = sceneTotals();
+  const summary = `★ ${tally.stars} / ${3 * tally.moves} · ${LANG === 'zh' ? '动作' : 'Moves'} ${tally.completed} / ${tally.moves}`;
+  if (S.mode === 'standing') {
+    const average = activePoses().reduce((sum, p) => sum + (S.sceneShots[p.id]?.best || 0), 0) / tally.moves;
+    total.textContent = (LANG === 'zh' ? '总分 ' : 'Overall score ') + pctOf(average) + '% · ' + summary;
+  } else {
+    total.textContent = summary;
   }
   $('sceneCards').innerHTML = recapCards(S.sceneShots);
   $('sceneRecap').showModal();
@@ -2409,13 +2420,16 @@ function startGame({ practice = false, index = 0, resume = false } = {}) {
   $('home').hidden = true; S.onHome = false; heroVid.pause();
   setSound(S.soundOn !== false);   // film sound on by default (this click lets the browser play it); S turns it off
   $('panel').classList.add('hidden');
-  $('hint').hidden = false; setTimeout(() => $('hint').hidden = true, 6000);
+  $('hint').hidden = !S.filmOK; setTimeout(() => $('hint').hidden = true, 6000);
   S.practiceIndex = index; $('practicePose').value = index;
   if (practice) setPractice(true);
   else {
     S.practice = false; $('practice').checked = false;
     if (S.filmOK) { if (!resume) film.currentTime = D.film.start; film.play().catch(() => {}); }
   }
+  $('stage').classList.toggle('liveRoutine', liveScene());
+  renderPlayerBadge();
+  if (!practice && !S.filmOK && !D.film.src) $('filePick').click();
 }
 $('heroPlay').onclick = () => startGame({ practice: false });
 $('heroPractice').onclick = () => { $('heroVid').pause(); startWarmup(); };
