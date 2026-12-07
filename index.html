@@ -259,6 +259,17 @@
   .wDone .pc { width: 150px; text-align: center; background: #ffffff10; border-radius: 12px; padding: 10px 8px 12px; }
   .wDone .pc img { height: 130px; } .wDone .pc b { display: block; font-size: 15px; margin-top: 4px; }
   .wDone .pc span { color: #ffd76a; font-size: 18px; letter-spacing: 2px; }
+  .wDone .pc em { display: block; font-style: normal; font-size: 13px; color: #aaa; margin-top: 2px; }
+  .wDone .legend { flex-basis: 100%; text-align: center; color: #999; font-size: 14px; margin: 10px 0 0; }
+  /* giant 5-4-3-2-1 countdown while a pose is held */
+  #countdown { position: fixed; inset: 0; z-index: 34; display: flex; flex-direction: column-reverse; align-items: center;
+    justify-content: center; pointer-events: none; }
+  #countdown b { font: 900 min(46vh, 40vw)/1 var(--font); color: rgba(255,255,255,.72); -webkit-text-stroke: 4px #e50914;
+    text-shadow: 0 0 40px #e5091488, 0 8px 30px #000; animation: cdPop 1s ease-out both; }
+  #countdown small { font-size: clamp(22px, 2.6vw, 40px); font-weight: 800; text-shadow: 0 2px 14px #000, 0 0 4px #000; margin-bottom: 4px; }
+  #countdown small.ok { color: #7dffa8; }
+  @keyframes cdPop { from { transform: scale(1.25); opacity: .3; } 20% { transform: scale(1); opacity: .9; } to { transform: scale(.94); opacity: .75; } }
+  @media (prefers-reduced-motion: reduce) { #countdown b { animation: none; } }
   /* profile picker */
   #profiles { --red: #d8342a; position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column; align-items: center; justify-content: center;
     background: radial-gradient(ellipse 120% 80% at 50% -10%, #4b1517 0%, #210909 45%, #080303 100%); }
@@ -339,6 +350,7 @@
   <div class="keys" data-i="keys"></div>
 </div>
 
+<div id="countdown" hidden aria-live="polite"></div>
 <div id="camMsg" hidden><div id="camMsgText"></div><button id="camRetry" data-i="cam_retry"></button></div>
 <div id="hint" hidden data-i="hint"></div>
 <button id="gear" data-it="t_controls">⚙</button>
@@ -423,7 +435,8 @@ const L = {
     w_pose_sub: h => h, w_hold: '摆稳…', w_nice: '漂亮！仓！', w_match: p => `匹配 ${p}%`,
     w_skip: '跳过这个', w_next: '下一个 ▶', w_start: '开始热身 ▶', w_done_title: n => `${n}，准备好了！`,
     w_done_sub: '五个亮相都练过了。现在跟着整段唱段一起来。', w_play: '▶ 开始整段', w_home: '去首页',
-    side_next: '下一个', side_practice: '练习中', side_keys: 'N ▶ 下一个',
+    star_word: ['跳过了', '摆住了', '很好', '完美'], star_legend: '★ 摆住这个亮相 · ★★ 摆得 80% 以上 · ★★★ 摆得 90% 以上',
+    cd_get: '准备好！', cd_hold: '摆住！', cd_again: '还没有，再来一次！', side_next: '下一个', side_practice: '练习中', side_keys: 'N ▶ 下一个',
     cam_on: '摄像头已开', cam_off: '摄像头没开 · 点这里', cam_starting: '正在打开摄像头…',
     cam_retry: '再试一次', cam_blocked: '摄像头被挡住了。点地址栏里的摄像头图标，选「允许」，再点「再试一次」。<br><small>如果还是不行：系统设置 → 隐私与安全性 → 摄像头 → 打开 Google Chrome。</small>',
     cam_busy: '摄像头正在被别的程序用（比如 TouchDesigner、Zoom、FaceTime）。先关掉它，再点「再试一次」。',
@@ -468,7 +481,8 @@ const L = {
     w_pose_sub: h => h, w_hold: 'Hold it…', w_nice: 'Nice! 仓!', w_match: p => `Match ${p}%`,
     w_skip: 'Skip this pose', w_next: 'Next ▶', w_start: 'Start warm-up ▶', w_done_title: n => `You're ready, ${n}!`,
     w_done_sub: "You've tried all five poses. Now do them with the whole scene.", w_play: '▶ Play the scene', w_home: 'Go to home',
-    side_next: 'Next', side_practice: 'Practice', side_keys: 'N ▶ next pose',
+    star_word: ['Skipped', 'Held it', 'Great', 'Perfect'], star_legend: '★ held the pose · ★★ held it at 80%+ · ★★★ held it at 90%+',
+    cd_get: 'Get into the pose!', cd_hold: 'Hold it!', cd_again: 'Not yet, try again!', side_next: 'Next', side_practice: 'Practice', side_keys: 'N ▶ next pose',
     cam_on: 'Camera on', cam_off: 'Camera off · click to fix', cam_starting: 'Starting camera…',
     cam_retry: 'Try again', cam_blocked: 'The camera is blocked. Click the camera icon in the address bar, choose <b>Allow</b>, then click Try again.<br><small>Still blocked? System Settings → Privacy &amp; Security → Camera → turn on Google Chrome.</small>',
     cam_busy: 'Another app is using the camera (for example TouchDesigner, Zoom or FaceTime). Close it, then click Try again.',
@@ -637,11 +651,16 @@ function scoreOne(f, tg, mode) {
 }
 // best of: the pose as shown, or the same pose with left and right arms swapped
 function score(f, tg, mode) { return Math.max(scoreOne(f, tg, mode), scoreOne(mirrored(f), tg, mode)); }
-function stars(mode) {
-  const v = Object.entries(S.results).filter(([k]) => k.endsWith('|' + mode)).map(([, x]) => x);
-  if (!v.length) return '☆☆☆';
-  const n = Math.max(0, Math.min(3, Math.round(3 * v.reduce((a, b) => a + b, 0) / v.length)));
-  return '★'.repeat(n) + '☆'.repeat(3 - n);
+// Stars are earned only by HOLDING a pose, and count how well it was held
+// (the lowest match during the hold): 1 = held it, 2 = held it at 80%+, 3 = held it at 90%+.
+const STAR2 = 0.8, STAR3 = 0.9;
+const heldStars = h => h >= STAR3 ? 3 : h >= STAR2 ? 2 : 1;
+function award(id, mode, h) { const k = id + '|' + mode; S.results[k] = Math.max(S.results[k] || 0, heldStars(h)); }
+const starStr = n => '★'.repeat(n) + '☆'.repeat(3 - n);
+const poseStarCount = (id, mode) => S.results[id + '|' + mode] || 0;
+function stars(mode) {   // total for the side column, e.g. "★ 7 / 15"
+  const got = D.poses.reduce((a, p) => a + poseStarCount(p.id, mode), 0);
+  return `★ ${got} / ${3 * D.poses.length}`;
 }
 function tickMatch(now) {
   const cur = currentPose(), mode = S.mode;
@@ -651,16 +670,13 @@ function tickMatch(now) {
   if (cur && f) sc = score(f, D.targets[cur.id][mode], mode);
   const pid = cur ? cur.id : null;
   if (pid !== S.curPose) { S.curPose = pid; S.best = 0; S.holdStart = null; }
-  if (pid && sc > S.best + 0.01) {
-    S.best = sc;
-    const key = pid + '|' + mode; S.results[key] = Math.max(S.results[key] || 0, sc);
-  }
   if (S.demo) {   // DEMO: pretend a match during the 0.5 s after each pose time
     const t = clipTime();
     if (D.poses.some(p => t - p.time >= 0 && t - p.time <= 0.5)) S.matchUntil = now + 0.05;
   } else if (pid && sc >= S.threshold) {
-    if (S.holdStart === null) S.holdStart = now;
-    if (now - S.holdStart >= HOLD) S.matchUntil = now + MATCH_ON;
+    if (S.holdStart === null) { S.holdStart = now; S.holdMin = sc; }
+    S.holdMin = Math.min(S.holdMin, sc);
+    if (now - S.holdStart >= HOLD) { S.matchUntil = now + MATCH_ON; award(pid, mode, S.holdMin); }
   } else S.holdStart = null;
   S.score = sc;
   return now < S.matchUntil ? 1 : 0;
@@ -758,6 +774,13 @@ function drawSkeleton() {
 // ---------------- envelopes (never flash: WCAG 2.3.1) ----------------
 // outline: rise 0.3 s, fall 0.6 s · gong: rise >= 0.35 s, fall >= 1 s
 const htmlCache = {};
+const CD = 5;   // seconds of countdown each pose stays on screen
+function renderCountdown() {
+  const c = S.cd;
+  if (!c) { if (!$('countdown').hidden) { $('countdown').hidden = true; htmlCache.countdown = ''; } return; }
+  $('countdown').hidden = false;
+  setHTML('countdown', `<b>${c.n}</b><small class="${c.ok ? 'ok' : ''}">${c.sub}</small>`);
+}
 function setHTML(id, h) { if (htmlCache[id] !== h) { htmlCache[id] = h; $(id).innerHTML = h; } }
 const approach = (v, target, up, down, dt) =>
   target > v ? Math.min(target, v + up * dt) : Math.max(target, v - down * dt);
@@ -779,6 +802,20 @@ function frame(nowMs) {
     }
   }
 
+  // scene: the film stops on each pose for a 5-4-3-2-1 countdown, then carries on
+  S.cd = null;
+  if (S.filmOK && !S.practice && !S.onHome) {
+    if (!S.frozen || film.currentTime < D.poses[0].time - 1) S.frozen = new Set();
+    if (!S.freeze && !film.paused) {
+      const p = D.poses.find(p => film.currentTime >= p.time && film.currentTime < p.time + 0.6 && !S.frozen.has(p.id));
+      if (p) { S.freeze = { id: p.id, t0: now }; S.frozen.add(p.id); film.pause(); }
+    }
+    if (S.freeze) {
+      const left = CD - (now - S.freeze.t0), i = D.poses.findIndex(p => p.id === S.freeze.id);
+      if (left <= 0) { S.freeze = null; film.play().catch(() => {}); }
+      else S.cd = { n: Math.ceil(left), ok: S.holdStart !== null, sub: S.holdStart !== null ? t('cd_hold') : `${i + 1} · ${t('pose_names')[i]}` };
+    }
+  }
   detect();
   warmTick(now, dt);
   const match = tickMatch(now);
@@ -815,6 +852,7 @@ function frame(nowMs) {
   $('gong').style.opacity = S.gongEnv;
   $('gong').style.transform = `scale(${0.7 + 0.45 * S.gongEnv})`;
 
+  renderCountdown();
   // camera corner
   updateCamDot();
   $('pip').style.display = S.selfview ? '' : 'none';
@@ -936,7 +974,7 @@ function endWarmup(play) {
   W.on = false; $('warmup').hidden = true;
   if (play) startGame({ practice: false }); else { renderHome(); playHeroVid(); }
 }
-function wGo(step) { W.step = step; W.hold = null; W.passedAt = null; renderWarmup(); }
+function wGo(step) { W.step = step; W.hold = null; W.passedAt = null; W.t0 = null; W.again = false; renderWarmup(); }
 function wButton(cls, key, fn) { const b = document.createElement('button'); b.className = 'btn ' + cls; b.innerHTML = t(key); b.onclick = fn; return b; }
 function renderWarmup() {
   const n = D.poses.length, done = W.step > n, pose = W.step >= 1 && !done ? D.poses[W.step - 1] : null;
@@ -946,8 +984,9 @@ function renderWarmup() {
   const btns = $('wBtns'); btns.innerHTML = '';
   if (done) {
     $('wKicker').textContent = ''; $('wTitle').textContent = t('w_done_title')(profName(player)); $('wSub').textContent = t('w_done_sub');
-    $('wDone').innerHTML = D.poses.map((p, i) => { const v = W.best[p.id] || 0, k = Math.round(3 * v);
-      return `<div class="pc"><img src="${outlineSrc(p, S.mode)}" alt=""><b>${i + 1} · ${t('pose_names')[i]}</b><span>${'★'.repeat(k)}${'☆'.repeat(3 - k)}</span></div>`; }).join('');
+    $('wDone').innerHTML = D.poses.map((p, i) => { const k = W.best[p.id] || 0;
+      return `<div class="pc"><img src="${outlineSrc(p, S.mode)}" alt=""><b>${i + 1} · ${t('pose_names')[i]}</b><span>${starStr(k)}</span><em>${t('star_word')[k]}</em></div>`; }).join('')
+      + `<p class="legend">${t('star_legend')}</p>`;
     btns.append(wButton('play', 'w_play', () => endWarmup(true)), wButton('more', 'w_home', () => endWarmup(false)));
     return;
   }
@@ -998,20 +1037,30 @@ function warmTick(now, dt) {
   } else {
     const pose = D.poses[W.step - 1];
     const sc = f ? score(f, D.targets[pose.id][S.mode], S.mode) : 0;
-    W.best[pose.id] = Math.max(W.best[pose.id] || 0, sc);
-    const key = pose.id + '|' + S.mode; S.results[key] = Math.max(S.results[key] || 0, sc);
-    if (sc >= wThr()) { if (W.hold === null) W.hold = now; } else if (W.passedAt === null) W.hold = null;
+    if (W.passedAt === null) {
+      if (sc >= wThr()) { if (W.hold === null) { W.hold = now; W.holdMin = sc; } W.holdMin = Math.min(W.holdMin, sc); }
+      else W.hold = null;
+    }
     passed = W.passedAt !== null || (W.hold !== null && now - W.hold >= 0.6);
-    if (passed && W.passedAt === null) W.passedAt = now;
+    if (passed && W.passedAt === null) {
+      W.passedAt = now; W.best[pose.id] = heldStars(W.holdMin); award(pose.id, S.mode, W.holdMin);
+    }
+    // the pose stays up for a 5-4-3-2-1 countdown; held by the end -> next pose, otherwise count again
+    if (W.t0 === null) W.t0 = now;
+    const left = CD - (now - W.t0);
+    if (left > 0) S.cd = { n: Math.ceil(left), ok: W.hold !== null || passed,
+      sub: passed ? `${t('w_nice')} ${starStr(W.best[pose.id] || 1)}` : W.hold !== null ? t('cd_hold') : W.again ? t('cd_again') : t('cd_get') };
+    else if (passed) { if (left < -1.4) { wGo(W.step + 1); return; } }
+    else { W.t0 = now; W.again = true; }
     $('wFill').style.width = (100 * Math.min(1, sc)) + '%'; $('wFill').classList.toggle('ok', sc >= wThr() || passed);
-    $('wPct').textContent = passed ? t('w_nice') : (W.hold !== null ? t('w_hold') : (f ? t('w_match')(Math.round(100 * sc)) : t('w_cam_wait').split(':')[0]));
+    $('wPct').textContent = passed ? `${t('w_nice')} ${starStr(W.best[pose.id] || 1)}` : (W.hold !== null ? t('w_hold') : (f ? t('w_match')(Math.round(100 * sc)) : t('w_cam_wait').split(':')[0]));
     wDraw(sc >= wThr() || passed);
   }
   // gong glow: rises and fades slowly, never flashes
   W.env = approach(W.env, passed ? 1 : 0, 2.86, 1.0, dt);
   $('wGong').style.opacity = W.env;
   $('wYou').style.boxShadow = passed ? '0 0 0 4px #2ecc71, 0 0 40px #2ecc7188' : '0 0 0 1px #ffffff1a';
-  if (W.passedAt !== null && now - W.passedAt > (W.step === 0 ? 1.0 : 1.6)) wGo(W.step + 1);
+  if (W.step === 0 && W.passedAt !== null && now - W.passedAt > 1.0) wGo(W.step + 1);
 }
 
 
@@ -1030,7 +1079,7 @@ const heroSoundIcon = () => { $('heroSound').textContent = heroVid.muted ? '🔇
 $('heroSound').onclick = () => { heroVid.muted = !heroVid.muted; heroSoundIcon(); };
 
 // ----- browse page -----
-const poseStars = (id, mode) => { const v = S.results[id + '|' + mode]; const n = v ? Math.round(3 * v) : 0; return n ? '★'.repeat(n) + '☆'.repeat(3 - n) : ''; };
+const poseStars = (id, mode) => { const n = poseStarCount(id, mode); return n ? starStr(n) : ''; };
 const badges = (r, w) => `<div class="badges">${r ? `<b class="r">${r}</b>` : ''}${w ? `<b class="w">${w}</b>` : ''}</div>`;
 function card(cls, html, bg, onClick, label, tip) {
   const c = document.createElement('div');
