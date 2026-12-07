@@ -635,6 +635,7 @@
   #warmup:has(#wDone:not([hidden])) { overflow-y: auto; justify-content: flex-start; }
   .liveRoutine #rating, .liveRoutine #gong, .liveRoutine #holo, .liveRoutine #grandma .st { display: none; }
   #routineScore { font: 400 clamp(24px, 4vw, 46px)/1.15 var(--serif); margin: 12px 0 24px; }
+  #coverPick { margin: 0 0 12px; font: inherit; color:var(--pearl); background:var(--ink); padding:8px 16px; border:1px solid var(--line); border-radius:20px; cursor:pointer; }
 </style>
 </head>
 <body>
@@ -708,8 +709,8 @@
       </div>
     </form>
     <div id="profileModes" hidden>
-      <button data-mode="seated"><img src="figures/pose_05_liangxiang_seated.png" alt=""><strong data-i="half"></strong><small data-i="half_sub"></small></button>
-      <button data-mode="standing"><img src="figures/pose_05_liangxiang_standing.png" alt=""><strong data-i="full"></strong><small data-i="full_sub"></small></button>
+      <button data-mode="seated"><img src="figures/pose_05_liangxiang_seated.png" alt=""><strong data-i="half"></strong></button>
+      <button data-mode="standing"><img src="figures/pose_05_liangxiang_standing.png" alt=""><strong data-i="full"></strong></button>
       <button class="btn more" type="button" id="profileBack" data-i="back_step"></button>
     </div>
   </dialog>
@@ -780,7 +781,7 @@
       <button class="btn play" id="heroPlay" data-i="hero_play"></button><button class="btn more" id="heroPractice" data-i="hero_practice"></button>
     </div>
   </section>
-  <section class="row" id="rowPoses"><h2 data-i="row_poses"></h2><div class="rowWrap"><div class="cards" id="poseCards"></div></div></section>
+  <section class="row" id="rowPoses"><h2 data-i="row_poses"></h2><button id="coverPick" data-i="cover_pick" hidden></button><div class="rowWrap"><div class="cards" id="poseCards"></div></div></section>
   <section class="row" id="rowOperas"><h2 data-i="row_operas"></h2><div class="rowWrap"><div class="cards" id="operaCards"></div></div></section>
   <section class="row" id="rowModes" hidden><h2 data-i="row_modes"></h2><div class="rowWrap"><div class="cards" id="modeCards"></div></div></section>
   <section class="row" id="rowCont" hidden><h2 id="rowContH"></h2><div class="rowWrap"><div class="cards" id="contCards"></div></div></section>
@@ -851,7 +852,7 @@ const L = {
     cam_none: '没有找到摄像头。接上摄像头后点「再试一次」。', cam_insecure: '这个网址不能用摄像头。请用 localhost 或 https 打开。',
     cam_model: '动作识别没有载入。检查网络后点「再试一次」。',
     pip_off: '摄像头未开', pip_loading: '正在载入动作识别…', pip_back: '往后退：让肩膀和手臂入镜',
-    ph_title: '选择影片以开始游戏', ph_sub: '请选择你自己的《智取威虎山》（1970）影片文件。影片只在你的浏览器里播放，不会上传。', ph_btn: '选择影片文件',
+    cover_pick: '选择影片以显示剧照', ph_title: '选择影片以开始游戏', ph_sub: '请选择你自己的《智取威虎山》（1970）影片文件。影片只在你的浏览器里播放，不会上传。', ph_btn: '选择影片文件',
     st_film: '找不到影片：请在控制面板里选择影片文件。', st_ask: '正在请求摄像头…',
     st_load: '正在载入动作识别（第一次要几秒钟）…', st_on: '摄像头已开。请让肩膀和手臂出现在右下角画面里。',
     st_fail: e => `摄像头或动作识别失败：${e}。可以打开「演示」试试。`,
@@ -906,7 +907,7 @@ const L = {
     cam_none: 'No camera found. Plug one in, then click Try again.', cam_insecure: 'This address can\'t use the camera. Open the game from localhost or an https address.',
     cam_model: 'Body tracking didn\'t load. Check your internet connection, then click Try again.',
     pip_off: 'camera off', pip_loading: 'loading body tracking…', pip_back: 'move back: show shoulders + arms',
-    ph_title: 'Choose the film to start playing', ph_sub: 'Choose your own copy of Taking Tiger Mountain by Strategy (1970). It plays only in your browser and is never uploaded.', ph_btn: 'Choose film file',
+    cover_pick: 'Choose film for photo covers', ph_title: 'Choose the film to start playing', ph_sub: 'Choose your own copy of Taking Tiger Mountain by Strategy (1970). It plays only in your browser and is never uploaded.', ph_btn: 'Choose film file',
     st_film: 'Film not found: choose the film file in the panel.', st_ask: 'Asking for the camera…',
     st_load: 'Loading body tracking (first time takes a few seconds)…', st_on: 'Camera on. Get your shoulders and arms in the corner view.',
     st_fail: e => `Camera or tracking failed: ${e}. Turn on "Demo match" to try without it.`,
@@ -958,10 +959,47 @@ function fit() {
 addEventListener('resize', fit); fit();
 
 // ---------------- film ----------------
+const coverTimes = {"brow": 2938.2, "closing_guard": 2943.2, "closing": 2800.7, "diagonal": 2806.2, "double_low": 2901.2, "gather": 2894.7, "high_guard": 2813.2, "knee_arrow": 2894.2, "knee_drive": 2889.2, "knee_salute": 2891.2, "lunge_open": 2905.2, "low_guard": 2925.2, "lift_palms": 2791.2, "lunge_salute": 2906.2, "open_guard": 2796.7, "rising_guard": 2938.7, "side_block": 2905.7, "side_lunge": 2904.7, "side_reach": 2809.7, "sky_reach": 3089.2, "sky": 2868.2, "split_reach": 2807.7, "wide_guard": 2924.2, "pose_01_arms_open": 2807, "pose_02_whip_out": 2828.5, "pose_03_rein_pull": 2851, "pose_04_high_kick": 2888.25, "pose_05_liangxiang": 2906};
+const coverImages = new Map();
+let coverReader;
+function coverFor(id) {
+  return D.film.src ? `stills/${id}.jpg` : coverImages.get(id);
+}
+// For the public edition, take thumbnails from the visitor's own file in a separate video.
+function readCovers(src) {
+  if (coverReader) { coverReader.removeAttribute('src'); coverReader.load(); }
+  coverImages.clear();
+  $('poseCards').querySelectorAll('[data-cover]').forEach(card => card.style.backgroundImage = '');
+  const reader = coverReader = document.createElement('video');
+  reader.muted = true; reader.playsInline = true; reader.preload = 'auto';
+  const entries = Object.entries(coverTimes).sort((a,b) => a[1]-b[1]);
+  let index = 0;
+  const canvas = document.createElement('canvas'); canvas.width = 480; canvas.height = 360;
+  function seek() {
+    if (reader !== coverReader) return;
+    if (index >= entries.length || entries[index][1] >= reader.duration) {
+      reader.removeAttribute('src'); reader.load(); coverReader = null; return;
+    }
+    reader.currentTime = entries[index][1];
+  }
+  reader.onloadedmetadata = seek;
+  reader.onseeked = () => {
+    if (reader !== coverReader) return;
+    canvas.getContext('2d').drawImage(reader,0,0,480,360);
+    const id = entries[index++][0], photo = canvas.toDataURL('image/jpeg',.82);
+    coverImages.set(id, photo);
+    const card = $('poseCards').querySelector('[data-cover="'+id+'"]');
+    if (card) card.style.backgroundImage = 'url('+photo+')';
+    seek();
+  };
+  reader.src = src;
+}
+$('coverPick').onclick = () => $('filePick').click();
 function setFilm(src) {
   film.src = src; S.filmOK = false; setHeroVid(src);
   film.addEventListener('loadedmetadata', () => {
     S.filmOK = true; $('placeholder').hidden = true;
+    if (!D.film.src) { $('coverPick').hidden = true; readCovers(src); }
     film.currentTime = S.practice ? practicePose().time : D.film.start;
     if (!S.onHome && !S.practice) film.play().catch(() => {});
   }, { once: true });
@@ -1974,13 +2012,15 @@ function renderHome() {
   const mode = S.mode;
   $('navPic').outerHTML = profPic(player).replace('<span class="pic', '<span id="navPic" class="pic');
   heroSoundIcon();
+  $('coverPick').hidden = !!D.film.src || S.filmOK;
   const pc = $('poseCards'); pc.innerHTML = '';
   activePoses().forEach((p, i) => {
     const st = poseStars(p.id, mode);
     pc.append(card('', `<span class="topBadge"><small>${t('b_pose')}</small>${i + 1}</span>
       <div class="ttl">${poseName(i)}</div>
       ${badges(st ? `<span class="stars">${st}</span>` : t('b_new'), t('b_practice'))}`,
-      p.figure || `${IMG}/${p.id}.jpg`, () => startGame({ practice: true, index: i }), `${t('nav_practice')} ${i + 1}: ${hintOf(p, mode)}`, hintOf(p, mode)));
+      coverFor(p.id), () => startGame({ practice: true, index: i }), `${t('nav_practice')} ${i + 1}: ${hintOf(p, mode)}`, hintOf(p, mode)));
+    pc.lastElementChild.dataset.cover = p.id;
   });
   const mc = $('modeCards'); mc.innerHTML = '';
   for (const [m, title, sub] of [['seated', t('half'), t('half_sub')], ['standing', t('full'), t('full_sub')]])
