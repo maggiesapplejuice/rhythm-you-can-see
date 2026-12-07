@@ -6,7 +6,8 @@
 <!-- Netflix Sans is Netflix's own font, so these free lookalikes stand in: Inter for text, Bebas Neue for the wordmark -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:wght@300;400;500;600&family=Noto+Serif+SC:wght@300;400;700;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 <title>看得见的锣鼓 · Rhythm You Can See</title>
 <style>
   :root { --gold: #ffc840; --cyan: #78dcff; --amber: #ffb43c;
@@ -26,8 +27,8 @@
     justify-content: center; flex-direction: column; gap: 18px; font-size: 34px; color: #888; text-align: center; }
   #placeholder small { font-size: 20px; color: #aaa; max-width: 640px; line-height: 1.4; }
   #pickFilmBtn { font: 600 24px var(--font); padding: 12px 28px; border-radius: 6px; border: 0;
-    background: #ff4d1f; color: #fff; cursor: pointer; }
-  #pickFilmBtn:hover { background: #ff6a3d; }
+    background: #c8321f; color: #fff; cursor: pointer; }
+  #pickFilmBtn:hover { background: #e0472d; }
   #placeholder[hidden] { display: none; }
   #outline { left: 415px; top: 0; width: 450px; height: 600px; opacity: 0;
     filter: drop-shadow(0 0 6px rgba(255,255,255,.55)) drop-shadow(0 0 16px rgba(120,220,255,.35)); }
@@ -58,14 +59,14 @@
   #skel { position: absolute; left: 0; top: 0; width: 256px; height: 144px; }
   #camMsg { position: fixed; left: 50%; top: 84px; transform: translateX(-50%); width: min(760px, 92vw); z-index: 40;
     box-shadow: 0 12px 40px #000c;
-    background: rgba(20,20,24,.94); border: 1px solid #ff4d1f; border-radius: 10px; padding: 16px 20px;
+    background: rgba(20,20,24,.94); border: 1px solid #c8321f; border-radius: 10px; padding: 16px 20px;
     font-size: 20px; line-height: 1.45; text-align: center; }
   #camMsg[hidden] { display: none; }
   .camDot { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #ddd;
     background: rgba(255,255,255,.08); border: 0; border-radius: 40px; padding: 7px 14px; cursor: pointer; margin-right: 10px; white-space: nowrap; }
   .camDot i { width: 9px; height: 9px; border-radius: 50%; background: #888; }
   .camDot.on i { background: #2ecc71; box-shadow: 0 0 8px #2ecc71; }
-  .camDot.off i { background: #ff4d1f; box-shadow: 0 0 8px #ff4d1f; }
+  .camDot.off i { background: #c8321f; box-shadow: 0 0 8px #c8321f; }
   .camDot.starting i { background: #f1c40f; }
   #camMsg button { margin-top: 12px; font-size: 20px; font-weight: 700; padding: 8px 26px; border-radius: 40px;
     border: 0; background: #fff; color: #000; cursor: pointer; }
@@ -87,12 +88,12 @@
 
   /* ---------- home screen (streaming-style browse page) ---------- */
   #home { position: fixed; inset: 0; z-index: 20; background: #0b0b0d; overflow-y: auto; overflow-x: hidden;
-    --red: #ff4d1f; }
+    --red: #c8321f; }
   #home[hidden] { display: none; }
   .nav { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 28px; padding: 16px 4vw;
     background: linear-gradient(#0b0b0dee, #0b0b0d00); }
   .brand { font-size: 26px; font-weight: 800; letter-spacing: 2px; color: var(--red);
-    text-shadow: 0 0 18px rgba(255,77,31,.4); white-space: nowrap; }
+    text-shadow: 0 0 18px rgba(200,50,31,.4); white-space: nowrap; }
   .brand small { font-size: 12px; letter-spacing: 1px; color: #e9b44c; margin-left: 8px; font-weight: 600; }
   .nav a { color: #ddd; text-decoration: none; font-size: 15px; }
   .nav a:hover { color: #fff; }
@@ -154,7 +155,7 @@
   /* ---------- streaming-style UI v3: full-bleed hero, opera row, intro ---------- */
   #intro { position: fixed; inset: 0; z-index: 100; background: #000; display: grid; place-items: center; animation: introOut 2.4s ease both; }
   #intro[hidden] { display: none; }
-  #intro b { font-family: var(--display); font-weight: 400; color: #ff4d1f; font-size: 11vw; letter-spacing: 2px; line-height: 1; animation: introIn 2.4s ease both; }
+  #intro b { font-family: var(--display); font-weight: 400; color: #c8321f; font-size: 11vw; letter-spacing: 2px; line-height: 1; animation: introIn 2.4s ease both; }
   html[lang=zh] #intro b { font-family: var(--font); font-weight: 900; font-size: 9vw; }
   @keyframes introIn { 0% { opacity: 0; transform: scale(.94); } 22% { opacity: 1; } 80% { opacity: 1; transform: scale(1.04); } 100% { opacity: 0; transform: scale(1.06); } }
   @keyframes introOut { 0%, 85% { opacity: 1; } 100% { opacity: 0; } }
@@ -166,7 +167,7 @@
   #home { background: #141414; }
   .nav { background: #141414f2; padding: 12px 2.5vw; gap: 6px; backdrop-filter: blur(6px); }
   .nav .brand { margin-right: 14px; }
-  .brand { font-family: var(--display); font-weight: 400; font-size: 38px; letter-spacing: 1.5px; color: #ff4d1f;
+  .brand { font-family: var(--display); font-weight: 400; font-size: 38px; letter-spacing: 1.5px; color: #c8321f;
     text-shadow: none; line-height: 1; transform: scaleY(1.08); }
   html[lang=zh] .brand { font-family: var(--font); font-weight: 900; font-size: 28px; letter-spacing: 3px; transform: none; }
   #profiles .brand { font-size: 46px; }
@@ -205,7 +206,7 @@
   .row h2 { font-size: 26px; font-weight: 700; margin: 8px 0 12px; }
   .rowWrap { position: relative; }
   .card { width: clamp(230px, 23.5vw, 470px); border-radius: 9px; }
-  .card .topBadge { position: absolute; left: 0; top: 0; background: #ff4d1f; color: #fff; font-weight: 900; font-size: 24px;
+  .card .topBadge { position: absolute; left: 0; top: 0; background: #c8321f; color: #fff; font-weight: 900; font-size: 24px;
     line-height: .95; padding: 4px 7px 6px; border-radius: 0 0 5px 0; text-align: center; }
   .card .topBadge small { display: block; font-size: 9px; letter-spacing: 1px; }
   .card .ttl { position: absolute; left: 6%; top: 46%; transform: translateY(-50%); max-width: 62%; font-size: clamp(22px, 2.2vw, 38px);
@@ -214,13 +215,13 @@
   .card .ttl small { display: block; font-size: 14px; font-weight: 500; letter-spacing: 0; color: #ddd; margin-top: 6px; }
   .card .badges { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); display: flex; white-space: nowrap; z-index: 1; }
   .card .badges b { font-size: 15px; font-weight: 700; padding: 5px 11px; }
-  .card .badges .r { background: #ff4d1f; color: #fff; border-radius: 4px 0 0 0; }
+  .card .badges .r { background: #c8321f; color: #fff; border-radius: 4px 0 0 0; }
   .card .badges .w { background: #fff; color: #111; border-radius: 0 4px 0 0; }
   .card .badges b:only-child { border-radius: 4px 4px 0 0; }
   .card .badges .stars { color: #ffd76a; letter-spacing: 1px; }
   .card.mode { background: radial-gradient(circle at 70% 40%, #33333d, #18181d); justify-content: flex-end; padding-right: 6%; }
   .card.mode img { height: 96%; }
-  .card.mode.on { box-shadow: inset 0 0 0 3px #ff4d1f; }
+  .card.mode.on { box-shadow: inset 0 0 0 3px #c8321f; }
   .card .bar { bottom: 0; height: 5px; z-index: 2; }
   .card.cont .badges { bottom: 5px; }
   .chev { position: absolute; top: 0; bottom: 8px; width: 2.3vw; min-width: 34px; z-index: 3; border: 0; background: rgba(20,20,20,.6);
@@ -238,14 +239,14 @@
   .wTop .brand { font-size: 34px; }
   .wDots { display: flex; gap: 8px; margin-left: auto; }
   .wDots i { width: 34px; height: 5px; border-radius: 3px; background: #ffffff30; transition: background .3s; }
-  .wDots i.done { background: #fff; } .wDots i.cur { background: #ff4d1f; }
+  .wDots i.done { background: #fff; } .wDots i.cur { background: #c8321f; }
   .wSkipAll { background: none; border: 1px solid #777; color: #ddd; border-radius: 40px; padding: 8px 18px; font-size: 15px;
     font-weight: 600; cursor: pointer; }
   .wSkipAll:hover { border-color: #fff; color: #fff; }
   .wSkipAll.dSkip { border-color: #c9f6ff; color: #fff; font-weight: 700; }
   .wSkipAll:disabled { opacity: .4; cursor: default; }
   .wHead { text-align: center; margin: 5vh 0 2.2vh; }
-  .wHead small { display: block; color: #ff4d1f; font-weight: 800; letter-spacing: 2px; font-size: 15px; text-transform: uppercase; margin-bottom: 6px; }
+  .wHead small { display: block; color: #c8321f; font-weight: 800; letter-spacing: 2px; font-size: 15px; text-transform: uppercase; margin-bottom: 6px; }
   .wHead h1 { margin: 0; font-size: clamp(30px, 3.6vw, 52px); font-weight: 800; }
   .wHead p { margin: 8px 0 0; color: #ccc; font-size: clamp(16px, 1.4vw, 21px); }
   .wStage { display: flex; gap: 28px; align-items: stretch; }
@@ -307,7 +308,7 @@
   #result b { font-size: 54px; font-weight: 900; line-height: 1; letter-spacing: -1px; }
   #result b i { font-style: normal; font-size: 22px; font-weight: 700; color: #555; margin-left: 6px; letter-spacing: 0; }
   #result span { font-size: 34px; color: #e8a400; letter-spacing: 3px; }
-  #result em { margin-left: auto; font-style: normal; font-size: 26px; font-weight: 900; color: #ff4d1f; text-transform: uppercase; }
+  #result em { margin-left: auto; font-style: normal; font-size: 26px; font-weight: 900; color: #c8321f; text-transform: uppercase; }
   @keyframes rcIn { from { transform: translateY(40px) rotate(4deg) scale(.85); opacity: 0; } to { transform: rotate(-2deg); opacity: 1; } }
   @media (prefers-reduced-motion: reduce) { #result .rc { animation: none; } }
   .wDone .pc img.shot { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; }
@@ -315,8 +316,8 @@
   /* giant 5-4-3-2-1 countdown while a pose is held */
   #countdown { position: fixed; inset: 0; z-index: 34; display: flex; flex-direction: column-reverse; align-items: center;
     justify-content: center; pointer-events: none; }
-  #countdown b { font: 900 min(46vh, 40vw)/1 var(--font); color: rgba(255,255,255,.72); -webkit-text-stroke: 4px #ff4d1f;
-    text-shadow: 0 0 40px #ff4d1f88, 0 8px 30px #000; animation: cdPop 1s ease-out both; }
+  #countdown b { font: 900 min(46vh, 40vw)/1 var(--font); color: rgba(255,255,255,.72); -webkit-text-stroke: 4px #c8321f;
+    text-shadow: 0 0 40px #c8321f88, 0 8px 30px #000; animation: cdPop 1s ease-out both; }
   #countdown small { font-size: clamp(22px, 2.6vw, 40px); font-weight: 800; text-shadow: 0 2px 14px #000, 0 0 4px #000; margin-bottom: 4px; }
   #countdown small.ok { color: #7dffa8; }
   @keyframes cdPop { from { transform: scale(1.25); opacity: .3; } 20% { transform: scale(1); opacity: .9; } to { transform: scale(.94); opacity: .75; } }
@@ -363,7 +364,7 @@
   .dBig { display: flex; align-items: baseline; gap: 22px; }
   .dBig b { font: 400 min(120px, 15vh)/1 var(--display); letter-spacing: 2px; color: #fff; text-shadow: 0 0 24px #8a7dff, 0 0 60px #36e3ff88; }
   .dBig span { font-size: 54px; color: #ffd76a; letter-spacing: 6px; text-shadow: 0 0 18px #ff9a1f; }
-  .dBig em { font-style: normal; font-size: 20px; font-weight: 800; color: #ffe9a6; background: #ff4d1f; border-radius: 40px; padding: 6px 14px; align-self: center; }
+  .dBig em { font-style: normal; font-size: 20px; font-weight: 800; color: #ffe9a6; background: #c8321f; border-radius: 40px; padding: 6px 14px; align-self: center; }
   .dCounts { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
   .dCounts span { background: #ffffff12; border-radius: 40px; padding: 8px 16px; font-size: 17px; font-weight: 700; }
   .dCounts i { font-style: normal; font-family: var(--display); font-size: 22px; letter-spacing: 1px; margin-right: 8px; }
@@ -373,7 +374,7 @@
   .dShots .pc:nth-child(odd) { transform: rotate(-2deg); } .dShots .pc:nth-child(even) { transform: rotate(1.5deg); }
   .dShots img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; background: #222; }
   .dShots .pc div { display: flex; justify-content: space-between; align-items: baseline; margin-top: 7px; }
-  .dShots b { font: 400 24px/1 var(--display); letter-spacing: 1px; color: #ff4d1f; } .dShots em { font-style: normal; font-size: 14px; color: #555; font-weight: 700; }
+  .dShots b { font: 400 24px/1 var(--display); letter-spacing: 1px; color: #c8321f; } .dShots em { font-style: normal; font-size: 14px; color: #555; font-weight: 700; }
   .cdMsg { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 2; white-space: nowrap;
     background: rgba(0,0,0,.72); border-radius: 40px; padding: 9px 22px; font-size: clamp(18px, 1.7vw, 26px); font-weight: 800; color: #fff; }
   .cdMsg.ok { color: #7dffa8; box-shadow: 0 0 0 2px #2ecc71; }
@@ -394,7 +395,7 @@
   .dCounts .r4 i { color: #ffd76a; } .dCounts .r3 i { color: #ff9be6; } .dCounts .gold i { color: #ffcf5a; }
   .dShots .pc.g { box-shadow: 0 0 0 3px #ffcf5a, 0 16px 40px #000a; }
   /* profile picker */
-  #profiles { --red: #ff4d1f; position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  #profiles { --red: #c8321f; position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column; align-items: center; justify-content: center;
     background: radial-gradient(ellipse 120% 80% at 50% -10%, #4b1517 0%, #210909 45%, #080303 100%); }
   #profiles[hidden] { display: none; }
   #profiles .brand { position: absolute; left: 4vw; top: 30px; font-size: 32px; }
@@ -440,145 +441,133 @@
     stroke-linecap: round; stroke-linejoin: round; opacity: .75; }
   .card.op .ttl { max-width: 58%; font-size: clamp(20px, 1.9vw, 32px); }
 
-  /* ================= design system v4: black stage + light bands =================
-     Pure black, plain white grotesk labels, and soft horizontal bands of colour
-     (blue, pink, violet, orange-red, sky) as the one decorative element. */
-  :root { --bk: #000; --tx: #f2f2f2; --mut: #8a8a8a; --line: #ffffff26;
-    --b-blue: #2f7dff; --b-sky: #9ad8ff; --b-pink: #f59ac8; --b-mag: #f483ee; --b-vio: #8476ff; --b-org: #ff4d1f;
-    --band-a: linear-gradient(180deg, #2f7dff 0%, #5aa2ff 9%, #b98cc0 30%, #f59ac8 48%, #c68ac6 62%, #6d5fa8 80%, #120d22 100%);
-    --band-b: linear-gradient(180deg, #2a1636 0%, #8476ff 16%, #f483ee 40%, #ff9ad8 52%, #ff4d1f 74%, #c8250a 88%, #1a0502 100%);
-    --band-c: linear-gradient(180deg, #4d63ff 0%, #79b6ff 40%, #9ad8ff 70%, #c4ecff 100%);
-    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
-  .band { display: block; position: relative; }
-  .band::after, .opArt::after { content: ''; position: absolute; inset: 0; background: var(--grain); opacity: .16; mix-blend-mode: overlay; pointer-events: none; }
 
-  /* home + nav */
-  #home { background: var(--bk); }
-  .nav, .nav.solid { padding: 22px 4vw; gap: 4px; }
-  .nav { background: linear-gradient(180deg, #000 0%, #0000 100%); }
-  .nav.solid { background: #000; box-shadow: 0 1px 0 var(--line); }
-  .brand, html[lang=zh] .brand, #profiles .brand, .wTop .brand { font-family: var(--font); font-weight: 500; font-size: 19px; letter-spacing: .02em;
-    text-transform: uppercase; color: var(--tx); text-shadow: none; transform: none; line-height: 1; }
-  html[lang=zh] .brand { letter-spacing: .12em; }
-  .nav .brand { margin-right: 28px; }
-  .nav a.tab { font-size: 15px; color: var(--mut); padding: 8px 14px; border-radius: 0; }
-  .nav a.tab:hover { color: var(--tx); background: none; }
-  .nav a.tab.on { background: none; color: var(--tx); font-weight: 500; box-shadow: inset 0 -1px 0 var(--tx); }
-  .langSwitch { border-color: var(--line); color: var(--tx); border-radius: 40px; padding: 6px 14px; font-weight: 500; }
-  .camDot { background: none; box-shadow: inset 0 0 0 1px var(--line); font-weight: 500; }
 
-  /* hero: words on the left, a stack of bands on the right with the scene in the middle band */
-  .hero { height: min(92vh, 940px); min-height: 560px; margin: -82px 0 0; background: var(--bk) !important; }
-  .hero::after { background: linear-gradient(0deg, #000 0%, #0000 18%); }
-  .heroTop { position: absolute; z-index: 1; left: 4vw; right: 4vw; top: 104px; display: grid; grid-template-columns: 1fr 1fr 1fr;
-    font-size: 17px; font-weight: 400; color: var(--tx); font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+  /* ================= design system v6: a pavilion of light in a black void =================
+     Black, white and ice-blue light only. Thin serif titles, small grotesk labels in a row across the top,
+     glass panels with hairline light edges. Light rises and fades; nothing flashes. */
+  :root { --ice: #dfeaff; --blue: #8fb8ff; --tx: #eef2f8; --mut: #8b93a3; --line: #dfeaff2e; --glass: #0d1118b3;
+    --serif: "Cormorant Garamond", "Noto Serif SC", "Songti SC", serif; --han: "Noto Serif SC", "Songti SC", serif; }
+
+  /* walk-in */
+  #theatre { position: fixed; inset: 0; z-index: 120; background: #000; overflow: hidden; }
+  #theatre[hidden] { display: none; }
+  #tCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  #theatre::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 1.2s ease-in;
+    background: radial-gradient(ellipse at 50% 55%, #fff 0%, #eef4ff 45%, #cfdcf2 100%); }
+  #theatre.white::after { opacity: 1; }
+  #theatre.out { opacity: 0; transition: opacity .9s ease; }
+  .tLabels { position: absolute; left: 6vw; right: 6vw; top: 6vh; z-index: 3; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; align-items: start;
+    color: var(--tx); font-size: clamp(12px, 1vw, 15px); line-height: 1.35; transition: opacity .8s ease; }
+  .tLabels .tt { font: 300 clamp(26px, 2.6vw, 44px)/1 var(--han); letter-spacing: .08em; color: #fff; }
+  .tLabels span:not(.tt) { color: #cfd6e2; }
+  .tGate { position: absolute; left: 50%; bottom: 9vh; transform: translateX(-50%); z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 14px;
+    transition: opacity .8s ease; }
+  #theatre.go .tGate, #theatre.go .tLabels, #theatre.go #tLang { opacity: 0; pointer-events: none; }
+  #enterBtn { font: 500 19px/1 var(--font); color: #0b0f16; background: linear-gradient(180deg, #fff, #d9e4f5); border: 0; border-radius: 40px; padding: 17px 38px;
+    cursor: pointer; box-shadow: 0 0 0 1px #ffffff55, 0 0 50px #bcd2ff66; }
+  #enterBtn:hover, #enterBtn:focus-visible { box-shadow: 0 0 0 2px #fff, 0 0 70px #bcd2ffaa; outline: none; }
+  .tGate p { margin: 0; color: #b9c2d2; font-size: 14px; letter-spacing: .02em; }
+  #tSkip { position: absolute; right: 3vw; bottom: 4vh; z-index: 4; font: 500 15px/1 var(--font); color: var(--tx); background: #0008; border: 1px solid var(--line);
+    border-radius: 40px; padding: 10px 18px; cursor: pointer; }
+  #tLang { position: absolute; right: 6vw; top: calc(6vh + 64px); z-index: 4; transition: opacity .8s; }
+  #theatre.noGL { background: radial-gradient(ellipse 30% 50% at 50% 60%, #dfeaff33, #0000 70%), #000; }
+
+  /* home */
+  #home { background: #000; }
+  .nav, .nav.solid { padding: 20px 4vw; gap: 4px; }
+  .nav { background: linear-gradient(180deg, #000c, #0000); }
+  .nav.solid { background: #000e; backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--line); }
+  #home .nav { z-index: 10; }
+  .brand, html[lang=zh] .brand, #profiles .brand, .wTop .brand { font: 300 24px/1 var(--han); letter-spacing: .1em; text-transform: none; color: #fff; text-shadow: none; transform: none; }
+  html[lang=en] .brand { font-family: var(--serif); font-weight: 500; font-size: 23px; letter-spacing: .04em; }
+  .brand::before { content: '{ '; color: var(--mut); } .brand::after { content: ' }'; color: var(--mut); }
+  .nav .brand { margin-right: 26px; }
+  .nav a.tab { font-size: 14px; color: #aab2c0; padding: 8px 14px; border-radius: 0; }
+  .nav a.tab:hover { color: #fff; background: none; }
+  .nav a.tab.on { background: none; color: #fff; font-weight: 500; box-shadow: inset 0 -1px 0 #fff; }
+  .langSwitch { border-color: var(--line); color: var(--tx); border-radius: 40px; padding: 6px 14px; font-weight: 500; background: #0006; }
+  .camDot { background: #0006; box-shadow: inset 0 0 0 1px var(--line); }
+
+  .hero { height: max(100vh, 620px); min-height: 620px; margin: -80px 0 0; border-radius: 0; box-shadow: none; overflow: hidden; background: #000 !important; }
+  .hero::after { background: linear-gradient(90deg, #000e 0%, #0008 30%, #0000 55%), linear-gradient(0deg, #000 0%, #0000 22%); }
+  .heroMedia { position: absolute; inset: 0; background: #000 center / cover no-repeat; }
+  .hero video, .heroSound { display: none !important; }
+  .heroTop { position: absolute; z-index: 2; left: 4vw; right: 4vw; top: 104px; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    font-size: 14px; color: #cfd6e2; font-variant-numeric: tabular-nums; }
   .heroTop span:last-child { text-align: right; }
-  .heroArt { position: absolute; right: 7vw; top: 21%; bottom: 17%; width: 36vw; display: flex; flex-direction: column; gap: 5.5%; }
-  .heroArt .b1 { flex: 2.1; background: var(--band-a); }
-  .heroArt .b3 { flex: .7; background: var(--band-c); }
-  .heroMedia { flex: 2.6; position: relative; overflow: hidden; background: var(--band-b) center 35% / cover no-repeat; }
-  .heroMedia::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-    background: linear-gradient(180deg, #000 0%, #0000 22%, #0000 78%, #000 100%); opacity: .75; }
-  .heroArt .band, .heroMedia { -webkit-mask: linear-gradient(180deg, #0000, #000 14%, #000 86%, #0000); mask: linear-gradient(180deg, #0000, #000 14%, #000 86%, #0000); }
-  .hero video { z-index: 0; }
-  .hero .info { left: 4vw; bottom: 17%; max-width: min(46vw, 760px); }
-  .hero h1, html[lang=en] .hero h1 { font-family: var(--font); font-weight: 500; font-size: clamp(48px, 5.6vw, 104px); line-height: .98;
-    letter-spacing: -.035em; text-transform: none; text-shadow: none; margin-bottom: 22px; }
-  html[lang=zh] .hero h1 { letter-spacing: .02em; font-weight: 600; }
-  .hero .meta { font-weight: 400; font-size: 15px; color: var(--mut); margin-bottom: 18px; }
-  .hero .meta .age { border-color: var(--line); color: var(--tx); border-radius: 40px; padding: 2px 10px; }
-  .hero p { font-size: 18px; color: #c9c9c9; max-width: 520px; }
-  .btn { font-weight: 500; font-size: 18px; padding: 13px 30px; }
-  .btn.play { background: var(--tx); color: #000; }
+  .hero .info { z-index: 2; left: 4vw; bottom: 15%; max-width: min(42vw, 700px); }
+  .hero h1, html[lang=en] .hero h1 { font: 400 clamp(54px, 6vw, 112px)/.95 var(--serif); letter-spacing: -.01em; text-transform: none; color: #fff;
+    text-shadow: 0 0 40px #bcd2ff33; margin-bottom: 20px; }
+  html[lang=zh] .hero h1 { font-family: var(--han); font-weight: 300; letter-spacing: .1em; }
+  .hero .meta { font-weight: 400; font-size: 14px; color: #aab2c0; margin-bottom: 16px; gap: 0; }
+  .hero .meta .age { border: 1px solid var(--line); color: #fff; border-radius: 40px; padding: 2px 10px; }
+  .hero .meta > span + span::before { content: '·'; color: var(--mut); margin: 0 10px; }
+  .hero p { font-size: 18px; color: #d5dbe5; max-width: 520px; }
+  .btn { font-weight: 500; font-size: 18px; padding: 13px 30px; border-radius: 40px; }
+  .btn.play { background: linear-gradient(180deg, #fff, #d9e4f5); color: #0b0f16; box-shadow: 0 0 40px #bcd2ff44; }
   .btn.play:hover { background: #fff; }
-  .btn.more, .btn.more:hover { background: none; box-shadow: inset 0 0 0 1px var(--line); margin-left: 10px; }
-  .btn.more:hover { box-shadow: inset 0 0 0 1px var(--tx); }
-  .heroSound { top: auto; bottom: 8%; right: 4vw; width: 46px; height: 46px; background: none; border-color: var(--line); font-size: 18px; }
+  .btn.more, .btn.more:hover { background: #0007; color: var(--tx); box-shadow: inset 0 0 0 1px var(--line); margin-left: 10px; backdrop-filter: blur(8px); }
+  .btn.more:hover { box-shadow: inset 0 0 0 1px #fff; }
 
-  /* rows */
   #rowPoses { margin-top: -6vh; }
-  .row h2 { display: flex; align-items: baseline; gap: 14px; font-size: 19px; font-weight: 500; letter-spacing: 0; color: var(--tx); margin: 14px 0 14px; }
-  .row h2::after { content: attr(data-n); margin-left: auto; font-size: 15px; font-weight: 400; color: var(--mut); font-variant-numeric: tabular-nums; }
-  .card { border-radius: 4px; background-color: #0c0c0c; box-shadow: 0 0 0 1px #ffffff12; }
-  .card:hover, .card:focus-visible { transform: scale(1.05); box-shadow: 0 0 0 1px #ffffff40, 0 18px 40px #000; }
-  .card .ttl { font-weight: 600; letter-spacing: -.02em; text-shadow: 0 1px 12px #000c; }
-  .card .ttl small { font-weight: 400; color: #bdbdbd; }
-  .card .topBadge { background: #000; color: var(--tx); font-weight: 500; font-size: 22px; border-radius: 0 0 4px 0; padding: 6px 9px 7px; }
-  .card .topBadge small { color: var(--mut); font-weight: 500; }
+  .row { padding-left: 4vw; padding-right: 4vw; }
+  .row h2 { display: flex; align-items: baseline; gap: 14px; font: 400 26px/1.1 var(--serif); color: #fff; margin: 18px 0 14px; letter-spacing: .01em; }
+  html[lang=zh] .row h2 { font-family: var(--han); font-weight: 300; font-size: 23px; letter-spacing: .12em; }
+  .row h2::after { content: attr(data-n); margin-left: auto; font: 400 14px var(--font); color: var(--mut); font-variant-numeric: tabular-nums; }
+  .card { border-radius: 3px; background-color: #07090d; box-shadow: 0 0 0 1px #ffffff14; }
+  .card:not(.mode):not(.op) { filter: grayscale(.75) brightness(.9) contrast(1.05); transition: transform .25s ease, box-shadow .25s ease, filter .35s ease; }
+  .card:hover, .card:focus-visible { transform: scale(1.05); filter: none; box-shadow: 0 0 0 1px #ffffffaa, 0 0 40px #bcd2ff33, 0 18px 40px #000; }
+  .card .ttl { font-weight: 600; text-shadow: 0 1px 14px #000, 0 0 3px #000; }
+  .card .topBadge { background: #000c; color: #fff; font: 400 20px/1 var(--serif); border-radius: 0 0 3px 0; padding: 6px 10px 7px; box-shadow: inset 0 0 0 1px var(--line); }
+  .card .topBadge small { color: var(--mut); font: 500 9px var(--font); letter-spacing: .12em; }
   .card .badges { left: 12px; bottom: 12px; transform: none; gap: 6px; }
   .card .badges b { font-size: 13px; font-weight: 500; padding: 5px 11px; border-radius: 40px !important; }
-  .card .badges .r { background: var(--tx); color: #000; }
-  .card .badges .w { background: #000a; color: var(--tx); box-shadow: inset 0 0 0 1px #ffffff55; }
-  .card .badges .stars { color: #000; }
-  .card .bar { background: #ffffff22; height: 3px; }
-  .card .bar i { background: linear-gradient(90deg, var(--b-blue), var(--b-pink), var(--b-org)); }
+  .card .badges .r { background: #fff; color: #0b0f16; }
+  .card .badges .w { background: #000a; color: var(--tx); box-shadow: inset 0 0 0 1px #ffffff44; backdrop-filter: blur(6px); }
+  .card .badges .stars { color: #0b0f16; }
+  .card .bar { background: #ffffff22; height: 2px; } .card .bar i { background: #fff; box-shadow: 0 0 8px #bcd2ff; }
   .card.cont .badges { bottom: 14px; }
-  .card.mode { background: #050505; }
-  .card.mode.on { box-shadow: inset 0 0 0 2px var(--tx); }
-  .chev { background: #000c; }
+  .card.mode { background: radial-gradient(ellipse 50% 90% at 70% 0%, #bcd2ff22, #0000 70%), #07090d; }
+  .card.mode.on { box-shadow: inset 0 0 0 1px #fff, 0 0 30px #bcd2ff22; }
+  .chev { background: #000b; }
 
-  /* opera tiles: black, an index, and a band block in that opera's colours */
-  .card.op { background: #050505; }
-  .opArt { position: absolute; right: 7%; top: 13%; bottom: 13%; width: 40%; display: block;
-    background: linear-gradient(180deg, var(--g0) 0%, var(--g1) 34%, var(--g2) 62%, var(--g3) 100%);
-    -webkit-mask: linear-gradient(180deg, #0000, #000 18%, #000 82%, #0000); mask: linear-gradient(180deg, #0000, #000 18%, #000 82%, #0000);
-    transition: width .35s ease; }
-  .card.op.live .opArt { background-size: cover; background-position: center 30%; }
-  .card.op:hover .opArt { width: 44%; }
-  .card.op .ttl small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .card.op .idx { position: absolute; left: 6%; top: 10%; font-size: 13px; color: var(--mut); font-variant-numeric: tabular-nums; }
-  .card.op .ttl { top: auto; bottom: 12%; transform: none; max-width: 45%; font-size: clamp(18px, 1.5vw, 26px); font-weight: 500; line-height: 1.08; text-shadow: none; }
-  .card.op .ttl small { font-size: 13px; color: var(--mut); margin-top: 8px; }
-  .card.op .badges { left: auto; right: 7%; bottom: 7%; }
-  .card.op .badges b { background: #000c; }
-  .card.op.live .badges .r { background: var(--tx); }
+  /* opera tiles: the pavilion seen from a different angle for each opera */
+  .card.op { background: #000 center / cover no-repeat; }
+  .card.op::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, #000d 0%, #0007 45%, #0000 75%), linear-gradient(0deg, #000a, #0000 45%); }
+  .card.op.live { filter: grayscale(.75) brightness(.9); }
+  .card.op.live:hover { filter: none; }
+  .card.op .idx { position: absolute; z-index: 2; left: 7%; top: 12%; font: 400 13px var(--font); color: #cfd6e2; font-variant-numeric: tabular-nums; }
+  .card.op .ttl { z-index: 2; top: auto; bottom: 14%; left: 7%; transform: none; max-width: 62%; font: 400 clamp(22px, 1.8vw, 30px)/1.02 var(--serif); color: #fff; }
+  html[lang=zh] .card.op .ttl { font-family: var(--han); font-weight: 300; letter-spacing: .08em; }
+  .card.op .ttl small { font: 400 12px var(--font); color: var(--mut); margin-top: 8px; letter-spacing: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .card.op .badges { z-index: 2; left: auto; right: 14px; bottom: 14px; }
 
-  /* toast */
-  #toast { background: #0b0b0b; box-shadow: 0 0 0 1px var(--line), 0 20px 40px #000; border-radius: 40px; font-weight: 500; font-size: 16px; }
+  #toast { background: #0d1118e6; color: var(--tx); box-shadow: 0 0 0 1px var(--line), 0 20px 40px #000; border-radius: 40px; font-weight: 500; font-size: 15px; backdrop-filter: blur(10px); }
 
-  /* intro: three bands land on the three drum hits, then the name and a counter */
-  #intro { display: block; background: #000; animation: introOut 2.6s ease both; }
-  #intro .iTop { position: absolute; left: 6vw; right: 6vw; top: 9vh; display: grid; grid-template-columns: 1fr 1fr 1fr; color: var(--tx);
-    font-size: clamp(16px, 1.6vw, 26px); font-variant-numeric: tabular-nums; animation: iFade 2.6s ease both; }
-  #intro .iTop b, html[lang=zh] #intro .iTop b { font: 500 1em/1.2 var(--font); color: var(--tx); letter-spacing: .02em; text-transform: uppercase; animation: none; }
-  #intro .iTop span:last-child { text-align: right; }
-  #intro .iBands { position: absolute; left: 44vw; right: 8vw; top: 20vh; bottom: 14vh; display: flex; flex-direction: column; gap: 6vh; }
-  #intro .iBands i { display: block; transform-origin: 50% 50%; transform: scaleY(0); opacity: 0;
-    -webkit-mask: linear-gradient(180deg, #0000, #000 14%, #000 86%, #0000); mask: linear-gradient(180deg, #0000, #000 14%, #000 86%, #0000);
-    animation: iBand .5s cubic-bezier(.2,.8,.2,1) both; }
-  #intro .iBands i:nth-child(1) { flex: 2.1; background: var(--band-a); animation-delay: .05s; }
-  #intro .iBands i:nth-child(2) { flex: 2.6; background: var(--band-b); animation-delay: .21s; }
-  #intro .iBands i:nth-child(3) { flex: .7; background: var(--band-c); animation-delay: .37s; }
-  @keyframes iBand { from { transform: scaleY(0); opacity: 0; } to { transform: scaleY(1); opacity: 1; } }
-  @keyframes iFade { 0% { opacity: 0; } 20% { opacity: 1; } }
-  @keyframes introOut { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { #intro .iBands i { animation: iFade .8s linear both; transform: none; } }
-
-  /* profiles, warm-up, dance: same black stage with a faint band glow */
-  #profiles, #warmup, #dance { background: #000; }
-  #profiles::before, #warmup::before, #dance::before { content: ''; position: absolute; left: 20%; right: 20%; top: -18vh; height: 40vh;
-    background: var(--band-b); filter: blur(90px); opacity: .32; pointer-events: none; }
-  #dance::before { position: fixed; }
-  #profiles > *, #warmup > *, #dance > * { position: relative; }
-  #warmup > .wTop, #dance > .wTop { position: absolute; }
-  #dance > .wTop { position: fixed; background: linear-gradient(#000, #0000); }
-  #profiles .brand { position: absolute; left: 4vw; top: 34px; }
-  #profiles h1 { font-weight: 500; letter-spacing: -.03em; }
-  .prof { font-weight: 400; }
-  .prof .pic { border-radius: 6px; }
-  .prof.add .pic { background: #0c0c0c; box-shadow: inset 0 0 0 1px var(--line); }
-  .manageBtn { background: none; border-color: var(--line); font-weight: 500; font-size: 18px; }
-  .wHead small, #dance .wHead small { color: var(--mut); font-weight: 500; letter-spacing: .02em; text-transform: none; font-variant-numeric: tabular-nums; }
-  .wHead h1 { font-weight: 500; letter-spacing: -.03em; }
-  .wDots i { height: 3px; border-radius: 0; }
-  .wDots i.cur { background: linear-gradient(90deg, var(--b-blue), var(--b-pink), var(--b-org)); }
+  /* profiles, warm-up, dance: the same void, lit from above */
+  #profiles { background: radial-gradient(ellipse 22% 60% at 50% -10%, #dfeaff2a, #0000 70%), radial-gradient(ellipse 50% 12% at 50% 100%, #8fb8ff1c, #0000 70%), #000; }
+  #profiles .brand { position: absolute; left: 6vw; top: 6vh; }
+  #profiles h1 { font: 400 clamp(40px, 4.4vw, 68px)/1 var(--serif); color: #fff; margin-bottom: 46px; text-shadow: 0 0 40px #bcd2ff33; }
+  html[lang=zh] #profiles h1 { font-family: var(--han); font-weight: 300; letter-spacing: .12em; }
+  .prof { color: #aab2c0; font-weight: 400; }
+  .prof .pic { border-radius: 4px; box-shadow: 0 0 0 1px #ffffff22, 0 16px 30px #000; }
+  .prof:hover .pic, .prof:focus-visible .pic { outline-color: #fff; box-shadow: 0 0 40px #bcd2ff55; }
+  .prof.add .pic { background: #07090d; color: #fff; }
+  .manageBtn { background: none; border-color: var(--line); color: var(--tx); font-weight: 500; font-size: 17px; }
+  #warmup, #dance { background: radial-gradient(ellipse 36% 55% at 50% -8%, #dfeaff1f, #0000 70%), #000; }
+  #dance > .wTop { background: linear-gradient(#000, #0000); }
+  .wHead small, #dance .wHead small { color: var(--mut); font-weight: 500; letter-spacing: .04em; text-transform: none; }
+  .wHead h1 { font: 400 clamp(32px, 3.8vw, 56px)/1.05 var(--serif); color: #fff; }
+  html[lang=zh] .wHead h1 { font-family: var(--han); font-weight: 300; letter-spacing: .08em; }
+  .wDots i { height: 2px; border-radius: 0; } .wDots i.cur { background: #fff; box-shadow: 0 0 8px #bcd2ff; }
   .wSkipAll { border-color: var(--line); font-weight: 500; }
-  .wPanel { border-radius: 6px; box-shadow: 0 0 0 1px #ffffff1a; }
-  .wTag { font-weight: 500; }
+  .wPanel { border-radius: 3px; box-shadow: 0 0 0 1px #ffffff1f, 0 20px 40px #000; }
+
   @media (max-width: 760px) {
-    .heroArt { left: 4vw; right: 4vw; width: auto; top: 16%; bottom: 48%; opacity: .55; }
-    .hero .info { max-width: 92vw; }
-    .heroTop { font-size: 13px; top: 80px; }
+    .tLabels, .heroTop { grid-template-columns: 1fr 1fr; row-gap: 6px; }
+    .tLabels span:nth-child(n+3), .heroTop span:nth-child(n+3) { display: none; }
+    .hero .info { max-width: 90vw; }
   }
 </style>
 </head>
@@ -678,7 +667,13 @@
   <div class="dEnd" id="dEnd" hidden></div>
   <div class="wBtns" id="dBtns"></div>
 </div>
-<div id="intro" hidden aria-hidden="true"><div class="iTop"><b data-i="brand"></b><span>仓 · 才 · 台</span><span id="introN">000 — 100</span></div><div class="iBands"><i></i><i></i><i></i></div></div>
+<div id="theatre" role="dialog" aria-label="Rhythm You Can See">
+  <canvas id="tCanvas" aria-hidden="true"></canvas>
+  <div class="tLabels"><span class="tt">{ 看得见的锣鼓 }</span><span>Peking Opera<br>京剧</span><span>Taking Tiger Mountain<br>智取威虎山 · 1970</span><span>Rhythm You Can See<br>仓 · 才 · 台</span></div>
+  <div class="tGate" id="tGate"><button id="enterBtn" data-i="enter_btn"></button><p data-i="enter_sub"></p></div>
+  <button id="tLang" class="langSwitch"></button>
+  <button id="tSkip" data-i="t_skip_in"></button>
+</div>
 <div id="toast" hidden role="status"></div>
 <div id="home">
   <nav class="nav" id="nav">
@@ -693,8 +688,8 @@
     <button class="navProfile" id="navProfile" data-it="t_switch"><span class="pic" id="navPic"></span><span class="caret"></span></button>
   </nav>
   <section class="hero" id="top">
-    <div class="heroArt" aria-hidden="true"><i class="band b1"></i><div class="heroMedia" id="heroMedia"><video id="heroVid" muted playsinline preload="auto"></video></div><i class="band b3"></i></div>
-    <div class="heroTop"><span data-i="hero_film"></span><span data-i="hero_poses"></span><span>46:20 — 48:40</span></div>
+    <div class="heroMedia" id="heroMedia"><video id="heroVid" muted playsinline preload="auto"></video></div>
+    <div class="heroTop"><span>京剧 · Peking Opera</span><span data-i="hero_film"></span><span data-i="hero_poses"></span><span>46:20 — 48:40</span></div>
     <button class="heroSound" id="heroSound" hidden></button>
     <div class="info">
       <h1 data-i="hero_title"></h1>
@@ -723,7 +718,7 @@ const L = {
     hero_title: '打虎上山', hero_film: '智取威虎山 · 1970', hero_poses: '5 个亮相',
     hero_p: '看到轮廓就跟着亮相。<br>摆稳了，锣鼓「仓」就会亮起来。',
     hero_play: '▶ 播放', hero_practice: 'ⓘ 练习',
-    row_poses: '练习亮相', row_modes: '怎么玩', row_operas: '样板戏', b_soon: '即将上线', b_now: '现在玩', toast_soon: t => `《${t}》即将上线。这个原型里现在只能玩《智取威虎山》。`, hero_age: '全年龄',
+    row_poses: '练习亮相', row_modes: '怎么玩', row_operas: '样板戏', b_soon: '即将上线', b_now: '现在玩', toast_soon: t => `《${t}》即将上线。这个原型里现在只能玩《智取威虎山》。`, hero_age: '全年龄', enter_btn: '走进去 ▶', enter_sub: '请打开声音 · 大约 8 秒', t_skip_in: '跳过 ⏭',
     row_cont: '继续观看 <small>从上次的地方接着看</small>',
     note: '摄像头画面只留在这台电脑上，不会上传。影片仅供私人使用。<br>游戏中：H 控制面板 · P 练习 · N 下一个亮相 · S 声音 · F 全屏 · Esc 回首页',
     pose_names: ['双臂展开', '执鞭', '勒马', '踢腿', '亮相'],
@@ -778,7 +773,7 @@ const L = {
     hero_title: 'Up Tiger Mountain', hero_film: 'Taking Tiger Mountain by Strategy · 1970', hero_poses: '5 poses',
     hero_p: 'Copy each pose when its outline appears.<br>Hold it, and the gong 仓 glows.',
     hero_play: '▶ Play', hero_practice: 'ⓘ Practice',
-    row_poses: 'Practice a Pose', row_modes: 'How You Play', row_operas: 'The Model Operas', b_soon: 'Coming Soon', b_now: 'Play Now', toast_soon: t => `${t} is coming soon. Only Taking Tiger Mountain is playable in this prototype.`, hero_age: 'All ages',
+    row_poses: 'Practice a Pose', row_modes: 'How You Play', row_operas: 'The Model Operas', b_soon: 'Coming Soon', b_now: 'Play Now', toast_soon: t => `${t} is coming soon. Only Taking Tiger Mountain is playable in this prototype.`, hero_age: 'All ages', enter_btn: 'Step inside ▶', enter_sub: 'Sound on · about 8 seconds', t_skip_in: 'Skip ⏭',
     row_cont: 'Continue the scene <small>pick up where you left off</small>',
     note: 'The camera picture stays on this computer: nothing is uploaded. The film is for private use only.<br>In the game: H controls · P practice · N next pose · S sound · F full screen · Esc home',
     pose_names: ['Arms open', 'Whip out', 'Rein pull', 'High kick', 'Liangxiang'],
@@ -1356,7 +1351,7 @@ $('manageBtn').onclick = () => { managing = !managing; renderProfiles(); };
 function showProfiles() { managing = false; renderProfiles(); $('profiles').hidden = false; }
 function chooseProfile(p) {
   player = p; if (p.mode) setMode(p.mode);
-  $('profiles').hidden = true; playIntro(); renderHome(); startWarmup();
+  $('profiles').hidden = true; renderHome(); startWarmup();
 }
 $('navProfile').onclick = showProfiles;
 
@@ -1823,68 +1818,250 @@ function renderHome() {
   document.querySelectorAll('#home .row').forEach(addChevrons);
 }
 const OPERAS = [
-  { zh: '智取威虎山', en: 'Taking Tiger Mountain by Strategy', play: true },
-  { zh: '红灯记', en: 'The Red Lantern', g: ['#ff3b1f', '#c90f2c', '#ff9a6a', '#3a0508'] },
-  { zh: '沙家浜', en: 'Shajiabang', g: ['#1d7a58', '#86e0b0', '#e2f5c8', '#0b2a20'] },
-  { zh: '海港', en: 'On the Docks', g: ['#1a3dff', '#4a95ff', '#a9dcff', '#0a1440'] },
-  { zh: '奇袭白虎团', en: 'Raid on the White Tiger Regiment', g: ['#f2f2fa', '#8d92a6', '#2a2d3a', '#e4e6ff'] },
-  { zh: '龙江颂', en: 'Song of the Dragon River', g: ['#00a3c4', '#74e4ff', '#2b5cff', '#081a30'] },
-  { zh: '杜鹃山', en: 'Azalea Mountain', g: ['#ff74b8', '#ff3d7f', '#ffbadc', '#3a0820'] },
-  { zh: '平原作战', en: 'Fighting on the Plain', g: ['#ffb21f', '#ff5a14', '#ffdc92', '#3a1a05'] },
-  { zh: '磐石湾', en: 'Boulder Bay', g: ['#5a7cff', '#c9aaff', '#ff9ec6', '#101030'] },
+  { zh: '智取威虎山', en: 'Taking Tiger Mountain by Strategy', c: '#c8321f', play: true },
+  { zh: '红灯记', en: 'The Red Lantern', c: '#d0352a' },
+  { zh: '沙家浜', en: 'Shajiabang', c: '#2f8a63' },
+  { zh: '海港', en: 'On the Docks', c: '#2f6fd0' },
+  { zh: '奇袭白虎团', en: 'Raid on the White Tiger Regiment', c: '#c9c9d6' },
+  { zh: '龙江颂', en: 'Song of the Dragon River', c: '#1aa0b8' },
+  { zh: '杜鹃山', en: 'Azalea Mountain', c: '#e0559a' },
+  { zh: '平原作战', en: 'Fighting on the Plain', c: '#e09a24' },
+  { zh: '磐石湾', en: 'Boulder Bay', c: '#7a6ad8' },
 ];
 function operaCards() {
   const oc = $('operaCards'); oc.innerHTML = '';
-  const N = String(OPERAS.length).padStart(2, '0');
+  const shots = window.KX_SHOTS && window.KX_SHOTS.tiles, N = String(OPERAS.length).padStart(2, '0');
   OPERAS.forEach((o, k) => {
     const name = LANG === 'zh' ? o.zh : o.en, sub = LANG === 'zh' ? o.en : o.zh;
-    const art = o.play ? `<i class="opArt" style="background-image:url(${IMG}/hero.jpg)"></i>`
-      : `<i class="opArt" style="--g0:${o.g[0]};--g1:${o.g[1]};--g2:${o.g[2]};--g3:${o.g[3]}"></i>`;
-    const c = card('op' + (o.play ? ' live' : ''), `${art}<span class="idx">${String(k + 1).padStart(2, '0')} — ${N}</span>
-      <div class="ttl">${name}<small>${sub}</small></div>${o.play ? badges(t('b_now'), '') : badges('', t('b_soon'))}`, null,
+    const bg = o.play ? `${IMG}/hero.jpg` : shots ? shots[(k - 1) % shots.length] : null;
+    const c = card('op' + (o.play ? ' live' : ''), `<span class="idx">${String(k + 1).padStart(2, '0')} — ${N}</span>
+      <div class="ttl">${name}<small>${sub}</small></div>${o.play ? badges(t('b_now'), '') : badges('', t('b_soon'))}`, bg,
       o.play ? () => startGame({ practice: false }) : () => showToast(t('toast_soon')(name)), name);
     oc.append(c);
   });
 }
 let toastT = 0;
 function showToast(msg) { const el = $('toast'); el.textContent = msg; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => el.hidden = true, 3800); }
-// intro when a profile is picked: an original drum roll and gong (Web Audio), with the wordmark fading in and out.
-// Played on the click because browsers block sound until the user does something.
-let introDone = false;
-function introSound() {
+// ----- the walk-in: a glowing pavilion in a black void, rendered live with Three.js.
+// The click (which also lets the browser play sound) walks the camera down the lit path to the doorway on a
+// drum roll; on the gong the light fills the screen and fades to "Who's playing?". Everything is original:
+// the pavilion is built from simple shapes in code, and the sounds are made with Web Audio.
+function drumHit(ac, out, at, v) {
+  const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine';
+  o.frequency.setValueAtTime(120, at); o.frequency.exponentialRampToValueAtTime(48, at + .25);
+  g.gain.setValueAtTime(.0001, at); g.gain.exponentialRampToValueAtTime(v, at + .01); g.gain.exponentialRampToValueAtTime(.0001, at + .32);
+  o.connect(g).connect(out); o.start(at); o.stop(at + .36);
+}
+function gongHit(ac, out, at) {
+  for (const [r, v] of [[1, .55], [1.48, .3], [2.13, .22], [2.79, .14], [3.6, .08]]) {
+    const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine';
+    o.frequency.setValueAtTime(200 * r, at); o.frequency.exponentialRampToValueAtTime(176 * r, at + 1.6);
+    g.gain.setValueAtTime(.0001, at); g.gain.exponentialRampToValueAtTime(v, at + .015); g.gain.exponentialRampToValueAtTime(.0001, at + 2.4 / Math.sqrt(r));
+    o.connect(g).connect(out); o.start(at); o.stop(at + 2.6);
+  }
+  const n = ac.createBufferSource(), buf = ac.createBuffer(1, ac.sampleRate * .4, ac.sampleRate), d = buf.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);
+  const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2400; bp.Q.value = .8;
+  const ng = ac.createGain(); ng.gain.value = .25; n.buffer = buf; n.connect(bp).connect(ng).connect(out); n.start(at);
+}
+const TH = { t0: 0, raf: 0, ac: null, ended: false, white: false, out: false, reduced: matchMedia('(prefers-reduced-motion: reduce)').matches, g: null };
+window.KX_SHOTS = null;
+const clamp01 = x => Math.max(0, Math.min(1, x));
+const easeInOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+
+async function buildPavilion() {
+  const THREE = await import('three');
+  const { EffectComposer } = await import('three/addons/postprocessing/EffectComposer.js');
+  const { RenderPass } = await import('three/addons/postprocessing/RenderPass.js');
+  const { UnrealBloomPass } = await import('three/addons/postprocessing/UnrealBloomPass.js');
+  const { OutputPass } = await import('three/addons/postprocessing/OutputPass.js');
+  const { Reflector } = await import('three/addons/objects/Reflector.js');
+  const canvas = $('tCanvas');
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x000000); scene.fog = new THREE.FogExp2(0x02040a, .022);
+  const camera = new THREE.PerspectiveCamera(38, 16 / 9, .1, 400);
+  const ICE = new THREE.Color(0xdfeaff), BLUE = new THREE.Color(0x8fb8ff);
+
+  // mirror floor, dimmed so the reflection reads as polished black stone
+  const mirror = new Reflector(new THREE.PlaneGeometry(400, 400), { textureWidth: 1024, textureHeight: 1024, color: 0x5a6270 });
+  mirror.rotation.x = -Math.PI / 2; scene.add(mirror);
+  const dim = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: .8 }));
+  dim.rotation.x = -Math.PI / 2; dim.position.y = .005; scene.add(dim);
+
+  // the path: pale stone tiles with glowing edges
+  const tc = document.createElement('canvas'); tc.width = 256; tc.height = 256; const tx = tc.getContext('2d');
+  tx.fillStyle = '#c9d2de'; tx.fillRect(0, 0, 256, 256); tx.strokeStyle = '#7f8a99'; tx.lineWidth = 3; tx.strokeRect(0, 0, 256, 256);
+  for (let i = 0; i < 400; i++) { tx.fillStyle = `rgba(${Math.random() < .5 ? '255,255,255' : '90,100,115'},${Math.random() * .08})`; tx.fillRect(Math.random() * 256, Math.random() * 256, 3, 3); }
+  const tileTex = new THREE.CanvasTexture(tc); tileTex.wrapS = tileTex.wrapT = THREE.RepeatWrapping; tileTex.repeat.set(3, 30); tileTex.colorSpace = THREE.SRGBColorSpace;
+  const path = new THREE.Mesh(new THREE.BoxGeometry(3.4, .14, 40), new THREE.MeshStandardMaterial({ map: tileTex, roughness: .35, metalness: .15, emissive: 0x1b2330, emissiveIntensity: .6 }));
+  path.position.set(0, .07, 23); scene.add(path);
+  const glowMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.6, 1.8, 2.2) });
+  for (const x of [-1.75, 1.75]) { const e = new THREE.Mesh(new THREE.BoxGeometry(.03, .03, 40), glowMat); e.position.set(x, .15, 23); scene.add(e); }
+
+  // the horizon: a thin line of light far away and a soft glow above it
+  const hz = new THREE.Mesh(new THREE.PlaneGeometry(600, .06), new THREE.MeshBasicMaterial({ color: new THREE.Color(3, 3.2, 3.6), fog: false }));
+  hz.position.set(0, .03, -90); scene.add(hz);
+  const gc = document.createElement('canvas'); gc.width = 4; gc.height = 256; const gx = gc.getContext('2d');
+  const gr = gx.createLinearGradient(0, 0, 0, 256); gr.addColorStop(0, 'rgba(160,190,255,0)'); gr.addColorStop(1, 'rgba(170,200,255,.12)'); gx.fillStyle = gr; gx.fillRect(0, 0, 4, 256);
+  const haze = new THREE.Mesh(new THREE.PlaneGeometry(600, 26), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(gc), transparent: true, depthWrite: false, fog: false, blending: THREE.AdditiveBlending }));
+  haze.position.set(0, 13, -89); scene.add(haze);
+
+  // the pavilion
+  const pav = new THREE.Group(); scene.add(pav);
+  const glass = new THREE.MeshStandardMaterial({ color: 0x9fb6d6, roughness: .15, metalness: .4, transparent: true, opacity: .22, emissive: 0x5d7aa8, emissiveIntensity: .55, side: THREE.DoubleSide, depthWrite: false });
+  const lineMat = new THREE.LineBasicMaterial({ color: new THREE.Color(1.1, 1.25, 1.5), transparent: true, opacity: .7 });
+  const edgeBox = (w, h, d, x, y, z) => {
+    const g = new THREE.BoxGeometry(w, h, d); const m = new THREE.Mesh(g, glass); m.position.set(x, y, z); pav.add(m);
+    const l = new THREE.LineSegments(new THREE.EdgesGeometry(g), lineMat); l.position.copy(m.position); pav.add(l);
+  };
+  edgeBox(13, .7, 10, 0, .35, 0); edgeBox(11.6, .3, 8.6, 0, .85, 0);
+  for (let i = 0; i < 4; i++) edgeBox(4.4 - i * .0, .18, .7, 0, .1 + i * .18, 5.3 + (3 - i) * .55);
+  const colG = new THREE.CylinderGeometry(.2, .22, 6, 20);
+  for (const x of [-4.4, -1.7, 1.7, 4.4]) for (const z of [-3.4, 3.4]) {
+    const c = new THREE.Mesh(colG, glass); c.position.set(x, 4, z); pav.add(c);
+    const l = new THREE.LineSegments(new THREE.EdgesGeometry(colG, 30), lineMat); l.position.copy(c.position); pav.add(l);
+  }
+  edgeBox(10.4, .38, .4, 0, 7.1, 3.4); edgeBox(10.4, .38, .4, 0, 7.1, -3.4); edgeBox(.4, .38, 7.2, -4.4, 7.1, 0); edgeBox(.4, .38, 7.2, 4.4, 7.1, 0);
+  edgeBox(10.4, .22, .3, 0, 6.3, 3.4);
+  // brackets (dougong): stacked blocks under the eaves
+  const bG = new THREE.BoxGeometry(.32, .22, .5), bL = new THREE.EdgesGeometry(bG);
+  for (let x = -5; x <= 5.01; x += .62) for (const z of [3.7, -3.7]) for (let k = 0; k < 2; k++) {
+    const m = new THREE.Mesh(bG, glass); m.position.set(x, 7.42 + k * .24, z + Math.sign(z) * k * .22); pav.add(m);
+    const l = new THREE.LineSegments(bL, lineMat); l.position.copy(m.position); pav.add(l);
+  }
+  // roof: hip-and-gable shape with upturned corners, drawn as a fine grid of light over a glass skin
+  const W = 7.8, D = 5.9, NX = 64, NZ = 44;
+  const roofY = (x, z) => {
+    const u = Math.abs(x) / W, v = Math.abs(z) / D, ur = Math.max(0, u - .42) / .58, m = Math.max(ur, v);
+    return 7.75 + 3.1 * Math.pow(1 - m, 1.35) + 1.5 * Math.pow(Math.min(u, v), 5) + .35 * Math.pow(m, 5);
+  };
+  const pos = [], idx = [], lp = [];
+  for (let j = 0; j <= NZ; j++) for (let i = 0; i <= NX; i++) { const x = -W + 2 * W * i / NX, z = -D + 2 * D * j / NZ; pos.push(x, roofY(x, z), z); }
+  for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) { const a = j * (NX + 1) + i, b = a + 1, c = a + NX + 1, d = c + 1; idx.push(a, c, b, b, c, d); }
+  const rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); rg.setIndex(idx); rg.computeVertexNormals();
+  pav.add(new THREE.Mesh(rg, glass));
+  const P = (i, j) => pos.slice((j * (NX + 1) + i) * 3, (j * (NX + 1) + i) * 3 + 3);
+  for (let j = 0; j <= NZ; j += 2) for (let i = 0; i < NX; i++) lp.push(...P(i, j), ...P(i + 1, j));
+  for (let i = 0; i <= NX; i += 2) for (let j = 0; j < NZ; j++) lp.push(...P(i, j), ...P(i, j + 1));
+  const rl = new THREE.BufferGeometry(); rl.setAttribute('position', new THREE.Float32BufferAttribute(lp, 3));
+  pav.add(new THREE.LineSegments(rl, new THREE.LineBasicMaterial({ color: new THREE.Color(1.1, 1.3, 1.7), transparent: true, opacity: .42 })));
+  const rim = []; const rimMat = new THREE.LineBasicMaterial({ color: new THREE.Color(3, 3.3, 4) });
+  for (let i = 0; i <= NX; i++) rim.push(new THREE.Vector3(...P(i, NZ))); for (let j = NZ; j >= 0; j--) rim.push(new THREE.Vector3(...P(NX, j)));
+  for (let i = NX; i >= 0; i--) rim.push(new THREE.Vector3(...P(i, 0))); for (let j = 0; j <= NZ; j++) rim.push(new THREE.Vector3(...P(0, j)));
+  pav.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(rim), rimMat));
+  const ridge = new THREE.Mesh(new THREE.BoxGeometry(2 * W * .42 + .4, .22, .26), glowMat); ridge.position.set(0, roofY(0, 0) + .08, 0); pav.add(ridge);
+  for (const s of [-1, 1]) { const o = new THREE.Mesh(new THREE.ConeGeometry(.16, .9, 10), glowMat); o.position.set(s * (W * .42 + .2), roofY(0, 0) + .45, 0); o.rotation.z = -s * .35; pav.add(o); }
+
+  // the doorway of light, its glow on the floor, and a lone figure standing in it
+  const door = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 5.6), new THREE.MeshBasicMaterial({ color: new THREE.Color(2.6, 2.8, 3.2) }));
+  door.position.set(0, 3.8, -3.2); pav.add(door);
+  const spillC = document.createElement('canvas'); spillC.width = spillC.height = 256; const sx = spillC.getContext('2d');
+  const sg = sx.createRadialGradient(128, 128, 0, 128, 128, 128); sg.addColorStop(0, 'rgba(220,232,255,.55)'); sg.addColorStop(.4, 'rgba(180,205,255,.12)'); sg.addColorStop(1, 'rgba(0,0,0,0)');
+  sx.fillStyle = sg; sx.fillRect(0, 0, 256, 256);
+  const spill = new THREE.Mesh(new THREE.PlaneGeometry(9, 22), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(spillC), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+  spill.rotation.x = -Math.PI / 2; spill.position.set(0, .16, 4); scene.add(spill);
+  const fig = new THREE.Group(); const dark = new THREE.MeshBasicMaterial({ color: 0x020203 });
+  const body = new THREE.Mesh(new THREE.CapsuleGeometry(.17, .95, 6, 12), dark); body.position.y = .65; fig.add(body);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(.13, 16, 12), dark); head.position.y = 1.42; fig.add(head);
+  fig.position.set(0, .9, -1.4); pav.add(fig);
+
+  // light falling from the eaves like a curtain: thin vertical streaks, brightest around the door
+  const sp = [], sc = [];
+  for (let n = 0; n < 900; n++) {
+    const x = (Math.random() * 2 - 1) * 5.4, z = 3.2 + Math.random() * .7 - (Math.random() < .3 ? 6.8 : 0);
+    const top = 7.1 - Math.random() * .6, bot = .9 + Math.random() * 1.6, k = (.25 + .75 * Math.exp(-Math.pow(x / 2.1, 2))) * (.3 + Math.random() * .7);
+    sp.push(x, top, z, x, bot, z); sc.push(k, k * 1.05, k * 1.2, 0, 0, 0);
+  }
+  const sgeo = new THREE.BufferGeometry(); sgeo.setAttribute('position', new THREE.Float32BufferAttribute(sp, 3)); sgeo.setAttribute('color', new THREE.Float32BufferAttribute(sc, 3));
+  pav.add(new THREE.LineSegments(sgeo, new THREE.LineBasicMaterial({ vertexColors: true, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })));
+
+  // dust in the air
+  const dp = []; for (let n = 0; n < 1600; n++) dp.push((Math.random() * 2 - 1) * 14, Math.random() * 11, -8 + Math.random() * 46);
+  const dgeo = new THREE.BufferGeometry(); dgeo.setAttribute('position', new THREE.Float32BufferAttribute(dp, 3));
+  const dust = new THREE.Points(dgeo, new THREE.PointsMaterial({ color: 0xcfdcff, size: .035, transparent: true, opacity: .55, blending: THREE.AdditiveBlending, depthWrite: false }));
+  scene.add(dust);
+
+  scene.add(new THREE.AmbientLight(0x2a3550, .9));
+  const pl = new THREE.PointLight(0xdfe8ff, 45, 40, 1.6); pl.position.set(0, 4, -1.5); scene.add(pl);
+  const fl = new THREE.DirectionalLight(0x9fb4d8, .5); fl.position.set(-6, 10, 20); scene.add(fl);
+
+  const composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene, camera));
+  const bloom = new UnrealBloomPass(new THREE.Vector2(800, 450), .7, .5, .82); composer.addPass(bloom);
+  composer.addPass(new OutputPass());
+
+  const look = new THREE.Vector3();
+  const setCam = (x, y, z, lx, ly, lz) => { camera.position.set(x, y, z); look.set(lx, ly, lz); camera.lookAt(look); };
+  const size = (w, h) => { renderer.setSize(w, h, false); composer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); };
+  // stills for the home page: one wide view for the hero, eight angles for the opera tiles
+  const shot = (w, h, cam) => { size(w, h); setCam(...cam); composer.render(); return canvas.toDataURL('image/jpeg', .86); };
+  const shots = { hero: shot(1600, 900, [4, 2.6, 34, -3.2, 5.4, 0]), tiles: [] };
+  for (const cam of [[-13, 3, 15, 0, 5, 0], [0, 2, 9, 0, 3.8, -3], [5, 1, 9, 0, 7.6, 0], [0, 19, 22, 0, 4, 0], [22, 2.6, 2, 0, 4.6, 0],
+    [9, 9.5, 9, 4, 8.4, 3], [0, 1.2, 60, 0, 3, 0], [14, 5, 13, 0, 5, 0]]) shots.tiles.push(shot(640, 360, cam));
+  window.KX_SHOTS = shots;
+  if (typeof onShots === 'function') onShots();
+  const resize = () => size(innerWidth, innerHeight); resize(); addEventListener('resize', resize);
+  TH.g = { renderer, composer, camera, setCam, dust, resize, scene };
+  if (TH.ended) return disposePavilion();
+  TH.idle = requestAnimationFrame(idleFrame);
+}
+function camAt(k, t) {   // k: 0 = start of the path, 1 = at the doorway
+  const z = 40 - 34.5 * k, y = 3.2 - .9 * k, sway = (1 - k) * Math.sin(t * .25) * .7;
+  return [sway, y, z, 0, 4.6 - 1 * k, -3];
+}
+function idleFrame(now) {
+  if (!TH.g || TH.t0 || TH.ended) return;
+  const t = now / 1000; TH.g.setCam(...camAt(0, t)); TH.g.dust.rotation.y = t * .01; TH.g.composer.render();
+  TH.idle = requestAnimationFrame(idleFrame);
+}
+// timeline (seconds): walk 0.2–5.6, light rises 4.9–6.1 with the gong at 5.6, fade out 6.4, done 7.3
+function thFrame(now) {
+  const t = (now - TH.t0) / 1000, R = TH.reduced;
+  if (TH.g) { const k = R ? 0 : easeInOut(clamp01((t - .2) / 5.4)); TH.g.setCam(...camAt(k, now / 1000)); TH.g.dust.rotation.y = now / 1e5; TH.g.composer.render(); }
+  const tW = R ? .3 : 4.9, tOut = R ? 2 : 6.4, tEnd = R ? 2.9 : 7.3;
+  if (t >= tW && !TH.white) { TH.white = true; $('theatre').classList.add('white'); }
+  if (t >= tOut && !TH.out) { TH.out = true; $('theatre').classList.add('out'); }
+  if (t >= tEnd) return endTheatre();
+  TH.raf = requestAnimationFrame(thFrame);
+}
+function enterTheatre() {
+  if (TH.t0) return;
+  $('theatre').classList.add('go');
   try {
-    const ac = new (window.AudioContext || window.webkitAudioContext)(), t0 = ac.currentTime + .05;
+    const ac = TH.ac = new (window.AudioContext || window.webkitAudioContext)(), a0 = ac.currentTime + .05;
     const out = ac.createGain(); out.gain.value = .5; out.connect(ac.destination);
-    // three low drum hits
-    for (const [dt, v] of [[0, .7], [.16, .7], [.32, 1]]) {
-      const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine';
-      o.frequency.setValueAtTime(120, t0 + dt); o.frequency.exponentialRampToValueAtTime(48, t0 + dt + .25);
-      g.gain.setValueAtTime(.0001, t0 + dt); g.gain.exponentialRampToValueAtTime(v, t0 + dt + .01); g.gain.exponentialRampToValueAtTime(.0001, t0 + dt + .35);
-      o.connect(g).connect(out); o.start(t0 + dt); o.stop(t0 + dt + .4);
-    }
-    // the gong: inharmonic partials whose pitch sags a little, long fade
-    const tg = t0 + .62;
-    for (const [r, v] of [[1, .55], [1.48, .3], [2.13, .22], [2.79, .14], [3.6, .08]]) {
-      const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine';
-      o.frequency.setValueAtTime(200 * r, tg); o.frequency.exponentialRampToValueAtTime(176 * r, tg + 1.6);
-      g.gain.setValueAtTime(.0001, tg); g.gain.exponentialRampToValueAtTime(v, tg + .015); g.gain.exponentialRampToValueAtTime(.0001, tg + 2.2 / Math.sqrt(r));
-      o.connect(g).connect(out); o.start(tg); o.stop(tg + 2.4);
-    }
-    // a short bright splash on the gong strike
-    const n = ac.createBufferSource(), buf = ac.createBuffer(1, ac.sampleRate * .4, ac.sampleRate), d = buf.getChannelData(0);
-    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);
-    const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2400; bp.Q.value = .8;
-    const ng = ac.createGain(); ng.gain.value = .25; n.buffer = buf; n.connect(bp).connect(ng).connect(out); n.start(tg);
-    setTimeout(() => ac.close(), 3500);
+    const gongAt = TH.reduced ? .4 : 5.6;
+    if (!TH.reduced) { let t = .6, gap = .46; while (t < 5.3) { drumHit(ac, out, a0 + t, .3 + .55 * (t / 5.3)); t += gap; gap = Math.max(.075, gap * .87); } }
+    gongHit(ac, out, a0 + gongAt);
   } catch (e) {}
+  cancelAnimationFrame(TH.idle);
+  TH.t0 = performance.now(); TH.raf = requestAnimationFrame(thFrame);
 }
-function playIntro() {
-  if (introDone) return; introDone = true;
-  const el = $('intro'); el.hidden = false; introSound();
-  const t0 = performance.now(), n = $('introN');
-  (function tick() { const k = Math.min(1, (performance.now() - t0) / 1900); n.textContent = `${String(Math.round(k * 100)).padStart(3, '0')} — 100`; if (k < 1 && !el.hidden) requestAnimationFrame(tick); })();
-  setTimeout(() => el.hidden = true, 2600);
+function disposePavilion() {
+  const g = TH.g; if (!g) return; TH.g = null;
+  removeEventListener('resize', g.resize);
+  g.scene.traverse(o => { o.geometry && o.geometry.dispose(); const m = o.material; if (m) (Array.isArray(m) ? m : [m]).forEach(x => { x.map && x.map.dispose(); x.dispose(); }); });
+  g.composer.dispose && g.composer.dispose(); g.renderer.dispose(); g.renderer.forceContextLoss();
 }
+function endTheatre() {
+  if (TH.ended) return; TH.ended = true;
+  cancelAnimationFrame(TH.raf); cancelAnimationFrame(TH.idle); $('theatre').hidden = true;
+  const ac = TH.ac; if (ac) setTimeout(() => ac.close().catch(() => {}), TH.white ? 2600 : 0);
+  disposePavilion();   // free the GPU for pose tracking
+  const first = document.querySelector('#plist .prof'); if (first) first.focus();
+}
+function onShots() {
+  const s = window.KX_SHOTS; if (!s) return;
+  $('heroMedia').style.backgroundImage = `url(${s.hero})`;
+  if (S.onHome || !$('home').hidden) operaCards();
+}
+buildPavilion().catch(e => { console.warn('pavilion', e); $('theatre').classList.add('noGL'); });
+$('enterBtn').onclick = enterTheatre;
+$('tSkip').onclick = endTheatre;
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('theatre').hidden) endTheatre(); });
+setTimeout(() => { if (!TH.t0) $('enterBtn').focus(); }, 50);
 addEventListener('resize', () => { if (S.onHome) document.querySelectorAll('#home .row').forEach(addChevrons); });
 // nav tabs follow the scroll position
 const tabs = [...document.querySelectorAll('.nav a.tab')];
@@ -1916,7 +2093,7 @@ $('heroPlay').onclick = () => startGame({ practice: false });
 $('heroPractice').onclick = () => { $('heroVid').pause(); startWarmup(); };
 $('homeBtn').onclick = showHome;
 function refreshLangDependent() { fillPoseOptions(); if (S.onHome) renderHome(); if (!$('profiles').hidden) renderProfiles(); if (typeof W !== 'undefined' && W.on) renderWarmup(); if (typeof DN !== 'undefined' && DN.on) renderDance(); }
-$('langBtn').onclick = $('langBtn2').onclick = () => setLang(LANG === 'en' ? 'zh' : 'en');
+$('langBtn').onclick = $('langBtn2').onclick = $('tLang').onclick = () => setLang(LANG === 'en' ? 'zh' : 'en');
 S.onHome = true; applyLang(); renderHome(); showProfiles();
 startCamera();
 requestAnimationFrame(frame);
