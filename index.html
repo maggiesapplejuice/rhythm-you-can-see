@@ -1215,8 +1215,7 @@ function renderWarmup() {
     $('wKicker').textContent = ''; $('wTitle').textContent = t('w_done_title')(profName(player)); $('wSub').textContent = t('w_done_sub');
     $('wDone').innerHTML = D.poses.map((p, i) => { const k = W.best[p.id] || 0;
       const sh = W.shots[p.id];
-      return `<div class="pc">${sh && sh.shot ? `<img class="shot" src="${sh.shot}" alt="">` : `<img src="${outlineSrc(p, S.mode)}" alt="">`}<b>${i + 1} · ${t('pose_names')[i]}</b><span>${starStr(k)}</span><em>${sh ? Math.round(100 * sh.best) + '% · ' : ''}${t('star_word')[k]}</em></div>`; }).join('')
-      + `<p class="legend">${t('star_legend')}</p>`;
+      return `<div class="pc">${sh && sh.shot ? `<img class="shot" src="${sh.shot}" alt="">` : `<img src="${outlineSrc(p, S.mode)}" alt="">`}<b>${i + 1} · ${t('pose_names')[i]}</b><span>${starStr(k)}</span><em>${sh ? Math.round(100 * sh.best) + '% · ' : ''}${t('star_word')[k]}</em></div>`; }).join('');
     btns.append(wButton('play', 'w_play', () => endWarmup(true)), wButton('more', 'd_btn', () => { W.on = false; $('warmup').hidden = true; startDance(); }), wButton('more', 'w_home', () => endWarmup(false)));
     return;
   }
