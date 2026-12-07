@@ -36,11 +36,18 @@
   #captionBand { left: 0; bottom: 0; width: 1280px; height: 120px; background: rgba(0,0,0,.9); }
   #lyric { left: 260px; width: 760px; bottom: 26px; font-size: 32px; line-height: 1.35;
     text-align: center; white-space: pre-line; }
-  .side { font-size: 30px; line-height: 1.75; white-space: pre-line; }
-  #grandma { left: 20px; top: 18px; }
-  #maggie { right: 20px; top: 18px; text-align: right; }
-  #nextMoves { left: 20px; top: 260px; font-size: 26px; line-height: 1.75; white-space: pre-line; }
-  #modeText { left: 20px; top: 518px; font-size: 26px; line-height: 1.6; white-space: pre-line; }
+  /* left column: who is playing + the one next move, nothing else */
+  #grandma { left: 0; top: 16px; width: 107px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+  #grandma .av { width: 48px; height: 48px; border-radius: 8px; overflow: hidden; }
+  #grandma .av img { width: 100%; height: 100%; display: block; }
+  #grandma b { font-size: 17px; font-weight: 700; max-width: 100px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #grandma .st { font-size: 15px; color: #ffd76a; letter-spacing: 1px; }
+  #maggie, #modeText { display: none; }
+  #nextMoves { left: 0; top: 190px; width: 107px; text-align: center; }
+  #nextMoves small { display: block; font-size: 12px; font-weight: 700; letter-spacing: 2px; color: #999; text-transform: uppercase; }
+  #nextMoves img { display: block; height: 120px; margin: 6px auto 2px; opacity: .85; }
+  #nextMoves b { display: block; font-size: 15px; font-weight: 600; line-height: 1.25; padding: 0 4px; }
+  #nextMoves span { display: block; font-size: 12px; color: #999; margin-top: 6px; line-height: 1.35; }
   #rating { left: 1040px; width: 240px; top: 400px; text-align: center; font-size: 38px; line-height: 1.6;
     color: var(--amber); white-space: pre-line; }
   #gong { left: 1100px; top: 205px; width: 120px; height: 170px; font-size: 130px; line-height: 170px;
@@ -416,6 +423,7 @@ const L = {
     w_pose_sub: h => h, w_hold: '摆稳…', w_nice: '漂亮！仓！', w_match: p => `匹配 ${p}%`,
     w_skip: '跳过这个', w_next: '下一个 ▶', w_start: '开始热身 ▶', w_done_title: n => `${n}，准备好了！`,
     w_done_sub: '五个亮相都练过了。现在跟着整段唱段一起来。', w_play: '▶ 开始整段', w_home: '去首页',
+    side_next: '下一个', side_practice: '练习中', side_keys: 'N ▶ 下一个',
     cam_on: '摄像头已开', cam_off: '摄像头没开 · 点这里', cam_starting: '正在打开摄像头…',
     cam_retry: '再试一次', cam_blocked: '摄像头被挡住了。点地址栏里的摄像头图标，选「允许」，再点「再试一次」。<br><small>如果还是不行：系统设置 → 隐私与安全性 → 摄像头 → 打开 Google Chrome。</small>',
     cam_busy: '摄像头正在被别的程序用（比如 TouchDesigner、Zoom、FaceTime）。先关掉它，再点「再试一次」。',
@@ -460,6 +468,7 @@ const L = {
     w_pose_sub: h => h, w_hold: 'Hold it…', w_nice: 'Nice! 仓!', w_match: p => `Match ${p}%`,
     w_skip: 'Skip this pose', w_next: 'Next ▶', w_start: 'Start warm-up ▶', w_done_title: n => `You're ready, ${n}!`,
     w_done_sub: "You've tried all five poses. Now do them with the whole scene.", w_play: '▶ Play the scene', w_home: 'Go to home',
+    side_next: 'Next', side_practice: 'Practice', side_keys: 'N ▶ next pose',
     cam_on: 'Camera on', cam_off: 'Camera off · click to fix', cam_starting: 'Starting camera…',
     cam_retry: 'Try again', cam_blocked: 'The camera is blocked. Click the camera icon in the address bar, choose <b>Allow</b>, then click Try again.<br><small>Still blocked? System Settings → Privacy &amp; Security → Camera → turn on Google Chrome.</small>',
     cam_busy: 'Another app is using the camera (for example TouchDesigner, Zoom or FaceTime). Close it, then click Try again.',
@@ -748,6 +757,8 @@ function drawSkeleton() {
 
 // ---------------- envelopes (never flash: WCAG 2.3.1) ----------------
 // outline: rise 0.3 s, fall 0.6 s · gong: rise >= 0.35 s, fall >= 1 s
+const htmlCache = {};
+function setHTML(id, h) { if (htmlCache[id] !== h) { htmlCache[id] = h; $(id).innerHTML = h; } }
 const approach = (v, target, up, down, dt) =>
   target > v ? Math.min(target, v + up * dt) : Math.max(target, v - down * dt);
 
@@ -788,12 +799,15 @@ function frame(nowMs) {
   $('lyric').textContent = lyricLine();
 
   // layer 4: game text
-  $('grandma').textContent = `${profName(player)}\n${LANG === 'en' ? modeName(S.mode).toLowerCase() : modeName(S.mode)}\n${stars(S.mode)}`;
-  $('maggie').textContent = '';
-  $('modeText').textContent = t('mode_text')(modeName(S.mode));
-  $('nextMoves').textContent = S.practice
-    ? t('practice_text')(S.practiceIndex + 1, D.poses.length)
-    : t('next_moves') + '\n' + nextPoses(3).map(id => { const i = D.poses.findIndex(p => p.id === id); return `◯ ${i + 1} ${t('pose_names')[i]}`; }).join('\n');
+  setHTML('grandma', `<span class="av" style="background:${PCOL[player.c % 5]}"><img src="avatars/avatar_${player.c % 5 + 1}.png" alt=""></span>
+    <b>${esc(profName(player))}</b><span class="st">${stars(S.mode)}</span>`);
+  {
+    const i = S.practice ? S.practiceIndex : D.poses.findIndex(p => p.id === nextPoses(1)[0]);
+    const p = D.poses[Math.max(0, i)];
+    setHTML('nextMoves', `<small>${S.practice ? t('side_practice') : t('side_next')}</small>
+      <img src="${outlineSrc(p, S.mode)}" alt=""><b>${Math.max(0, i) + 1} · ${t('pose_names')[Math.max(0, i)]}</b>
+      ${S.practice ? `<span>${t('side_keys')}</span>` : ''}`);
+  }
   $('rating').textContent = S.gongEnv > 0.05 ? t('perfect')
     : (S.outlineEnv > 0.05 ? t('ready')(Math.round(100 * S.score)) : '');
 
