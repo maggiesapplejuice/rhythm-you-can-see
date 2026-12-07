@@ -560,7 +560,7 @@
     #characterList { width: min(100%, 43vh); justify-self: center; gap: 6px; }
   }
   #warmup:has(#wDone:not([hidden])) { overflow-y: auto; justify-content: flex-start; }
-  .liveRoutine #rating, .liveRoutine #gong, .liveRoutine #holo, .liveRoutine #grandma .st { display: none; }
+  .liveRoutine #rating, .liveRoutine #grandma .st { display: none; }
   #routineScore { font: 400 clamp(24px, 4vw, 46px)/1.15 var(--serif); margin: 12px 0 24px; }
   #coverPick { margin: 0 0 12px; font: inherit; color:var(--pearl); background:var(--ink); padding:8px 16px; border:1px solid var(--line); border-radius:20px; cursor:pointer; }
 </style>
@@ -902,11 +902,24 @@ film.addEventListener('error', () => {
   S.filmOK = false; $('placeholder').hidden = false;
   status(t('st_film'));
 });
-if (D.film.src) setFilm(D.film.src); else { $('placeholder').hidden = false; }
+const filmStore = (mode, fn) => new Promise((ok, no) => {
+  const r = indexedDB.open('kanxi', 1);
+  r.onupgradeneeded = () => r.result.createObjectStore('film');
+  r.onerror = () => no(r.error);
+  r.onsuccess = () => { const tx = r.result.transaction('film', mode), q = fn(tx.objectStore('film'));
+    tx.oncomplete = () => ok(q && q.result); tx.onerror = () => no(tx.error); };
+});
+if (D.film.src) setFilm(D.film.src);
+else {
+  $('placeholder').hidden = false;
+  filmStore('readonly', st => st.get('file')).then(f => { if (f && !S.filmOK) setFilm(URL.createObjectURL(f)); }).catch(() => {});
+}
 $('pickFilmBtn').onclick = () => $('filePick').click();
 const IMG = D.images || 'stills';
 document.querySelector('.heroMedia').style.backgroundImage = `url(${IMG}/hero.jpg)`;
-$('filePick').onchange = e => { const f = e.target.files[0]; if (f) setFilm(URL.createObjectURL(f)); };
+$('filePick').onchange = e => { const f = e.target.files[0]; if (!f) return;
+  setFilm(URL.createObjectURL(f));
+  filmStore('readwrite', st => st.put(f, 'file')).catch(() => {}); };
 
 function clipTime() {
   if (S.practice) return practicePose().time;
@@ -1219,6 +1232,9 @@ function recordLiveMove() {
   const f = S.lm && features(S.lm);
   S.tracking = !!f;
   const accuracy = f ? score(f, D.targets[pose.id].standing, 'standing') : 0;
+  S.score = accuracy;
+  // live feedback: the gong rings the first time you match each move
+  if (accuracy >= S.threshold && !attempt.hit) { attempt.hit = true; S.matchUntil = performance.now() / 1000 + MATCH_ON; }
   attempt.integral = Math.min(MOVE_SECONDS, attempt.integral + elapsed * accuracy);
   attempt.best = attempt.integral / MOVE_SECONDS;
   attempt.stars = attempt.best >= S.threshold ? heldStars(attempt.best) : 0;
@@ -1262,7 +1278,7 @@ function frame(nowMs) {
   warmTick(now, dt);
   const live = liveScene();
   $('stage').classList.toggle('liveRoutine', live);
-  const match = live || S.onHome ? 0 : tickMatch(now);
+  const match = S.onHome ? 0 : live ? (now < S.matchUntil ? 1 : 0) : tickMatch(now);
   if (live && S.filmOK && !film.paused) recordLiveMove();
   const trig = Math.max(match, now < S.testGongUntil ? 1 : 0);
   const cur = currentPose();
@@ -1298,7 +1314,19 @@ function frame(nowMs) {
 
   renderCountdown();
   // holographic completion bar: the match for the current pose, or how far through the scene you are
-  {
+  if (live && cur) {
+    // full body: live match for this move, and seconds left before the next one
+    const i = activePoses().indexOf(cur), hit = S.score >= S.threshold;
+    const left = Math.max(1, Math.ceil(cur.time + MOVE_SECONDS - film.currentTime));
+    $('holo').style.opacity = 1;
+    $('holoFill').style.width = (100 * S.score) + '%';
+    $('holoFill').classList.toggle('done', hit);
+    $('holoMark').style.display = '';
+    $('holoMark').style.left = `calc(${100 * S.threshold}% - 1px)`;
+    setHTML('holoL', t('holo_pose')(i + 1, poseName(i)));
+    const m = t('holo_match')(Math.round(100 * S.score));
+    setHTML('holoR', `${hit ? `<span class="gold">${m}</span>` : m} · ${left}s`);
+  } else {
     const active = cur && (S.outlineEnv > 0.05 || S.freeze), i = active ? activePoses().indexOf(cur) : -1;
     const won = active && (now < S.matchUntil || (S.freeze && poseStarCount(cur.id, S.mode) > 0 && S.frozenWin === cur.id));
     if (active && now < S.matchUntil) S.frozenWin = cur.id;
