@@ -716,7 +716,7 @@
       <h1 data-i="hero_title"></h1>
       <div class="meta"><span class="age" data-i="hero_age"></span><span id="heroMode" class="tag"></span></div>
       <p data-i="hero_p"></p>
-      <button class="btn play" id="heroPlay" data-i="hero_play"></button><button class="btn more" id="heroPractice" data-i="hero_practice"></button><button class="btn more" id="heroDance" data-i="d_btn"></button>
+      <button class="btn play" id="heroPlay" data-i="hero_play"></button><button class="btn more" id="heroPractice" data-i="hero_practice"></button>
     </div>
   </section>
   <section class="row" id="rowPoses"><h2 data-i="row_poses"></h2><div class="rowWrap"><div class="cards" id="poseCards"></div></div></section>
@@ -992,10 +992,12 @@ function score(f, tg, mode) { return Math.max(scoreOne(f, tg, mode), scoreOne(mi
 // Stars are earned only by HOLDING a pose, and count how well it was held
 // (the lowest match during the hold): 1 = held it, 2 = held it at 80%+, 3 = held it at 90%+.
 const STAR2 = 0.8, STAR3 = 0.9;
-const heldStars = h => h >= STAR3 ? 3 : h >= STAR2 ? 2 : 1;
+// stars come from the whole-number % the player sees (79.6% shows as 80% and gets ★★), so the two never disagree
+const pctOf = h => Math.round(100 * h);
+const heldStars = h => pctOf(h) >= pctOf(STAR3) ? 3 : pctOf(h) >= pctOf(STAR2) ? 2 : 1;
 function award(id, mode, h) {
   const k = id + '|' + mode, n = heldStars(h); S.results[k] = Math.max(S.results[k] || 0, n);
-  for (const att of [S.freeze && S.freeze.att, typeof W !== 'undefined' && W.att]) if (att && att.id === id) att.stars = Math.max(att.stars, n);
+  for (const att of [S.freeze && S.freeze.att, typeof W !== 'undefined' && W.att]) if (att && att.id === id) { if (!att.stars) att.stars = 1; att.best = Math.max(att.best || 0, h); }   // mark 'held' and make sure the % shown is at least the held score; the card sets the stars from that %
 }
 // snapshot of the camera (mirrored, like a mirror) with your skeleton drawn on it
 const shotCv = document.createElement('canvas'); shotCv.width = 640; shotCv.height = 360;
@@ -1023,11 +1025,15 @@ function trackAttempt(att, sc, now) {
   att.hist = (att.hist || []).filter(h => now - h[0] <= 0.5); att.hist.push([now, sc]);
   if (now - att.hist[0][0] < 0.4) return;
   const m = att.hist.reduce((a, h) => a + h[1], 0) / att.hist.length;
-  if (m > att.best + 0.02 && now - att.at > 0.25) { att.best = m; att.at = now; att.shot = snapshot() || att.shot; }
+  att.cur = m;
+  if (m > att.best) {
+    if (!att.shot || m > (att.shotAt || 0) + 0.02 || now - att.at > 0.25) { att.at = now; att.shotAt = m; att.shot = snapshot() || att.shot; }
+    att.best = m;
+  }
 }
 function showResult(att) {
   if (!att) { $('result').hidden = true; return; }
-  if (att.stars > 0) { att.stars = Math.max(att.stars, heldStars(att.best)); award(att.id, S.mode, att.best); }   // held it: stars match the %
+  if (att.stars > 0) { att.stars = heldStars(att.best); award(att.id, S.mode, att.best); }   // held it: stars come only from the % shown
   const i = D.poses.findIndex(p => p.id === att.id);
   $('rcImg').src = att.shot || outlineSrc(D.poses[i], S.mode);
   $('rcPose').textContent = `${i + 1} · ${t('pose_names')[i]}`;
@@ -1412,7 +1418,7 @@ function renderWarmup() {
     $('wDone').innerHTML = D.poses.map((p, i) => { const k = W.best[p.id] || 0;
       const sh = W.shots[p.id];
       return `<div class="pc">${sh && sh.shot ? `<img class="shot" src="${sh.shot}" alt="">` : `<img src="${outlineSrc(p, S.mode)}" alt="">`}<b>${i + 1} · ${t('pose_names')[i]}</b><span>${starStr(k)}</span><em>${sh ? Math.round(100 * sh.best) + '% · ' : ''}${t('star_word')[k]}</em></div>`; }).join('');
-    btns.append(wButton('play', 'w_play', () => endWarmup(true)), wButton('more', 'd_btn', () => { W.on = false; $('warmup').hidden = true; startDance(); }), wButton('more', 'w_home', () => endWarmup(false)));
+    btns.append(wButton('play', 'w_play', () => endWarmup(true)), wButton('more', 'w_home', () => endWarmup(false)));
     return;
   }
   $('wKicker').textContent = t('w_kicker')(W.step + 1, n + 1);
@@ -1468,7 +1474,7 @@ function warmTick(now, dt) {
     }
     passed = W.passedAt !== null || (W.hold !== null && now - W.hold >= 0.6);
     if (passed && W.passedAt === null) {
-      W.passedAt = now; W.best[pose.id] = heldStars(W.holdMin); award(pose.id, S.mode, W.holdMin);
+      W.passedAt = now; W.best[pose.id] = 1;
     }
     // the pose stays up for a 5-4-3-2-1 countdown; held by the end -> next pose, otherwise count again
     if (W.t0 === null) W.t0 = now;
@@ -1477,12 +1483,13 @@ function warmTick(now, dt) {
     if (left > 0) S.cd = { n: Math.ceil(left), ok: W.hold !== null || passed,
       sub: passed ? t('w_nice') : W.hold !== null ? t('cd_hold') : W.again ? t('cd_again') : t('cd_get') };
     else if (passed) {
-      if (W.shownAt === null) { W.shownAt = now; W.att.stars = Math.max(W.att.stars, W.best[pose.id] || 1); W.shots[pose.id] = W.att; showResult(W.att); W.best[pose.id] = W.att.stars; }
+      if (W.shownAt === null) { W.shownAt = now; W.att.stars = 1; W.att.best = Math.max(W.att.best || 0, W.holdMin || 0); W.shots[pose.id] = W.att; showResult(W.att); W.best[pose.id] = W.att.stars; }
       if (now - W.shownAt > 3.0) { wGo(W.step + 1); return; }
     }
     else { W.t0 = now; W.again = true; W.att = newAttempt(pose.id); }
-    $('wFill').style.width = (100 * Math.min(1, sc)) + '%'; $('wFill').classList.toggle('ok', sc >= wThr() || passed);
-    $('wPct').textContent = passed ? t('w_nice') : (W.hold !== null ? t('w_hold') : (f ? t('w_match')(Math.round(100 * sc)) : t('w_cam_wait').split(':')[0]));
+    const shown = W.att && W.att.cur != null ? W.att.cur : sc;
+    $('wFill').style.width = (100 * Math.min(1, shown)) + '%'; $('wFill').classList.toggle('ok', sc >= wThr() || passed);
+    $('wPct').textContent = passed ? t('w_nice') : (W.hold !== null ? t('w_hold') : (f ? t('w_match')(pctOf(shown)) : t('w_cam_wait').split(':')[0]));
     wDraw(sc >= wThr() || passed);
   }
   // gong glow: rises and fades slowly, never flashes
@@ -1772,7 +1779,7 @@ function danceTick(now, dt) {
 }
 $('dExit').onclick = () => endDance('home');
 $('dSkip').onclick = dSkipNext;
-$('heroDance').onclick = startDance;
+
 
 // ----- hero preview: the film plays silently behind the title -----
 const heroVid = $('heroVid');
@@ -1838,11 +1845,7 @@ function renderHome() {
   cc.append(card('cont', `<div class="ttl">${t('hero_title')}<small>${t('watched')(Math.round(pct))}</small></div>
       ${badges('', t('b_cont'))}<div class="bar"><i style="width:${pct}%"></i></div>`,
     `${IMG}/pose_01_arms_open.jpg`, () => startGame({ practice: false, resume: true }), t('full_scene')));
-  if (DZ) cc.append(card('cont', `<span class="topBadge"><small>♪</small>30</span><div class="ttl">${t('d_card')}<small>${t('d_card_sub')}</small></div>
-      ${badges(player.danceBest ? `<span class="stars">${player.danceBest}%</span>` : t('b_new'), t('d_b'))}`,
-    `${IMG}/pose_02_whip_out.jpg`, startDance, t('d_card')));
   operaCards();
-  document.querySelectorAll('#home .row').forEach(r => { const n = r.querySelectorAll('.card').length; r.querySelector('h2').dataset.n = `01 — ${String(n).padStart(2, '0')}`; });
   document.querySelectorAll('#home .row').forEach(addChevrons);
 }
 const OPERAS = [
@@ -1862,7 +1865,7 @@ function operaCards() {
   OPERAS.forEach((o, k) => {
     const name = LANG === 'zh' ? o.zh : o.en, sub = LANG === 'zh' ? o.en : o.zh;
     const bg = o.play ? `${IMG}/hero.jpg` : shots ? shots[(k - 1) % shots.length] : null;
-    const c = card('op' + (o.play ? ' live' : ''), `<span class="idx">${String(k + 1).padStart(2, '0')} — ${N}</span>
+    const c = card('op' + (o.play ? ' live' : ''), `
       <div class="ttl">${name}<small>${sub}</small></div>${o.play ? badges(t('b_now'), '') : badges('', t('b_soon'))}`, bg,
       o.play ? () => startGame({ practice: false }) : () => showToast(t('toast_soon')(name)), name);
     oc.append(c);
