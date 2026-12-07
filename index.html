@@ -3,11 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Netflix Sans is Netflix's own font, so these free lookalikes stand in: Inter for text, Bebas Neue for the wordmark -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <title>看得见的锣鼓 · Rhythm You Can See</title>
 <style>
   :root { --gold: #ffc840; --cyan: #78dcff; --amber: #ffb43c;
-    --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", "PingFang SC", "Hiragino Sans GB",
-      "Microsoft YaHei", "Segoe UI", Roboto, Arial, sans-serif; }
+    --font: "Inter", "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+    --display: "Bebas Neue", "Inter", "PingFang SC", "Microsoft YaHei", sans-serif; }
   /* one font everywhere: form controls don't inherit it on their own */
   button, input, select, textarea, option { font-family: inherit; }
   html, body { margin: 0; height: 100%; background: #000; color: #fff; overflow: hidden;
@@ -130,6 +134,12 @@
   #home { background: #141414; }
   .nav { background: #141414f2; padding: 12px 2.5vw; gap: 6px; backdrop-filter: blur(6px); }
   .nav .brand { margin-right: 14px; }
+  .brand { font-family: var(--display); font-weight: 400; font-size: 38px; letter-spacing: 1.5px; color: #e50914;
+    text-shadow: none; line-height: 1; transform: scaleY(1.08); }
+  html[lang=zh] .brand { font-family: var(--font); font-weight: 900; font-size: 28px; letter-spacing: 3px; transform: none; }
+  #profiles .brand { font-size: 46px; }
+  html[lang=en] .hero h1 { font-family: var(--display); font-weight: 400; font-size: 104px; line-height: .92; letter-spacing: 2px; text-transform: uppercase; }
+  #profiles h1, .row h2, .hero .meta, .btn, .nav a.tab, .manageBtn { letter-spacing: -.01em; }
   .nav a.tab { color: #c8c8c8; font-size: 17px; padding: 10px 20px; border-radius: 40px; transition: background .2s, color .2s; }
   .nav a.tab:hover { color: #fff; }
   .nav a.tab.on { background: #3a3a3a; color: #fff; font-weight: 600; }
@@ -146,7 +156,6 @@
   .hero::after { background: linear-gradient(90deg, #000d 0%, #0009 32%, #0000 62%), linear-gradient(0deg, #000a 0%, #0000 40%); }
   .hero .info { left: 3.2vw; bottom: 9%; max-width: 640px; }
   .hero h1 { font-size: 76px; font-weight: 900; letter-spacing: 4px; text-shadow: 0 4px 24px #000a; }
-  html[lang=en] .hero h1 { font-size: 66px; letter-spacing: -1px; text-transform: uppercase; }
   .hero .meta { font-size: 17px; font-weight: 600; color: #fff; gap: 0; }
   .hero .meta > span + span::before { content: '•'; color: #aaa; margin: 0 12px; font-weight: 400; }
   .hero .meta .tag { border: 0; padding: 0; font-size: inherit; }
@@ -206,7 +215,7 @@
   .manageBtn:hover { border-color: #fff; }
   @media (max-width: 760px) {
     .nav a.tab { display: none; } .chip { display: none; }
-    .hero h1, html[lang=en] .hero h1 { font-size: 40px; } .btn { font-size: 18px; padding: 10px 24px; }
+    .hero h1, html[lang=en] .hero h1 { font-size: 52px; } .btn { font-size: 18px; padding: 10px 24px; }
     .prof { width: 110px; } .prof .pic { width: 104px; height: 104px; }
   }
   @media (max-width: 760px) {
