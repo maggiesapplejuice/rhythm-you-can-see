@@ -1117,7 +1117,7 @@ function trackAttempt(att, sc, now) {
 }
 function showResult(att) {
   if (!att) { $('result').hidden = true; return; }
-  if (att.stars > 0) { att.stars = heldStars(att.best); award(att.id, S.mode, att.best); }   // held it: stars come only from the % shown
+  if (att.stars > 0) { att.stars = heldStars(att.best); if (!W.on) award(att.id, S.mode, att.best); }   // held it: stars come only from the % shown
   const i = activePoses().findIndex(p => p.id === att.id);
   $('rcImg').src = att.shot || outlineSrc(activePoses()[i], S.mode);
   $('rcPose').textContent = `${i + 1} · ${poseName(i)}`;
@@ -1323,7 +1323,7 @@ function frame(nowMs) {
   danceTick(now, dt);
   const live = liveScene();
   $('stage').classList.toggle('liveRoutine', live);
-  const match = live ? 0 : tickMatch(now);
+  const match = live || S.onHome ? 0 : tickMatch(now);
   if (live && S.filmOK && !film.paused) recordLiveMove();
   const trig = Math.max(match, now < S.testGongUntil ? 1 : 0);
   const cur = currentPose();
@@ -1528,7 +1528,7 @@ for (const button of $('profileModes').querySelectorAll('[data-mode]')) {
 $('manageBtn').onclick = () => { managing = !managing; renderProfiles(); };
 function showProfiles() { managing = false; renderProfiles(); $('profiles').hidden = false; }
 function chooseProfile(p) {
-  if (player !== p) { S.sceneShots = {}; if (S.filmOK) film.currentTime = D.film.start; }
+  if (player !== p) { S.results = {}; S.sceneShots = {}; if (S.filmOK) film.currentTime = D.film.start; }
   player = p; if (p.mode) setMode(p.mode);
   $('profiles').hidden = true; renderHome(); startWarmup();
 }
@@ -2394,7 +2394,18 @@ function showHome() {
   renderHome(); $('home').hidden = false; S.onHome = true; playHeroVid();
 }
 function startGame({ practice = false, index = 0, resume = false } = {}) {
-  if (!resume || film.currentTime >= sceneEnd()) { resume = false; S.sceneShots = {}; S.frozen = new Set(); }
+  if (!resume || film.currentTime >= sceneEnd()) {
+    resume = false;
+    S.results = {};
+    S.sceneShots = {};
+    S.frozen = new Set();
+  }
+  S.freeze = null;
+  S.holdStart = null;
+  S.matchUntil = -1;
+  S.frozenWin = null;
+  S.curPose = null;
+  showResult(null);
   $('home').hidden = true; S.onHome = false; heroVid.pause();
   setSound(S.soundOn !== false);   // film sound on by default (this click lets the browser play it); S turns it off
   $('panel').classList.add('hidden');
