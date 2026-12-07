@@ -23,7 +23,7 @@
     transform-origin: 0 0; background: #000; overflow: hidden; }
   .abs { position: absolute; }
   #film { left: 107px; top: 0; width: 1067px; height: 600px; object-fit: contain; background: #000; }
-  #placeholder { left: 240px; top: 0; width: 800px; height: 600px; display: flex; align-items: center;
+  #placeholder { z-index: 2; left: 240px; top: 0; width: 800px; height: 600px; display: flex; align-items: center;
     justify-content: center; flex-direction: column; gap: 18px; font-size: 34px; color: #888; text-align: center; }
   #placeholder small { font-size: 20px; color: #aaa; max-width: 640px; line-height: 1.4; }
   #pickFilmBtn { font: 600 24px var(--font); padding: 12px 28px; border-radius: 6px; border: 0;
@@ -963,6 +963,7 @@ function setFilm(src) {
   film.addEventListener('loadedmetadata', () => {
     S.filmOK = true; $('placeholder').hidden = true;
     film.currentTime = S.practice ? practicePose().time : D.film.start;
+    if (!S.onHome && !S.practice) film.play().catch(() => {});
   }, { once: true });
 }
 film.addEventListener('error', () => {
@@ -983,6 +984,7 @@ function clipTime() {
 // ---------------- poses / lookup (same rules as pose_lookup) ----------------
 const outlineSrc = (p, mode) => p.figure || `figures/${p.id}_${mode}.png`;   // bold glowing versions of outlines/
 function currentPose(t = clipTime()) {
+  if (!S.filmOK && !S.practice) return null;
   if (liveScene()) return activePoses()[Math.floor((t - D.film.start) / MOVE_SECONDS)] || null;
   return activePoses().find(p => t >= p.time - D.outlineBefore && t <= p.time + D.outlineAfter) || null;
 }
