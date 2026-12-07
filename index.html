@@ -830,11 +830,16 @@ function snapshot() {
 }
 // one attempt at one pose: keeps the best moment's picture and score
 const newAttempt = id => ({ id, best: 0, shot: null, at: -1, stars: 0 });
+// the accuracy shown is your best steady half second (not one lucky frame), and the stars come from the same number
 function trackAttempt(att, sc, now) {
-  if (sc > att.best + 0.02 && now - att.at > 0.25) { att.best = sc; att.at = now; att.shot = snapshot() || att.shot; }
+  att.hist = (att.hist || []).filter(h => now - h[0] <= 0.5); att.hist.push([now, sc]);
+  if (now - att.hist[0][0] < 0.4) return;
+  const m = att.hist.reduce((a, h) => a + h[1], 0) / att.hist.length;
+  if (m > att.best + 0.02 && now - att.at > 0.25) { att.best = m; att.at = now; att.shot = snapshot() || att.shot; }
 }
 function showResult(att) {
   if (!att) { $('result').hidden = true; return; }
+  if (att.stars > 0) { att.stars = Math.max(att.stars, heldStars(att.best)); award(att.id, S.mode, att.best); }   // held it: stars match the %
   const i = D.poses.findIndex(p => p.id === att.id);
   $('rcImg').src = att.shot || outlineSrc(D.poses[i], S.mode);
   $('rcPose').textContent = `${i + 1} · ${t('pose_names')[i]}`;
@@ -1275,14 +1280,14 @@ function warmTick(now, dt) {
     const left = CD - (now - W.t0);
     if (left > 0 && W.att) trackAttempt(W.att, sc, now);
     if (left > 0) S.cd = { n: Math.ceil(left), ok: W.hold !== null || passed,
-      sub: passed ? `${t('w_nice')} ${starStr(W.best[pose.id] || 1)}` : W.hold !== null ? t('cd_hold') : W.again ? t('cd_again') : t('cd_get') };
+      sub: passed ? t('w_nice') : W.hold !== null ? t('cd_hold') : W.again ? t('cd_again') : t('cd_get') };
     else if (passed) {
-      if (W.shownAt === null) { W.shownAt = now; W.att.stars = Math.max(W.att.stars, W.best[pose.id] || 1); W.shots[pose.id] = W.att; showResult(W.att); }
+      if (W.shownAt === null) { W.shownAt = now; W.att.stars = Math.max(W.att.stars, W.best[pose.id] || 1); W.shots[pose.id] = W.att; showResult(W.att); W.best[pose.id] = W.att.stars; }
       if (now - W.shownAt > 3.0) { wGo(W.step + 1); return; }
     }
     else { W.t0 = now; W.again = true; W.att = newAttempt(pose.id); }
     $('wFill').style.width = (100 * Math.min(1, sc)) + '%'; $('wFill').classList.toggle('ok', sc >= wThr() || passed);
-    $('wPct').textContent = passed ? `${t('w_nice')} ${starStr(W.best[pose.id] || 1)}` : (W.hold !== null ? t('w_hold') : (f ? t('w_match')(Math.round(100 * sc)) : t('w_cam_wait').split(':')[0]));
+    $('wPct').textContent = passed ? t('w_nice') : (W.hold !== null ? t('w_hold') : (f ? t('w_match')(Math.round(100 * sc)) : t('w_cam_wait').split(':')[0]));
     wDraw(sc >= wThr() || passed);
   }
   // gong glow: rises and fades slowly, never flashes
