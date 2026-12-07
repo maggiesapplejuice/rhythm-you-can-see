@@ -182,6 +182,7 @@
   .hero .meta .tag { border: 0; padding: 0; font-size: inherit; }
   .hero p { font-size: 20px; color: #eee; }
   .btn { border-radius: 40px; padding: 14px 34px; font-size: 22px; }
+  .btn:disabled { opacity: .4; cursor: default; }
   .btn.more { background: rgba(90,90,90,.7); margin-left: 14px; }
   .heroSound { position: absolute; right: 26px; top: 26px; z-index: 2; width: 54px; height: 54px; border-radius: 50%;
     background: rgba(70,70,70,.55); border: 1px solid #fff5; color: #fff; font-size: 22px; cursor: pointer; }
@@ -230,6 +231,8 @@
   .wSkipAll { background: none; border: 1px solid #777; color: #ddd; border-radius: 40px; padding: 8px 18px; font-size: 15px;
     font-weight: 600; cursor: pointer; }
   .wSkipAll:hover { border-color: #fff; color: #fff; }
+  .wSkipAll.dSkip { border-color: #c9f6ff; color: #fff; font-weight: 700; }
+  .wSkipAll:disabled { opacity: .4; cursor: default; }
   .wHead { text-align: center; margin: 5vh 0 2.2vh; }
   .wHead small { display: block; color: #e50914; font-weight: 800; letter-spacing: 2px; font-size: 15px; text-transform: uppercase; margin-bottom: 6px; }
   .wHead h1 { margin: 0; font-size: clamp(30px, 3.6vw, 52px); font-weight: 800; }
@@ -492,7 +495,7 @@
 </div>
 <div id="dance" hidden>
   <div class="wTop"><span class="brand"><span data-i="brand"></span></span>
-    <div class="dTimer" id="dTimer"></div><button class="wSkipAll" id="dExit" data-i="d_exit"></button></div>
+    <div class="dTimer" id="dTimer"></div><button class="wSkipAll dSkip" id="dSkip" data-i="d_skip"></button><button class="wSkipAll" id="dExit" data-i="d_exit"></button></div>
   <div class="wHead"><small id="dKicker"></small><h1 id="dTitle"></h1><p id="dSub"></p></div>
   <div class="wStage" id="dStage">
     <div class="wPanel dCoach"><video id="dFilm" playsinline preload="auto"></video><canvas id="dCoach" width="960" height="720"></canvas>
@@ -565,7 +568,7 @@ const L = {
     w_cam_title: '先看看摄像头', w_cam_sub: '坐好或站好，让头、肩膀和双臂都在画面里。', w_cam_ok: '看到你了！✓',
     w_cam_wait: '还没看到你：往后退一点，让肩膀和手臂入镜。', w_cam_none: '摄像头还没开…',
     w_pose_sub: h => h, w_hold: '摆稳…', w_nice: '漂亮！仓！', w_match: p => `匹配 ${p}%`,
-    d_btn: '♪ 跟着跳 30 秒', d_kicker: '跟着跳 · 30 秒', d_title: '卡片滑到框里的时候，摆出那个动作', d_sub: '跟着发光的小人做，像照镜子一样。金色卡片是大动作，分数更高。',
+    d_btn: '♪ 跟着跳 30 秒', d_kicker: '跟着跳 · 30 秒', d_title: '卡片滑到框里的时候，摆出那个动作', d_sub: '跟着发光的小人做，像照镜子一样。金色卡片是大动作，分数更高。不想做的动作可以跳过。', d_skip: '跳过这个动作 ⏭', d_skipped: '跳过', d_skipped_n: n => `跳过 ${n} 个`,
     d_coach: '跟着做', d_next: '接下来', d_ready: '准备跟着跳！', d_exit: '退出 ✕', d_rate: ['错过', '还行', '不错', '很棒', '完美'], d_yeah: '好！', d_gold: '金色动作', d_combo: '连击', d_superstar: '超级明星',
     d_moves: { open: '双臂展开', shan: '山膀', tuo: '托掌', whip: '执鞭', rein: '勒马', up: '双托掌', cross: '云手', liang: '亮相！' },
     d_streak: n => `🔥 连续 ${n} 个`, d_pts: n => `${n} 分`, d_end_title: n => `${n}，跳得真好！`, d_end_low: n => `${n}，再来一次！`, d_end_sub: '这是你跳得最好的几个瞬间。',
@@ -620,7 +623,7 @@ const L = {
     w_cam_title: "Let's check your camera", w_cam_sub: 'Sit or stand so your head, shoulders and both arms are in the picture.', w_cam_ok: 'We can see you! ✓',
     w_cam_wait: "Can't see you yet: move back so your shoulders and arms are in the picture.", w_cam_none: 'Starting the camera…',
     w_pose_sub: h => h, w_hold: 'Hold it…', w_nice: 'Nice! 仓!', w_match: p => `Match ${p}%`,
-    d_btn: '♪ Dance 30 s', d_kicker: 'Dance along · 30 seconds', d_title: 'Hit each pose as its card reaches the box', d_sub: 'Copy the glowing dancer like a mirror. Gold cards are big moves worth more.',
+    d_btn: '♪ Dance 30 s', d_kicker: 'Dance along · 30 seconds', d_title: 'Hit each pose as its card reaches the box', d_sub: 'Copy the glowing dancer like a mirror. Gold cards are big moves worth more. Skip any move you don’t want to do.', d_skip: 'Skip this move ⏭', d_skipped: 'SKIPPED', d_skipped_n: n => `${n} skipped`,
     d_coach: 'Copy me', d_next: 'Coming up', d_ready: 'Get ready to dance!', d_exit: 'Exit ✕', d_rate: ['MISS', 'OK', 'GOOD', 'SUPER', 'PERFECT'], d_yeah: 'YEAH!', d_gold: 'Gold moves', d_combo: 'combo', d_superstar: 'SUPERSTAR',
     d_moves: { open: 'Arms open · 双臂展开', shan: 'Mountain arm · 山膀', tuo: 'Palm over head · 托掌', whip: 'Whip up · 执鞭', rein: 'Rein pull · 勒马', up: 'Both palms up · 双托掌', cross: 'Cloud hands · 云手', liang: 'Strike a pose! · 亮相' },
     d_streak: n => `🔥 ${n} in a row`, d_pts: n => `${n} pts`, d_end_title: n => `Great dancing, ${n}!`, d_end_low: n => `Nice try, ${n}! Go again?`, d_end_sub: 'Here are your best moments.',
@@ -1123,6 +1126,7 @@ addEventListener('keydown', e => {
   if (DN.on) {
     if (k === 'escape') endDance('home');
     else if (k === 'enter' && DN.phase === 'end') endDance('again');
+    else if (k === 's' && DN.phase !== 'end') dSkipNext();
     return;
   }
   if (W.on) {
@@ -1364,6 +1368,8 @@ const dRating = s => s >= D_RATE[3] ? 4 : s >= D_RATE[2] ? 3 : s >= D_RATE[1] ? 
 const D_MAX = DZ ? DZ.moves.reduce((s, mv) => s + (mv.gold ? D_GOLD_PTS : D_PTS[4]), 0) : 1;
 const D_STARS = [.35, .55, .75, .9];             // ★ ★★ ★★★ and SUPERSTAR
 const dStars = p => D_STARS.filter(x => p >= x).length;
+// skipped moves leave the total, so skipping never costs stars
+const dMax = () => Math.max(1, D_MAX - (DN.skipMax || 0));
 const DN = { on: false };
 const dFilm = $('dFilm'), dCam = $('dCam'), dSkCtx = $('dSk').getContext('2d'), dCoachCtx = $('dCoach').getContext('2d'), dNextCtx = $('dNext').getContext('2d');
 const dHasFilm = () => !!(S.filmOK && film.currentSrc);
@@ -1373,7 +1379,7 @@ function startDance() {
   W.on = false; $('warmup').hidden = true; showResult(null); heroVid.pause();
   if (S.filmOK && !film.paused) film.pause();
   Object.assign(DN, { on: true, phase: 'intro', next: 0, open: [], points: 0, level: 1, streak: 0, bestStreak: 0,
-    counts: [0, 0, 0, 0, 0], gold: 0, base: 0, moments: [], env: 0, hitEnv: 0, popAt: -9, prevBest: player.danceBest || 0, tf: DZ.start - 3.4 });
+    counts: [0, 0, 0, 0, 0], gold: 0, base: 0, skip: new Set(), skipMax: 0, moments: [], env: 0, hitEnv: 0, popAt: -9, prevBest: player.danceBest || 0, tf: DZ.start - 3.4 });
   const useFilm = dHasFilm();
   dFilm.hidden = !useFilm;
   if (useFilm) {
@@ -1399,10 +1405,10 @@ function dTime(dt) {
 const D_WORDS = ['MISS', 'OK', 'GOOD', 'SUPER', 'PERFECT'];
 function renderDance() {
   const end = DN.phase === 'end';
-  $('dStage').hidden = end; $('dLane').hidden = end; $('dMeter').hidden = end; $('dEnd').hidden = !end; $('dTimer').hidden = end;
+  $('dStage').hidden = end; $('dLane').hidden = end; $('dMeter').hidden = end; $('dEnd').hidden = !end; $('dTimer').hidden = end; $('dSkip').hidden = end;
   const btns = $('dBtns'); btns.innerHTML = '';
   if (end) {
-    const pct = Math.round(100 * DN.base / D_MAX), st = dStars(pct / 100);
+    const pct = Math.round(100 * DN.base / dMax()), st = dStars(pct / 100);
     const newBest = pct > DN.prevBest;
     if (newBest) { player.danceBest = pct; saveProfiles(); }
     $('dKicker').textContent = t('d_kicker'); $('dTitle').textContent = t(pct >= 50 ? 'd_end_title' : 'd_end_low')(profName(player)); $('dSub').textContent = t('d_end_sub');
@@ -1412,7 +1418,7 @@ function renderDance() {
         ${newBest && DN.prevBest ? `<em>${t('d_new_best')}</em>` : ''}</div>
       <div class="dCounts">${[4, 3, 2, 1, 0].map(r => `<span class="r${r}"><i>${t('d_rate')[r]}</i>${DN.counts[r]}</span>`).join('')}
         <span class="gold"><i>★ ${t('d_gold')}</i>${DN.gold} / ${nGold}</span>
-        <span><i>🔥</i>${t('d_best_streak')(DN.bestStreak)}</span><span><i>%</i>${pct}%${DN.prevBest && !newBest ? ` · ${t('d_prev_best')(DN.prevBest)}` : ''}</span></div>
+        <span><i>🔥</i>${t('d_best_streak')(DN.bestStreak)}</span>${DN.skip.size ? `<span><i>⏭</i>${t('d_skipped_n')(DN.skip.size)}</span>` : ''}<span><i>%</i>${pct}%${DN.prevBest && !newBest ? ` · ${t('d_prev_best')(DN.prevBest)}` : ''}</span></div>
       <div class="dShots">${shots.map(m => `<div class="pc${m.gold ? ' g' : ''}"><img src="${m.shot}" alt=""><div><b>${m.word}</b><em>${moveName(m.m)} · ${Math.round(100 * m.score)}%</em></div></div>`).join('')}</div>`;
     btns.append(wButton('play', 'd_again', () => endDance('again')), wButton('more', 'd_scene', () => endDance('scene')), wButton('more', 'w_home', () => endDance('home')));
     return;
@@ -1461,7 +1467,7 @@ function dDrawCoach(tf, now) {
     color: gold ? '#fff1c2' : '#dffbff', glow: gold ? '#ffae00' : '#36e3ff', dim: dFilm.hidden ? 'rgba(160,210,255,.35)' : 'rgba(220,240,255,.45)' });
   // name of the position he is in or moving into, so you learn the opera vocabulary
   const up = DZ.moves[target];
-  const name = up ? moveName(up.m) : '';
+  const name = up ? moveName(up.m) + (DN.skip.has(target) ? ` · ${t('d_skipped')}` : '') : '';
   if ($('dMoveName').textContent !== name) $('dMoveName').textContent = name;
   $('dMoveName').classList.toggle('g', !!(up && up.gold));
 }
@@ -1478,7 +1484,7 @@ function dDrawLane(tf) {
   for (const [i, mv] of DZ.moves.entries()) {
     const x = LANE_X + (mv.t - tf) * LANE_PX;
     if (x < -90 || x > Wd + 90) continue;
-    const past = mv.t < tf, a = past ? Math.max(0, 1 - (tf - mv.t) / .6) : 1;
+    const past = mv.t < tf, a = (past ? Math.max(0, 1 - (tf - mv.t) / .6) : 1) * (DN.skip.has(i) ? .28 : 1);
     if (a <= 0) continue;
     c.globalAlpha = a;
     c.fillStyle = mv.gold ? 'rgba(255,190,60,.28)' : 'rgba(255,255,255,.09)';
@@ -1499,6 +1505,22 @@ function dSkeleton(good) {
     if ((p.visibility ?? 1) < VIS || (q.visibility ?? 1) < VIS) continue;
     dSkCtx.beginPath(); dSkCtx.moveTo(X(p), Y(p)); dSkCtx.lineTo(X(q), Y(q)); dSkCtx.stroke(); }
   dSkCtx.shadowBlur = 0;
+}
+// skip: the move being scored now, or else the next one coming; each press skips one more.
+// A skipped move gets no rating, keeps your combo, and leaves the star total.
+function dSkipTarget() {
+  if (!DN.on || DN.phase === 'end') return -1;
+  let i = DN.open.length ? DN.open[0].i : DN.next;
+  while (i < DZ.moves.length && DN.skip.has(i)) i++;
+  return i < DZ.moves.length ? i : -1;
+}
+function dSkipNext() {
+  const i = dSkipTarget(); if (i < 0) return;
+  const mv = DZ.moves[i];
+  DN.skip.add(i); DN.skipMax += mv.gold ? D_GOLD_PTS : D_PTS[4];
+  DN.open = DN.open.filter(w => w.i !== i);
+  const pop = $('dPop'); pop.className = 'dPop'; void pop.offsetWidth;
+  pop.className = 'dPop on r0'; pop.textContent = t('d_skipped');
 }
 function dFinish(w) {
   const mv = DZ.moves[w.i];
@@ -1535,7 +1557,7 @@ function danceTick(now, dt) {
     else DN.phase = 'play';
   }
   // open a scoring window for each move from just before its hit until a little after
-  while (DN.next < DZ.moves.length && tf >= DZ.moves[DN.next].t - D_BEFORE) { DN.open.push({ i: DN.next, scores: [], best: 0, shot: null, at: -9 }); DN.next++; }
+  while (DN.next < DZ.moves.length && tf >= DZ.moves[DN.next].t - D_BEFORE) { if (!DN.skip.has(DN.next)) DN.open.push({ i: DN.next, scores: [], best: 0, shot: null, at: -9 }); DN.next++; }
   let live2 = 0;
   for (const w of DN.open) {
     const sc = dScore(f, DZ.moves[w.i].m); w.scores.push([tf, sc]); live2 = Math.max(live2, sc);
@@ -1545,17 +1567,19 @@ function danceTick(now, dt) {
   dSkeleton(live2 >= D_RATE[1]);
   if (tf >= DZ.end) { DN.phase = 'end'; dFilm.pause(); S.cd = null; renderDance(); return; }
   // score bar, timer, multiplier, gong glow (rises and fades, never flashes)
-  const pct = DN.base / D_MAX;
+  const pct = DN.base / dMax();
   $('dFill').style.width = Math.min(100, 100 * pct) + '%'; $('dFill').classList.toggle('ok', pct >= D_STARS[2]);
   $('dScore').textContent = t('d_pts')(DN.points.toLocaleString());
   const left = Math.max(0, Math.ceil(Math.min(DZ.end - DZ.start, DZ.end - tf)));
   $('dTimer').textContent = `0:${String(left).padStart(2, '0')}`;
+  const skb = $('dSkip'); if (skb) skb.disabled = dSkipTarget() < 0;
   setHTML('dStreak', DN.level > 1 ? `<b>×${DN.level}</b> ${t('d_combo')}` : '');
   DN.env = approach(DN.env, now - DN.popAt < 0.6 ? 1 : 0, 2.86, 1.0, dt);
   $('dGong').style.opacity = DN.env;
   $('dYou').style.boxShadow = DN.env > .05 ? `0 0 0 4px rgba(255,200,80,${DN.env}), 0 0 40px rgba(255,160,40,${.6 * DN.env})` : '0 0 0 1px #ffffff1a';
 }
 $('dExit').onclick = () => endDance('home');
+$('dSkip').onclick = dSkipNext;
 $('heroDance').onclick = startDance;
 
 // ----- hero preview: the film plays silently behind the title -----
