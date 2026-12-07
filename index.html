@@ -1078,7 +1078,12 @@ function updateCamDot() {
 $('camDot').onclick = () => { if (camState() === 'off') { if (S.camErr) camError(S.camErr); startCamera(); } };
 setInterval(() => {
   if (S.camStarting) return;
-  if (camLive()) { if (cam.paused) cam.play().catch(() => {}); return; }
+  if (camLive()) {
+    if (cam.paused) cam.play().catch(() => {});
+    // camera is live but body tracking failed to load (e.g. a network blip): try again every ~8 s
+    if (!S.landmarker && !S.camLoading && Date.now() - (S.modelTry || 0) > 8000) { S.modelTry = Date.now(); startCamera(); }
+    return;
+  }
   if (S.camErr === 'cam_blocked' || S.camErr === 'cam_insecure') return;   // needs the user; see the permission watcher
   startCamera();
 }, 2500);
@@ -1092,7 +1097,7 @@ async function startCamera() {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { camError('cam_insecure'); return; }
     if (cam.srcObject) cam.srcObject.getTracks().forEach(tr => tr.stop());
     status(t('st_ask'));
-    const stream = await navigator.mediaDevices.getUserMedia({ video: { width: 1280, height: 720 }, audio: false });
+    const stream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 640 }, height: { ideal: 360 }, frameRate: { ideal: 30 } }, audio: false });
     cam.srcObject = stream; await cam.play();
     stream.getVideoTracks()[0].addEventListener('ended', () => setTimeout(startCamera, 500));
     S.camErr = null; $('camMsg').hidden = true; S.camStarting = false;
@@ -1103,7 +1108,7 @@ async function startCamera() {
     const { FilesetResolver, PoseLandmarker } = await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs');
     const fs = await FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');
     const opts = (delegate) => ({ baseOptions: { modelAssetPath:
-      'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task',
+      'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task',
       delegate }, runningMode: 'VIDEO', numPoses: 1,
       minPoseDetectionConfidence: 0.335, minPosePresenceConfidence: 0.5, minTrackingConfidence: 0.5 });
     try { S.landmarker = await PoseLandmarker.createFromOptions(fs, opts('GPU')); }
@@ -1223,7 +1228,9 @@ function frame(nowMs) {
   if (cur) $('labelStrip').textContent = t('label')(D.poses.indexOf(cur) + 1, modeName(S.mode), hintOf(cur, S.mode));
 
   // layer 2: lyrics
-  $('lyric').textContent = lyricLine();
+  // a typed line in the chosen language covers the film's burned-in English subtitles; with no typed line, the band
+  // stays off so the film's own subtitles always show (captions are never off)
+  { const line = lyricLine(); $('lyric').textContent = line; $('captionBand').style.visibility = line ? 'visible' : 'hidden'; }
 
   // layer 4: game text
   setHTML('grandma', `<span class="av xr"><img src="avatars/xray/op_${player.c % 9 + 1}.jpg" alt=""></span>
@@ -1266,7 +1273,7 @@ function frame(nowMs) {
   if (S.selfview) drawSkeleton();
   if (S.landmarker && !S.tracking && S.selfview) $('pipNote').textContent = t('pip_back');
   else if (S.landmarker) $('pipNote').textContent = '';
-  else $('pipNote').textContent = S.camLoading ? t('pip_loading') : t('pip_off');
+  else $('pipNote').textContent = (S.camLoading || camLive()) ? t('pip_loading') : t('pip_off');
 
   requestAnimationFrame(frame);
 }
@@ -1296,7 +1303,7 @@ $('threshold').oninput = e => { S.threshold = +e.target.value; $('thVal').textCo
 $('selfview').onchange = e => S.selfview = e.target.checked;
 $('demo').onchange = e => S.demo = e.target.checked;
 film.muted = true;   // starts silent; S or the Sound box turns the film sound on
-function setSound(on) { film.muted = !on; $('sound').checked = on; }
+function setSound(on) { film.muted = !on; film.volume = 1; $('sound').checked = on; S.soundOn = on; }
 $('sound').onchange = e => setSound(e.target.checked);
 $('playBtn').onclick = togglePlay;
 $('nextBtn').onclick = nextPose;
@@ -1809,7 +1816,7 @@ function addChevrons(row) {
 function renderHome() {
   const mode = S.mode;
   $('heroMode').textContent = modeName(mode);
-  $('navPic').outerHTML = profPic(player).replace('class="pic"', 'class="pic" id="navPic"');
+  $('navPic').outerHTML = profPic(player).replace('<span class="pic', '<span id="navPic" class="pic');
   heroSoundIcon();
   const pc = $('poseCards'); pc.innerHTML = '';
   D.poses.forEach((p, i) => {
@@ -2207,6 +2214,7 @@ function showHome() {
 }
 function startGame({ practice = false, index = 0, resume = false } = {}) {
   $('home').hidden = true; S.onHome = false; heroVid.pause();
+  setSound(S.soundOn !== false);   // film sound on by default (this click lets the browser play it); S turns it off
   $('panel').classList.add('hidden');
   $('hint').hidden = false; setTimeout(() => $('hint').hidden = true, 6000);
   S.practiceIndex = index; $('practicePose').value = index;
