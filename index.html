@@ -1038,7 +1038,7 @@ function frame(nowMs) {
   $('lyric').textContent = lyricLine();
 
   // layer 4: game text
-  setHTML('grandma', `<span class="av" style="background:${PCOL[player.c % 5]}"><img src="avatars/avatar_${player.c % 5 + 1}.png" alt=""></span>
+  setHTML('grandma', `<span class="av" style="background:${PCOL[player.c % 5]}"><img src="avatars/avatar_${player.c % 5 + 1}.svg" alt=""></span>
     <b>${esc(profName(player))}</b><span class="st">${stars(S.mode)}</span>`);
   {
     const i = S.practice ? S.practiceIndex : D.poses.findIndex(p => p.id === nextPoses(1)[0]);
@@ -1155,7 +1155,7 @@ function loadProfiles() {
 let PROFILES = loadProfiles(), player = PROFILES[1] || PROFILES[0], managing = false;
 const saveProfiles = () => localStorage.setItem('kanxi_profiles', JSON.stringify(PROFILES));
 const profName = p => p.name || t('prof_' + p.id);
-const profPic = (p, extra = '') => `<span class="pic" style="background:${PCOL[p.c % 5]}"><img src="avatars/avatar_${p.c % 5 + 1}.png" alt="">${extra}</span>`;
+const profPic = (p, extra = '') => `<span class="pic" style="background:${PCOL[p.c % 5]}"><img src="avatars/avatar_${p.c % 5 + 1}.svg" alt="">${extra}</span>`;
 function renderProfiles() {
   const pl = $('plist'); pl.innerHTML = '';
   PROFILES.forEach(p => {
