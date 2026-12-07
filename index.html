@@ -26,8 +26,8 @@
     justify-content: center; flex-direction: column; gap: 18px; font-size: 34px; color: #888; text-align: center; }
   #placeholder small { font-size: 20px; color: #aaa; max-width: 640px; line-height: 1.4; }
   #pickFilmBtn { font: 600 24px var(--font); padding: 12px 28px; border-radius: 6px; border: 0;
-    background: #e50914; color: #fff; cursor: pointer; }
-  #pickFilmBtn:hover { background: #f6121d; }
+    background: #ff4d1f; color: #fff; cursor: pointer; }
+  #pickFilmBtn:hover { background: #ff6a3d; }
   #placeholder[hidden] { display: none; }
   #outline { left: 415px; top: 0; width: 450px; height: 600px; opacity: 0;
     filter: drop-shadow(0 0 6px rgba(255,255,255,.55)) drop-shadow(0 0 16px rgba(120,220,255,.35)); }
@@ -58,14 +58,14 @@
   #skel { position: absolute; left: 0; top: 0; width: 256px; height: 144px; }
   #camMsg { position: fixed; left: 50%; top: 84px; transform: translateX(-50%); width: min(760px, 92vw); z-index: 40;
     box-shadow: 0 12px 40px #000c;
-    background: rgba(20,20,24,.94); border: 1px solid #e50914; border-radius: 10px; padding: 16px 20px;
+    background: rgba(20,20,24,.94); border: 1px solid #ff4d1f; border-radius: 10px; padding: 16px 20px;
     font-size: 20px; line-height: 1.45; text-align: center; }
   #camMsg[hidden] { display: none; }
   .camDot { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #ddd;
     background: rgba(255,255,255,.08); border: 0; border-radius: 40px; padding: 7px 14px; cursor: pointer; margin-right: 10px; white-space: nowrap; }
   .camDot i { width: 9px; height: 9px; border-radius: 50%; background: #888; }
   .camDot.on i { background: #2ecc71; box-shadow: 0 0 8px #2ecc71; }
-  .camDot.off i { background: #e50914; box-shadow: 0 0 8px #e50914; }
+  .camDot.off i { background: #ff4d1f; box-shadow: 0 0 8px #ff4d1f; }
   .camDot.starting i { background: #f1c40f; }
   #camMsg button { margin-top: 12px; font-size: 20px; font-weight: 700; padding: 8px 26px; border-radius: 40px;
     border: 0; background: #fff; color: #000; cursor: pointer; }
@@ -87,12 +87,12 @@
 
   /* ---------- home screen (streaming-style browse page) ---------- */
   #home { position: fixed; inset: 0; z-index: 20; background: #0b0b0d; overflow-y: auto; overflow-x: hidden;
-    --red: #d8342a; }
+    --red: #ff4d1f; }
   #home[hidden] { display: none; }
   .nav { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 28px; padding: 16px 4vw;
     background: linear-gradient(#0b0b0dee, #0b0b0d00); }
   .brand { font-size: 26px; font-weight: 800; letter-spacing: 2px; color: var(--red);
-    text-shadow: 0 0 18px rgba(216,52,42,.45); white-space: nowrap; }
+    text-shadow: 0 0 18px rgba(255,77,31,.4); white-space: nowrap; }
   .brand small { font-size: 12px; letter-spacing: 1px; color: #e9b44c; margin-left: 8px; font-weight: 600; }
   .nav a { color: #ddd; text-decoration: none; font-size: 15px; }
   .nav a:hover { color: #fff; }
@@ -151,11 +151,22 @@
   #gear { position: fixed; left: 8px; bottom: 8px; z-index: 9; font-size: 18px; background: rgba(30,30,36,.6);
     color: #aaa; border: 1px solid #333; border-radius: 6px; cursor: pointer; padding: 2px 7px; }
 
-  /* ---------- streaming-style UI v2: profiles, rounded hero, badge cards ---------- */
+  /* ---------- streaming-style UI v3: full-bleed hero, opera row, intro ---------- */
+  #intro { position: fixed; inset: 0; z-index: 100; background: #000; display: grid; place-items: center; animation: introOut 2.4s ease both; }
+  #intro[hidden] { display: none; }
+  #intro b { font-family: var(--display); font-weight: 400; color: #ff4d1f; font-size: 11vw; letter-spacing: 2px; line-height: 1; animation: introIn 2.4s ease both; }
+  html[lang=zh] #intro b { font-family: var(--font); font-weight: 900; font-size: 9vw; }
+  @keyframes introIn { 0% { opacity: 0; transform: scale(.94); } 22% { opacity: 1; } 80% { opacity: 1; transform: scale(1.04); } 100% { opacity: 0; transform: scale(1.06); } }
+  @keyframes introOut { 0%, 85% { opacity: 1; } 100% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { #intro b { animation: introFade 2.4s linear both; } @keyframes introFade { 0% { opacity: 0; } 20%, 80% { opacity: 1; } 100% { opacity: 0; } } }
+  #toast { position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%); z-index: 60; background: #2a2a2a; color: #fff; font-size: 18px;
+    font-weight: 600; padding: 14px 22px; border-radius: 8px; box-shadow: 0 10px 30px #000a; max-width: 80vw; text-align: center; }
+  #toast[hidden] { display: none; }
+
   #home { background: #141414; }
   .nav { background: #141414f2; padding: 12px 2.5vw; gap: 6px; backdrop-filter: blur(6px); }
   .nav .brand { margin-right: 14px; }
-  .brand { font-family: var(--display); font-weight: 400; font-size: 38px; letter-spacing: 1.5px; color: #e50914;
+  .brand { font-family: var(--display); font-weight: 400; font-size: 38px; letter-spacing: 1.5px; color: #ff4d1f;
     text-shadow: none; line-height: 1; transform: scaleY(1.08); }
   html[lang=zh] .brand { font-family: var(--font); font-weight: 900; font-size: 28px; letter-spacing: 3px; transform: none; }
   #profiles .brand { font-size: 46px; }
@@ -194,7 +205,7 @@
   .row h2 { font-size: 26px; font-weight: 700; margin: 8px 0 12px; }
   .rowWrap { position: relative; }
   .card { width: clamp(230px, 23.5vw, 470px); border-radius: 9px; }
-  .card .topBadge { position: absolute; left: 0; top: 0; background: #e50914; color: #fff; font-weight: 900; font-size: 24px;
+  .card .topBadge { position: absolute; left: 0; top: 0; background: #ff4d1f; color: #fff; font-weight: 900; font-size: 24px;
     line-height: .95; padding: 4px 7px 6px; border-radius: 0 0 5px 0; text-align: center; }
   .card .topBadge small { display: block; font-size: 9px; letter-spacing: 1px; }
   .card .ttl { position: absolute; left: 6%; top: 46%; transform: translateY(-50%); max-width: 62%; font-size: clamp(22px, 2.2vw, 38px);
@@ -203,13 +214,13 @@
   .card .ttl small { display: block; font-size: 14px; font-weight: 500; letter-spacing: 0; color: #ddd; margin-top: 6px; }
   .card .badges { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); display: flex; white-space: nowrap; z-index: 1; }
   .card .badges b { font-size: 15px; font-weight: 700; padding: 5px 11px; }
-  .card .badges .r { background: #e50914; color: #fff; border-radius: 4px 0 0 0; }
+  .card .badges .r { background: #ff4d1f; color: #fff; border-radius: 4px 0 0 0; }
   .card .badges .w { background: #fff; color: #111; border-radius: 0 4px 0 0; }
   .card .badges b:only-child { border-radius: 4px 4px 0 0; }
   .card .badges .stars { color: #ffd76a; letter-spacing: 1px; }
   .card.mode { background: radial-gradient(circle at 70% 40%, #33333d, #18181d); justify-content: flex-end; padding-right: 6%; }
   .card.mode img { height: 96%; }
-  .card.mode.on { box-shadow: inset 0 0 0 3px #e50914; }
+  .card.mode.on { box-shadow: inset 0 0 0 3px #ff4d1f; }
   .card .bar { bottom: 0; height: 5px; z-index: 2; }
   .card.cont .badges { bottom: 5px; }
   .chev { position: absolute; top: 0; bottom: 8px; width: 2.3vw; min-width: 34px; z-index: 3; border: 0; background: rgba(20,20,20,.6);
@@ -227,14 +238,14 @@
   .wTop .brand { font-size: 34px; }
   .wDots { display: flex; gap: 8px; margin-left: auto; }
   .wDots i { width: 34px; height: 5px; border-radius: 3px; background: #ffffff30; transition: background .3s; }
-  .wDots i.done { background: #fff; } .wDots i.cur { background: #e50914; }
+  .wDots i.done { background: #fff; } .wDots i.cur { background: #ff4d1f; }
   .wSkipAll { background: none; border: 1px solid #777; color: #ddd; border-radius: 40px; padding: 8px 18px; font-size: 15px;
     font-weight: 600; cursor: pointer; }
   .wSkipAll:hover { border-color: #fff; color: #fff; }
   .wSkipAll.dSkip { border-color: #c9f6ff; color: #fff; font-weight: 700; }
   .wSkipAll:disabled { opacity: .4; cursor: default; }
   .wHead { text-align: center; margin: 5vh 0 2.2vh; }
-  .wHead small { display: block; color: #e50914; font-weight: 800; letter-spacing: 2px; font-size: 15px; text-transform: uppercase; margin-bottom: 6px; }
+  .wHead small { display: block; color: #ff4d1f; font-weight: 800; letter-spacing: 2px; font-size: 15px; text-transform: uppercase; margin-bottom: 6px; }
   .wHead h1 { margin: 0; font-size: clamp(30px, 3.6vw, 52px); font-weight: 800; }
   .wHead p { margin: 8px 0 0; color: #ccc; font-size: clamp(16px, 1.4vw, 21px); }
   .wStage { display: flex; gap: 28px; align-items: stretch; }
@@ -296,7 +307,7 @@
   #result b { font-size: 54px; font-weight: 900; line-height: 1; letter-spacing: -1px; }
   #result b i { font-style: normal; font-size: 22px; font-weight: 700; color: #555; margin-left: 6px; letter-spacing: 0; }
   #result span { font-size: 34px; color: #e8a400; letter-spacing: 3px; }
-  #result em { margin-left: auto; font-style: normal; font-size: 26px; font-weight: 900; color: #e50914; text-transform: uppercase; }
+  #result em { margin-left: auto; font-style: normal; font-size: 26px; font-weight: 900; color: #ff4d1f; text-transform: uppercase; }
   @keyframes rcIn { from { transform: translateY(40px) rotate(4deg) scale(.85); opacity: 0; } to { transform: rotate(-2deg); opacity: 1; } }
   @media (prefers-reduced-motion: reduce) { #result .rc { animation: none; } }
   .wDone .pc img.shot { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; }
@@ -304,8 +315,8 @@
   /* giant 5-4-3-2-1 countdown while a pose is held */
   #countdown { position: fixed; inset: 0; z-index: 34; display: flex; flex-direction: column-reverse; align-items: center;
     justify-content: center; pointer-events: none; }
-  #countdown b { font: 900 min(46vh, 40vw)/1 var(--font); color: rgba(255,255,255,.72); -webkit-text-stroke: 4px #e50914;
-    text-shadow: 0 0 40px #e5091488, 0 8px 30px #000; animation: cdPop 1s ease-out both; }
+  #countdown b { font: 900 min(46vh, 40vw)/1 var(--font); color: rgba(255,255,255,.72); -webkit-text-stroke: 4px #ff4d1f;
+    text-shadow: 0 0 40px #ff4d1f88, 0 8px 30px #000; animation: cdPop 1s ease-out both; }
   #countdown small { font-size: clamp(22px, 2.6vw, 40px); font-weight: 800; text-shadow: 0 2px 14px #000, 0 0 4px #000; margin-bottom: 4px; }
   #countdown small.ok { color: #7dffa8; }
   @keyframes cdPop { from { transform: scale(1.25); opacity: .3; } 20% { transform: scale(1); opacity: .9; } to { transform: scale(.94); opacity: .75; } }
@@ -352,7 +363,7 @@
   .dBig { display: flex; align-items: baseline; gap: 22px; }
   .dBig b { font: 400 min(120px, 15vh)/1 var(--display); letter-spacing: 2px; color: #fff; text-shadow: 0 0 24px #8a7dff, 0 0 60px #36e3ff88; }
   .dBig span { font-size: 54px; color: #ffd76a; letter-spacing: 6px; text-shadow: 0 0 18px #ff9a1f; }
-  .dBig em { font-style: normal; font-size: 20px; font-weight: 800; color: #ffe9a6; background: #e50914; border-radius: 40px; padding: 6px 14px; align-self: center; }
+  .dBig em { font-style: normal; font-size: 20px; font-weight: 800; color: #ffe9a6; background: #ff4d1f; border-radius: 40px; padding: 6px 14px; align-self: center; }
   .dCounts { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
   .dCounts span { background: #ffffff12; border-radius: 40px; padding: 8px 16px; font-size: 17px; font-weight: 700; }
   .dCounts i { font-style: normal; font-family: var(--display); font-size: 22px; letter-spacing: 1px; margin-right: 8px; }
@@ -362,7 +373,7 @@
   .dShots .pc:nth-child(odd) { transform: rotate(-2deg); } .dShots .pc:nth-child(even) { transform: rotate(1.5deg); }
   .dShots img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; background: #222; }
   .dShots .pc div { display: flex; justify-content: space-between; align-items: baseline; margin-top: 7px; }
-  .dShots b { font: 400 24px/1 var(--display); letter-spacing: 1px; color: #e50914; } .dShots em { font-style: normal; font-size: 14px; color: #555; font-weight: 700; }
+  .dShots b { font: 400 24px/1 var(--display); letter-spacing: 1px; color: #ff4d1f; } .dShots em { font-style: normal; font-size: 14px; color: #555; font-weight: 700; }
   .cdMsg { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 2; white-space: nowrap;
     background: rgba(0,0,0,.72); border-radius: 40px; padding: 9px 22px; font-size: clamp(18px, 1.7vw, 26px); font-weight: 800; color: #fff; }
   .cdMsg.ok { color: #7dffa8; box-shadow: 0 0 0 2px #2ecc71; }
@@ -383,7 +394,7 @@
   .dCounts .r4 i { color: #ffd76a; } .dCounts .r3 i { color: #ff9be6; } .dCounts .gold i { color: #ffcf5a; }
   .dShots .pc.g { box-shadow: 0 0 0 3px #ffcf5a, 0 16px 40px #000a; }
   /* profile picker */
-  #profiles { --red: #d8342a; position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  #profiles { --red: #ff4d1f; position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column; align-items: center; justify-content: center;
     background: radial-gradient(ellipse 120% 80% at 50% -10%, #4b1517 0%, #210909 45%, #080303 100%); }
   #profiles[hidden] { display: none; }
   #profiles .brand { position: absolute; left: 4vw; top: 30px; font-size: 32px; }
@@ -413,6 +424,162 @@
     .card { width: 200px; }
   }
   @media (prefers-reduced-motion: reduce) { #gong { transform: none !important; } }
+
+  /* full-bleed hero under a see-through nav, like a streaming home page */
+  .nav { background: linear-gradient(180deg, #000c 0%, #0000 100%); transition: background .3s; backdrop-filter: none; }
+  .nav.solid { background: #141414; }
+  .hero { margin: -78px 0 0; border-radius: 0; height: min(90vh, 900px); box-shadow: none; }
+  .hero::after { background: linear-gradient(90deg, #000c 0%, #0008 30%, #0000 60%), linear-gradient(0deg, #141414 0%, #14141400 26%); }
+  .hero .info { bottom: 24%; left: 4vw; max-width: 900px; }
+  .hero .meta .age { border: 1px solid #bbb; padding: 0 7px; font-size: 15px; border-radius: 2px; }
+  .hero .meta .age + span::before { content: ''; margin: 0 6px; }
+  #rowPoses { margin-top: -12vh; }
+  .row { padding-left: 4vw; padding-right: 4vw; }
+  .card.op { background: linear-gradient(135deg, var(--c0), var(--c1)); }
+  .card.op svg { position: absolute; right: 2%; top: 6%; height: 88%; width: 54%; fill: none; stroke: #e9b44c; stroke-width: 3;
+    stroke-linecap: round; stroke-linejoin: round; opacity: .75; }
+  .card.op .ttl { max-width: 58%; font-size: clamp(20px, 1.9vw, 32px); }
+
+  /* ================= design system v4: black stage + light bands =================
+     Pure black, plain white grotesk labels, and soft horizontal bands of colour
+     (blue, pink, violet, orange-red, sky) as the one decorative element. */
+  :root { --bk: #000; --tx: #f2f2f2; --mut: #8a8a8a; --line: #ffffff26;
+    --b-blue: #2f7dff; --b-sky: #9ad8ff; --b-pink: #f59ac8; --b-mag: #f483ee; --b-vio: #8476ff; --b-org: #ff4d1f;
+    --band-a: linear-gradient(180deg, #2f7dff 0%, #5aa2ff 9%, #b98cc0 30%, #f59ac8 48%, #c68ac6 62%, #6d5fa8 80%, #120d22 100%);
+    --band-b: linear-gradient(180deg, #2a1636 0%, #8476ff 16%, #f483ee 40%, #ff9ad8 52%, #ff4d1f 74%, #c8250a 88%, #1a0502 100%);
+    --band-c: linear-gradient(180deg, #4d63ff 0%, #79b6ff 40%, #9ad8ff 70%, #c4ecff 100%);
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .band { display: block; position: relative; }
+  .band::after, .opArt::after { content: ''; position: absolute; inset: 0; background: var(--grain); opacity: .16; mix-blend-mode: overlay; pointer-events: none; }
+
+  /* home + nav */
+  #home { background: var(--bk); }
+  .nav, .nav.solid { padding: 22px 4vw; gap: 4px; }
+  .nav { background: linear-gradient(180deg, #000 0%, #0000 100%); }
+  .nav.solid { background: #000; box-shadow: 0 1px 0 var(--line); }
+  .brand, html[lang=zh] .brand, #profiles .brand, .wTop .brand { font-family: var(--font); font-weight: 500; font-size: 19px; letter-spacing: .02em;
+    text-transform: uppercase; color: var(--tx); text-shadow: none; transform: none; line-height: 1; }
+  html[lang=zh] .brand { letter-spacing: .12em; }
+  .nav .brand { margin-right: 28px; }
+  .nav a.tab { font-size: 15px; color: var(--mut); padding: 8px 14px; border-radius: 0; }
+  .nav a.tab:hover { color: var(--tx); background: none; }
+  .nav a.tab.on { background: none; color: var(--tx); font-weight: 500; box-shadow: inset 0 -1px 0 var(--tx); }
+  .langSwitch { border-color: var(--line); color: var(--tx); border-radius: 40px; padding: 6px 14px; font-weight: 500; }
+  .camDot { background: none; box-shadow: inset 0 0 0 1px var(--line); font-weight: 500; }
+
+  /* hero: words on the left, a stack of bands on the right with the scene in the middle band */
+  .hero { height: min(92vh, 940px); min-height: 560px; margin: -82px 0 0; background: var(--bk) !important; }
+  .hero::after { background: linear-gradient(0deg, #000 0%, #0000 18%); }
+  .heroTop { position: absolute; z-index: 1; left: 4vw; right: 4vw; top: 104px; display: grid; grid-template-columns: 1fr 1fr 1fr;
+    font-size: 17px; font-weight: 400; color: var(--tx); font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+  .heroTop span:last-child { text-align: right; }
+  .heroArt { position: absolute; right: 7vw; top: 21%; bottom: 17%; width: 36vw; display: flex; flex-direction: column; gap: 5.5%; }
+  .heroArt .b1 { flex: 2.1; background: var(--band-a); }
+  .heroArt .b3 { flex: .7; background: var(--band-c); }
+  .heroMedia { flex: 2.6; position: relative; overflow: hidden; background: var(--band-b) center 35% / cover no-repeat; }
+  .heroMedia::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background: linear-gradient(180deg, #000 0%, #0000 22%, #0000 78%, #000 100%); opacity: .75; }
+  .heroArt .band, .heroMedia { -webkit-mask: linear-gradient(180deg, #0000, #000 14%, #000 86%, #0000); mask: linear-gradient(180deg, #0000, #000 14%, #000 86%, #0000); }
+  .hero video { z-index: 0; }
+  .hero .info { left: 4vw; bottom: 17%; max-width: min(46vw, 760px); }
+  .hero h1, html[lang=en] .hero h1 { font-family: var(--font); font-weight: 500; font-size: clamp(48px, 5.6vw, 104px); line-height: .98;
+    letter-spacing: -.035em; text-transform: none; text-shadow: none; margin-bottom: 22px; }
+  html[lang=zh] .hero h1 { letter-spacing: .02em; font-weight: 600; }
+  .hero .meta { font-weight: 400; font-size: 15px; color: var(--mut); margin-bottom: 18px; }
+  .hero .meta .age { border-color: var(--line); color: var(--tx); border-radius: 40px; padding: 2px 10px; }
+  .hero p { font-size: 18px; color: #c9c9c9; max-width: 520px; }
+  .btn { font-weight: 500; font-size: 18px; padding: 13px 30px; }
+  .btn.play { background: var(--tx); color: #000; }
+  .btn.play:hover { background: #fff; }
+  .btn.more, .btn.more:hover { background: none; box-shadow: inset 0 0 0 1px var(--line); margin-left: 10px; }
+  .btn.more:hover { box-shadow: inset 0 0 0 1px var(--tx); }
+  .heroSound { top: auto; bottom: 8%; right: 4vw; width: 46px; height: 46px; background: none; border-color: var(--line); font-size: 18px; }
+
+  /* rows */
+  #rowPoses { margin-top: -6vh; }
+  .row h2 { display: flex; align-items: baseline; gap: 14px; font-size: 19px; font-weight: 500; letter-spacing: 0; color: var(--tx); margin: 14px 0 14px; }
+  .row h2::after { content: attr(data-n); margin-left: auto; font-size: 15px; font-weight: 400; color: var(--mut); font-variant-numeric: tabular-nums; }
+  .card { border-radius: 4px; background-color: #0c0c0c; box-shadow: 0 0 0 1px #ffffff12; }
+  .card:hover, .card:focus-visible { transform: scale(1.05); box-shadow: 0 0 0 1px #ffffff40, 0 18px 40px #000; }
+  .card .ttl { font-weight: 600; letter-spacing: -.02em; text-shadow: 0 1px 12px #000c; }
+  .card .ttl small { font-weight: 400; color: #bdbdbd; }
+  .card .topBadge { background: #000; color: var(--tx); font-weight: 500; font-size: 22px; border-radius: 0 0 4px 0; padding: 6px 9px 7px; }
+  .card .topBadge small { color: var(--mut); font-weight: 500; }
+  .card .badges { left: 12px; bottom: 12px; transform: none; gap: 6px; }
+  .card .badges b { font-size: 13px; font-weight: 500; padding: 5px 11px; border-radius: 40px !important; }
+  .card .badges .r { background: var(--tx); color: #000; }
+  .card .badges .w { background: #000a; color: var(--tx); box-shadow: inset 0 0 0 1px #ffffff55; }
+  .card .badges .stars { color: #000; }
+  .card .bar { background: #ffffff22; height: 3px; }
+  .card .bar i { background: linear-gradient(90deg, var(--b-blue), var(--b-pink), var(--b-org)); }
+  .card.cont .badges { bottom: 14px; }
+  .card.mode { background: #050505; }
+  .card.mode.on { box-shadow: inset 0 0 0 2px var(--tx); }
+  .chev { background: #000c; }
+
+  /* opera tiles: black, an index, and a band block in that opera's colours */
+  .card.op { background: #050505; }
+  .opArt { position: absolute; right: 7%; top: 13%; bottom: 13%; width: 40%; display: block;
+    background: linear-gradient(180deg, var(--g0) 0%, var(--g1) 34%, var(--g2) 62%, var(--g3) 100%);
+    -webkit-mask: linear-gradient(180deg, #0000, #000 18%, #000 82%, #0000); mask: linear-gradient(180deg, #0000, #000 18%, #000 82%, #0000);
+    transition: width .35s ease; }
+  .card.op.live .opArt { background-size: cover; background-position: center 30%; }
+  .card.op:hover .opArt { width: 44%; }
+  .card.op .ttl small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .card.op .idx { position: absolute; left: 6%; top: 10%; font-size: 13px; color: var(--mut); font-variant-numeric: tabular-nums; }
+  .card.op .ttl { top: auto; bottom: 12%; transform: none; max-width: 45%; font-size: clamp(18px, 1.5vw, 26px); font-weight: 500; line-height: 1.08; text-shadow: none; }
+  .card.op .ttl small { font-size: 13px; color: var(--mut); margin-top: 8px; }
+  .card.op .badges { left: auto; right: 7%; bottom: 7%; }
+  .card.op .badges b { background: #000c; }
+  .card.op.live .badges .r { background: var(--tx); }
+
+  /* toast */
+  #toast { background: #0b0b0b; box-shadow: 0 0 0 1px var(--line), 0 20px 40px #000; border-radius: 40px; font-weight: 500; font-size: 16px; }
+
+  /* intro: three bands land on the three drum hits, then the name and a counter */
+  #intro { display: block; background: #000; animation: introOut 2.6s ease both; }
+  #intro .iTop { position: absolute; left: 6vw; right: 6vw; top: 9vh; display: grid; grid-template-columns: 1fr 1fr 1fr; color: var(--tx);
+    font-size: clamp(16px, 1.6vw, 26px); font-variant-numeric: tabular-nums; animation: iFade 2.6s ease both; }
+  #intro .iTop b, html[lang=zh] #intro .iTop b { font: 500 1em/1.2 var(--font); color: var(--tx); letter-spacing: .02em; text-transform: uppercase; animation: none; }
+  #intro .iTop span:last-child { text-align: right; }
+  #intro .iBands { position: absolute; left: 44vw; right: 8vw; top: 20vh; bottom: 14vh; display: flex; flex-direction: column; gap: 6vh; }
+  #intro .iBands i { display: block; transform-origin: 50% 50%; transform: scaleY(0); opacity: 0;
+    -webkit-mask: linear-gradient(180deg, #0000, #000 14%, #000 86%, #0000); mask: linear-gradient(180deg, #0000, #000 14%, #000 86%, #0000);
+    animation: iBand .5s cubic-bezier(.2,.8,.2,1) both; }
+  #intro .iBands i:nth-child(1) { flex: 2.1; background: var(--band-a); animation-delay: .05s; }
+  #intro .iBands i:nth-child(2) { flex: 2.6; background: var(--band-b); animation-delay: .21s; }
+  #intro .iBands i:nth-child(3) { flex: .7; background: var(--band-c); animation-delay: .37s; }
+  @keyframes iBand { from { transform: scaleY(0); opacity: 0; } to { transform: scaleY(1); opacity: 1; } }
+  @keyframes iFade { 0% { opacity: 0; } 20% { opacity: 1; } }
+  @keyframes introOut { 0%, 80% { opacity: 1; } 100% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { #intro .iBands i { animation: iFade .8s linear both; transform: none; } }
+
+  /* profiles, warm-up, dance: same black stage with a faint band glow */
+  #profiles, #warmup, #dance { background: #000; }
+  #profiles::before, #warmup::before, #dance::before { content: ''; position: absolute; left: 20%; right: 20%; top: -18vh; height: 40vh;
+    background: var(--band-b); filter: blur(90px); opacity: .32; pointer-events: none; }
+  #dance::before { position: fixed; }
+  #profiles > *, #warmup > *, #dance > * { position: relative; }
+  #warmup > .wTop, #dance > .wTop { position: absolute; }
+  #dance > .wTop { position: fixed; background: linear-gradient(#000, #0000); }
+  #profiles .brand { position: absolute; left: 4vw; top: 34px; }
+  #profiles h1 { font-weight: 500; letter-spacing: -.03em; }
+  .prof { font-weight: 400; }
+  .prof .pic { border-radius: 6px; }
+  .prof.add .pic { background: #0c0c0c; box-shadow: inset 0 0 0 1px var(--line); }
+  .manageBtn { background: none; border-color: var(--line); font-weight: 500; font-size: 18px; }
+  .wHead small, #dance .wHead small { color: var(--mut); font-weight: 500; letter-spacing: .02em; text-transform: none; font-variant-numeric: tabular-nums; }
+  .wHead h1 { font-weight: 500; letter-spacing: -.03em; }
+  .wDots i { height: 3px; border-radius: 0; }
+  .wDots i.cur { background: linear-gradient(90deg, var(--b-blue), var(--b-pink), var(--b-org)); }
+  .wSkipAll { border-color: var(--line); font-weight: 500; }
+  .wPanel { border-radius: 6px; box-shadow: 0 0 0 1px #ffffff1a; }
+  .wTag { font-weight: 500; }
+  @media (max-width: 760px) {
+    .heroArt { left: 4vw; right: 4vw; width: auto; top: 16%; bottom: 48%; opacity: .55; }
+    .hero .info { max-width: 92vw; }
+    .heroTop { font-size: 13px; top: 80px; }
+  }
 </style>
 </head>
 <body>
@@ -511,6 +678,8 @@
   <div class="dEnd" id="dEnd" hidden></div>
   <div class="wBtns" id="dBtns"></div>
 </div>
+<div id="intro" hidden aria-hidden="true"><div class="iTop"><b data-i="brand"></b><span>仓 · 才 · 台</span><span id="introN">000 — 100</span></div><div class="iBands"><i></i><i></i><i></i></div></div>
+<div id="toast" hidden role="status"></div>
 <div id="home">
   <nav class="nav" id="nav">
     <span class="brand"><span data-i="brand"></span></span>
@@ -524,18 +693,18 @@
     <button class="navProfile" id="navProfile" data-it="t_switch"><span class="pic" id="navPic"></span><span class="caret"></span></button>
   </nav>
   <section class="hero" id="top">
-    <video id="heroVid" muted playsinline preload="auto"></video>
+    <div class="heroArt" aria-hidden="true"><i class="band b1"></i><div class="heroMedia" id="heroMedia"><video id="heroVid" muted playsinline preload="auto"></video></div><i class="band b3"></i></div>
+    <div class="heroTop"><span data-i="hero_film"></span><span data-i="hero_poses"></span><span>46:20 — 48:40</span></div>
     <button class="heroSound" id="heroSound" hidden></button>
     <div class="info">
       <h1 data-i="hero_title"></h1>
-      <div class="meta"><span data-i="hero_film"></span><span class="tag">46:20–48:40</span>
-        <span class="tag" data-i="hero_poses"></span><span id="heroMode" class="tag"></span></div>
+      <div class="meta"><span class="age" data-i="hero_age"></span><span id="heroMode" class="tag"></span></div>
       <p data-i="hero_p"></p>
       <button class="btn play" id="heroPlay" data-i="hero_play"></button><button class="btn more" id="heroPractice" data-i="hero_practice"></button><button class="btn more" id="heroDance" data-i="d_btn"></button>
     </div>
-    <div class="chip" data-i="hero_chip"></div>
   </section>
   <section class="row" id="rowPoses"><h2 data-i="row_poses"></h2><div class="rowWrap"><div class="cards" id="poseCards"></div></div></section>
+  <section class="row" id="rowOperas"><h2 data-i="row_operas"></h2><div class="rowWrap"><div class="cards" id="operaCards"></div></div></section>
   <section class="row" id="rowModes"><h2 data-i="row_modes"></h2><div class="rowWrap"><div class="cards" id="modeCards"></div></div></section>
   <section class="row" id="rowCont"><h2 id="rowContH"></h2><div class="rowWrap"><div class="cards" id="contCards"></div></div></section>
   <div class="note" data-i="note"></div>
@@ -554,7 +723,7 @@ const L = {
     hero_title: '打虎上山', hero_film: '智取威虎山 · 1970', hero_poses: '5 个亮相',
     hero_p: '看到轮廓就跟着亮相。<br>摆稳了，锣鼓「仓」就会亮起来。',
     hero_play: '▶ 播放', hero_practice: 'ⓘ 练习',
-    row_poses: '练习亮相 <small>电影会停下来等你</small>', row_modes: '怎么玩 <small>选择动作范围</small>',
+    row_poses: '练习亮相', row_modes: '怎么玩', row_operas: '样板戏', b_soon: '即将上线', b_now: '现在玩', toast_soon: t => `《${t}》即将上线。这个原型里现在只能玩《智取威虎山》。`, hero_age: '全年龄',
     row_cont: '继续观看 <small>从上次的地方接着看</small>',
     note: '摄像头画面只留在这台电脑上，不会上传。影片仅供私人使用。<br>游戏中：H 控制面板 · P 练习 · N 下一个亮相 · S 声音 · F 全屏 · Esc 回首页',
     pose_names: ['双臂展开', '执鞭', '勒马', '踢腿', '亮相'],
@@ -609,7 +778,7 @@ const L = {
     hero_title: 'Up Tiger Mountain', hero_film: 'Taking Tiger Mountain by Strategy · 1970', hero_poses: '5 poses',
     hero_p: 'Copy each pose when its outline appears.<br>Hold it, and the gong 仓 glows.',
     hero_play: '▶ Play', hero_practice: 'ⓘ Practice',
-    row_poses: 'Practice a pose <small>the film waits for you</small>', row_modes: 'How you play <small>choose how much of you counts</small>',
+    row_poses: 'Practice a Pose', row_modes: 'How You Play', row_operas: 'The Model Operas', b_soon: 'Coming Soon', b_now: 'Play Now', toast_soon: t => `${t} is coming soon. Only Taking Tiger Mountain is playable in this prototype.`, hero_age: 'All ages',
     row_cont: 'Continue the scene <small>pick up where you left off</small>',
     note: 'The camera picture stays on this computer: nothing is uploaded. The film is for private use only.<br>In the game: H controls · P practice · N next pose · S sound · F full screen · Esc home',
     pose_names: ['Arms open', 'Whip out', 'Rein pull', 'High kick', 'Liangxiang'],
@@ -707,7 +876,7 @@ film.addEventListener('error', () => {
 if (D.film.src) setFilm(D.film.src); else { $('placeholder').hidden = false; }
 $('pickFilmBtn').onclick = () => $('filePick').click();
 const IMG = D.images || 'stills';
-document.querySelector('.hero').style.backgroundImage = `url(${IMG}/hero.jpg)`;
+document.querySelector('.heroMedia').style.backgroundImage = `url(${IMG}/hero.jpg)`;
 $('filePick').onchange = e => { const f = e.target.files[0]; if (f) setFilm(URL.createObjectURL(f)); };
 
 function clipTime() {
@@ -1187,7 +1356,7 @@ $('manageBtn').onclick = () => { managing = !managing; renderProfiles(); };
 function showProfiles() { managing = false; renderProfiles(); $('profiles').hidden = false; }
 function chooseProfile(p) {
   player = p; if (p.mode) setMode(p.mode);
-  $('profiles').hidden = true; renderHome(); startWarmup();
+  $('profiles').hidden = true; playIntro(); renderHome(); startWarmup();
 }
 $('navProfile').onclick = showProfiles;
 
@@ -1649,12 +1818,78 @@ function renderHome() {
   if (DZ) cc.append(card('cont', `<span class="topBadge"><small>♪</small>30</span><div class="ttl">${t('d_card')}<small>${t('d_card_sub')}</small></div>
       ${badges(player.danceBest ? `<span class="stars">${player.danceBest}%</span>` : t('b_new'), t('d_b'))}`,
     `${IMG}/pose_02_whip_out.jpg`, startDance, t('d_card')));
+  operaCards();
+  document.querySelectorAll('#home .row').forEach(r => { const n = r.querySelectorAll('.card').length; r.querySelector('h2').dataset.n = `01 — ${String(n).padStart(2, '0')}`; });
   document.querySelectorAll('#home .row').forEach(addChevrons);
+}
+const OPERAS = [
+  { zh: '智取威虎山', en: 'Taking Tiger Mountain by Strategy', play: true },
+  { zh: '红灯记', en: 'The Red Lantern', g: ['#ff3b1f', '#c90f2c', '#ff9a6a', '#3a0508'] },
+  { zh: '沙家浜', en: 'Shajiabang', g: ['#1d7a58', '#86e0b0', '#e2f5c8', '#0b2a20'] },
+  { zh: '海港', en: 'On the Docks', g: ['#1a3dff', '#4a95ff', '#a9dcff', '#0a1440'] },
+  { zh: '奇袭白虎团', en: 'Raid on the White Tiger Regiment', g: ['#f2f2fa', '#8d92a6', '#2a2d3a', '#e4e6ff'] },
+  { zh: '龙江颂', en: 'Song of the Dragon River', g: ['#00a3c4', '#74e4ff', '#2b5cff', '#081a30'] },
+  { zh: '杜鹃山', en: 'Azalea Mountain', g: ['#ff74b8', '#ff3d7f', '#ffbadc', '#3a0820'] },
+  { zh: '平原作战', en: 'Fighting on the Plain', g: ['#ffb21f', '#ff5a14', '#ffdc92', '#3a1a05'] },
+  { zh: '磐石湾', en: 'Boulder Bay', g: ['#5a7cff', '#c9aaff', '#ff9ec6', '#101030'] },
+];
+function operaCards() {
+  const oc = $('operaCards'); oc.innerHTML = '';
+  const N = String(OPERAS.length).padStart(2, '0');
+  OPERAS.forEach((o, k) => {
+    const name = LANG === 'zh' ? o.zh : o.en, sub = LANG === 'zh' ? o.en : o.zh;
+    const art = o.play ? `<i class="opArt" style="background-image:url(${IMG}/hero.jpg)"></i>`
+      : `<i class="opArt" style="--g0:${o.g[0]};--g1:${o.g[1]};--g2:${o.g[2]};--g3:${o.g[3]}"></i>`;
+    const c = card('op' + (o.play ? ' live' : ''), `${art}<span class="idx">${String(k + 1).padStart(2, '0')} — ${N}</span>
+      <div class="ttl">${name}<small>${sub}</small></div>${o.play ? badges(t('b_now'), '') : badges('', t('b_soon'))}`, null,
+      o.play ? () => startGame({ practice: false }) : () => showToast(t('toast_soon')(name)), name);
+    oc.append(c);
+  });
+}
+let toastT = 0;
+function showToast(msg) { const el = $('toast'); el.textContent = msg; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => el.hidden = true, 3800); }
+// intro when a profile is picked: an original drum roll and gong (Web Audio), with the wordmark fading in and out.
+// Played on the click because browsers block sound until the user does something.
+let introDone = false;
+function introSound() {
+  try {
+    const ac = new (window.AudioContext || window.webkitAudioContext)(), t0 = ac.currentTime + .05;
+    const out = ac.createGain(); out.gain.value = .5; out.connect(ac.destination);
+    // three low drum hits
+    for (const [dt, v] of [[0, .7], [.16, .7], [.32, 1]]) {
+      const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine';
+      o.frequency.setValueAtTime(120, t0 + dt); o.frequency.exponentialRampToValueAtTime(48, t0 + dt + .25);
+      g.gain.setValueAtTime(.0001, t0 + dt); g.gain.exponentialRampToValueAtTime(v, t0 + dt + .01); g.gain.exponentialRampToValueAtTime(.0001, t0 + dt + .35);
+      o.connect(g).connect(out); o.start(t0 + dt); o.stop(t0 + dt + .4);
+    }
+    // the gong: inharmonic partials whose pitch sags a little, long fade
+    const tg = t0 + .62;
+    for (const [r, v] of [[1, .55], [1.48, .3], [2.13, .22], [2.79, .14], [3.6, .08]]) {
+      const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine';
+      o.frequency.setValueAtTime(200 * r, tg); o.frequency.exponentialRampToValueAtTime(176 * r, tg + 1.6);
+      g.gain.setValueAtTime(.0001, tg); g.gain.exponentialRampToValueAtTime(v, tg + .015); g.gain.exponentialRampToValueAtTime(.0001, tg + 2.2 / Math.sqrt(r));
+      o.connect(g).connect(out); o.start(tg); o.stop(tg + 2.4);
+    }
+    // a short bright splash on the gong strike
+    const n = ac.createBufferSource(), buf = ac.createBuffer(1, ac.sampleRate * .4, ac.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3);
+    const bp = ac.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2400; bp.Q.value = .8;
+    const ng = ac.createGain(); ng.gain.value = .25; n.buffer = buf; n.connect(bp).connect(ng).connect(out); n.start(tg);
+    setTimeout(() => ac.close(), 3500);
+  } catch (e) {}
+}
+function playIntro() {
+  if (introDone) return; introDone = true;
+  const el = $('intro'); el.hidden = false; introSound();
+  const t0 = performance.now(), n = $('introN');
+  (function tick() { const k = Math.min(1, (performance.now() - t0) / 1900); n.textContent = `${String(Math.round(k * 100)).padStart(3, '0')} — 100`; if (k < 1 && !el.hidden) requestAnimationFrame(tick); })();
+  setTimeout(() => el.hidden = true, 2600);
 }
 addEventListener('resize', () => { if (S.onHome) document.querySelectorAll('#home .row').forEach(addChevrons); });
 // nav tabs follow the scroll position
 const tabs = [...document.querySelectorAll('.nav a.tab')];
 $('home').addEventListener('scroll', () => {
+  $('nav').classList.toggle('solid', $('home').scrollTop > 40);
   const y = $('home').scrollTop + 140; let on = tabs[0];
   for (const a of tabs) { const sec = document.querySelector(a.getAttribute('href')); if (sec && sec.offsetTop <= y) on = a; }
   tabs.forEach(a => a.classList.toggle('on', a === on));
