@@ -836,7 +836,7 @@ const L = {
     d_btn: '♪ 跟着跳 30 秒', d_kicker: '跟着跳 · 30 秒', d_title: '卡片滑到框里的时候，摆出那个动作', d_sub: '跟着发光的小人做，像照镜子一样。金色卡片是大动作，分数更高。不想做的动作可以跳过。', d_skip: '跳过这个动作 ⏭', d_skipped: '跳过', d_skipped_n: n => `跳过 ${n} 个`,
     d_coach: '跟着做', d_next: '接下来', d_ready: '准备跟着跳！', d_exit: '退出 ✕', d_rate: ['错过', '还行', '不错', '很棒', '完美'], d_yeah: '好！', d_gold: '金色动作', d_combo: '连击', d_superstar: '超级明星',
     d_moves: { open: '双臂展开', shan: '山膀', tuo: '托掌', whip: '执鞭', rein: '勒马', up: '双托掌', cross: '云手', liang: '亮相！' },
-    d_streak: n => `🔥 连续 ${n} 个`, d_pts: n => `${n} 分`, d_end_title: n => `${n}，跳得真好！`, d_end_low: n => `${n}，再来一次！`, d_end_sub: '这是你跳得最好的几个瞬间。',
+    d_streak: n => `🔥 连续 ${n} 个`, d_pts: n => `${n} 分`, d_end_title: n => `${n}，跳得真好！`, d_end_low: n => `${n}，加油！`, d_end_sub: '这是你跳得最好的几个瞬间。',
     d_best_streak: n => `最长连击 ${n}`, d_new_best: '新纪录！', d_prev_best: p => `你的最好成绩 ${p}%`, d_again: '↻ 再跳一次',
     d_nofilm: '还没有载入影片：跟着会动的小人跳。载入影片就能听到音乐。', d_card: '跟着跳', d_card_sub: '30 秒 · 手臂和上半身', d_b: '30 秒',
     d_scene: '▶ 整段亮相',
@@ -891,7 +891,7 @@ const L = {
     d_btn: '♪ Dance 30 s', d_kicker: 'Dance along · 30 seconds', d_title: 'Hit each pose as its card reaches the box', d_sub: 'Copy the glowing dancer like a mirror. Gold cards are big moves worth more. Skip any move you don’t want to do.', d_skip: 'Skip this move ⏭', d_skipped: 'SKIPPED', d_skipped_n: n => `${n} skipped`,
     d_coach: 'Copy me', d_next: 'Coming up', d_ready: 'Get ready to dance!', d_exit: 'Exit ✕', d_rate: ['MISS', 'OK', 'GOOD', 'SUPER', 'PERFECT'], d_yeah: 'YEAH!', d_gold: 'Gold moves', d_combo: 'combo', d_superstar: 'SUPERSTAR',
     d_moves: { open: 'Arms open · 双臂展开', shan: 'Mountain arm · 山膀', tuo: 'Palm over head · 托掌', whip: 'Whip up · 执鞭', rein: 'Rein pull · 勒马', up: 'Both palms up · 双托掌', cross: 'Cloud hands · 云手', liang: 'Strike a pose! · 亮相' },
-    d_streak: n => `🔥 ${n} in a row`, d_pts: n => `${n} pts`, d_end_title: n => `Great dancing, ${n}!`, d_end_low: n => `Nice try, ${n}! Go again?`, d_end_sub: 'Here are your best moments.',
+    d_streak: n => `🔥 ${n} in a row`, d_pts: n => `${n} pts`, d_end_title: n => `Great dancing, ${n}!`, d_end_low: n => `Nice try, ${n}!`, d_end_sub: 'Here are your best moments.',
     d_best_streak: n => `Best streak ${n}`, d_new_best: 'New best!', d_prev_best: p => `Your best ${p}%`, d_again: '↻ Dance again',
     d_nofilm: 'No film loaded: follow the moving figure. Load the film to hear the music.', d_card: 'Dance Along', d_card_sub: '30 seconds · arms and upper body', d_b: '30 s',
     d_scene: '▶ Pose scene',
@@ -1154,7 +1154,7 @@ function trackAttempt(att, sc, now) {
   }
 }
 function showResult(att) {
-  if (!att) { $('result').hidden = true; return; }
+  if (!att || (typeof DN !== 'undefined' && DN.on)) { $('result').hidden = true; return; }   // no snapshot cards over dance along
   if (att.stars > 0) { att.stars = heldStars(att.best); if (!W.on) award(att.id, S.mode, att.best); }   // held it: stars come only from the % shown
   const i = activePoses().findIndex(p => p.id === att.id);
   $('rcImg').src = att.shot || outlineSrc(activePoses()[i], S.mode);
@@ -1604,7 +1604,7 @@ function renderWarmup() {
   $('wStage').hidden = done; $('wMeter').hidden = done || W.step === 0; $('wDone').hidden = !done;
   const btns = $('wBtns'); btns.innerHTML = '';
   if (done) {
-    $('wKicker').textContent = ''; $('wTitle').textContent = t('w_done_title')(profName(player)); $('wSub').textContent = t('w_done_sub');
+    $('wKicker').textContent = ''; $('wTitle').textContent = t('w_done_title')(profName(player)); $('wSub').textContent = '';
     $('wDone').innerHTML = recapCards(W.shots);
     btns.append(wButton('play', 'w_play', () => endWarmup(true)), wButton('more', 'w_home', () => endWarmup(false)));
     return;
@@ -1639,7 +1639,7 @@ function wDraw(good) {
   for (const i of [0, 11, 12, 13, 14, 15, 16]) { const p = S.lm[i]; if ((p.visibility ?? 1) < VIS) continue; wctx.beginPath(); wctx.arc(X(p), Y(p), 9, 0, 7); wctx.fill(); }
 }
 function warmTick(now, dt) {
-  if (!W.on) return;
+  if (!W.on || DN.on) return;
   if (cam.srcObject && wCam.srcObject !== cam.srcObject) { wCam.srcObject = cam.srcObject; wCam.play().catch(() => {}); }
   const live = camLive();
   $('wNoCam').hidden = live; if (!live) $('wNoCam').textContent = t('w_cam_none');
@@ -1798,22 +1798,17 @@ function renderDance() {
     const pct = Math.round(100 * DN.base / dMax()), st = dStars(pct / 100);
     const newBest = pct > DN.prevBest;
     if (newBest) { player.danceBest = pct; saveProfiles(); }
-    $('dKicker').textContent = t('d_kicker'); $('dTitle').textContent = t(pct >= 50 ? 'd_end_title' : 'd_end_low')(profName(player)); $('dSub').textContent = t('d_end_sub');
+    $('dKicker').textContent = ''; $('dTitle').textContent = t(pct >= 50 ? 'd_end_title' : 'd_end_low')(profName(player)); $('dSub').textContent = ''; $('dNote').textContent = '';
     const shots = [...DN.moments].sort((a, b) => b.score - a.score).slice(0, 4).sort((a, b) => a.i - b.i);
     const nGold = DZ.moves.filter(m => m.gold).length;
-    $('dEnd').innerHTML = `<div class="dBig"><b>${DN.points.toLocaleString()}</b><span>${st >= 4 ? `<i class="sup">${t('d_superstar')}</i>` : starStr(st)}</span>
-        ${newBest && DN.prevBest ? `<em>${t('d_new_best')}</em>` : ''}</div>
-      <div class="dCounts">${[4, 3, 2, 1, 0].map(r => `<span class="r${r}"><i>${t('d_rate')[r]}</i>${DN.counts[r]}</span>`).join('')}
-        <span class="gold"><i>★ ${t('d_gold')}</i>${DN.gold} / ${nGold}</span>
-        <span><i>🔥</i>${t('d_best_streak')(DN.bestStreak)}</span>${DN.skip.size ? `<span><i>⏭</i>${t('d_skipped_n')(DN.skip.size)}</span>` : ''}<span><i>%</i>${pct}%${DN.prevBest && !newBest ? ` · ${t('d_prev_best')(DN.prevBest)}` : ''}</span></div>
-      <div class="dShots">${shots.map(m => `<div class="pc${m.gold ? ' g' : ''}"><img src="${m.shot}" alt=""><div><b>${m.word}</b><em>${moveName(m.m)} · ${Math.round(100 * m.score)}%</em></div></div>`).join('')}</div>`;
-    btns.append(wButton('play', 'd_again', () => endDance('again')), wButton('more', 'd_scene', () => endDance('scene')), wButton('more', 'w_home', () => endDance('home')));
+    $('dEnd').innerHTML = `<div class="dBig"><b>${pct}%</b></div>
+      <div class="dShots">${shots.map(m => `<div class="pc${m.gold ? ' g' : ''}"><img src="${m.shot}" alt=""><div><b>${m.word}</b></div></div>`).join('')}</div>`;
+    btns.append(wButton('play', 'd_again', () => endDance('again')), wButton('more', 'w_home', () => endDance('home')));
     return;
   }
-  $('dKicker').textContent = t('d_kicker'); $('dTitle').textContent = t('d_title'); $('dSub').textContent = t('d_sub');
-  $('dNote').textContent = dHasFilm() ? '' : t('d_nofilm');
+  $('dKicker').textContent = ''; $('dTitle').textContent = t('d_title'); $('dSub').textContent = t('d_sub');
+  $('dNote').textContent = '';
   $('dBar').querySelectorAll('b.st').forEach(b => b.remove());
-  D_STARS.forEach((p, i) => { const b = document.createElement('b'); b.className = 'st' + (i === 3 ? ' sup' : ''); b.style.left = 100 * p + '%'; $('dBar').append(b); });
 }
 // ---- the coach: a big glowing figure that moves into each position and lands it on the hit ----
 const lerpMove = (A, B, u) => ({ a: [0, 1].map(k => A.a[k] + (B.a[k] - A.a[k]) * u), b: [0, 1].map(k => A.b[k] + (B.b[k] - A.b[k]) * u) });
@@ -1956,11 +1951,11 @@ function danceTick(now, dt) {
   // score bar, timer, multiplier, gong glow (rises and fades, never flashes)
   const pct = DN.base / dMax();
   $('dFill').style.width = Math.min(100, 100 * pct) + '%'; $('dFill').classList.toggle('ok', pct >= D_STARS[2]);
-  $('dScore').textContent = t('d_pts')(DN.points.toLocaleString());
+  $('dScore').textContent = Math.round(100 * Math.min(1, pct)) + '%';
   const left = Math.max(0, Math.ceil(Math.min(DZ.end - DZ.start, DZ.end - tf)));
   $('dTimer').textContent = `0:${String(left).padStart(2, '0')}`;
   const skb = $('dSkip'); if (skb) skb.disabled = dSkipTarget() < 0;
-  setHTML('dStreak', DN.level > 1 ? `<b>×${DN.level}</b> ${t('d_combo')}` : '');
+  setHTML('dStreak', '');
   DN.env = approach(DN.env, now - DN.popAt < 0.6 ? 1 : 0, 2.86, 1.0, dt);
   $('dGong').style.opacity = DN.env;
   $('dYou').style.boxShadow = DN.env > .05 ? `0 0 0 4px rgba(255,200,80,${DN.env}), 0 0 40px rgba(255,160,40,${.6 * DN.env})` : '0 0 0 1px #ffffff1a';
@@ -2411,7 +2406,7 @@ $('home').addEventListener('scroll', () => {
 });
 function recapCards(shots) {
   return activePoses().map((p, i) => { const sh = shots[p.id], k = sh?.stars || 0;
-      return `<div class="pc">${sh && sh.shot ? `<img class="shot" src="${sh.shot}" alt="">` : `<img src="${outlineSrc(p, sh?.mode || S.mode)}" alt="">`}<b>${i + 1} · ${poseName(i)}</b><span>${starStr(k)}</span><em>${sh ? Math.round(100 * sh.best) + '% · ' : ''}${t('star_word')[k]}</em></div>`; }).join('');
+      return `<div class="pc">${sh && sh.shot ? `<img class="shot" src="${sh.shot}" alt="">` : `<img src="${outlineSrc(p, sh?.mode || S.mode)}" alt="">`}<b>${i + 1} · ${poseName(i)}</b><span>${starStr(k)}</span></div>`; }).join('');
 }
 
 function finishScene() {
@@ -2422,13 +2417,7 @@ function finishScene() {
   const total = $('routineScore');
   total.hidden = false;
   const tally = sceneTotals();
-  const summary = `★ ${tally.stars} / ${3 * tally.moves} · ${LANG === 'zh' ? '动作' : 'Moves'} ${tally.completed} / ${tally.moves}`;
-  if (S.mode === 'standing') {
-    const average = activePoses().reduce((sum, p) => sum + (S.sceneShots[p.id]?.best || 0), 0) / tally.moves;
-    total.textContent = (LANG === 'zh' ? '总分 ' : 'Overall score ') + pctOf(average) + '% · ' + summary;
-  } else {
-    total.textContent = summary;
-  }
+  total.textContent = `★ ${tally.stars} / ${3 * tally.moves}`;
   $('sceneCards').innerHTML = recapCards(S.sceneShots);
   $('sceneRecap').showModal();
 }
