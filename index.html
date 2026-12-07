@@ -360,6 +360,10 @@
   .dShots img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 4px; background: #222; }
   .dShots .pc div { display: flex; justify-content: space-between; align-items: baseline; margin-top: 7px; }
   .dShots b { font: 400 24px/1 var(--display); letter-spacing: 1px; color: #e50914; } .dShots em { font-style: normal; font-size: 14px; color: #555; font-weight: 700; }
+  .cdMsg { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 2; white-space: nowrap;
+    background: rgba(0,0,0,.72); border-radius: 40px; padding: 9px 22px; font-size: clamp(18px, 1.7vw, 26px); font-weight: 800; color: #fff; }
+  .cdMsg.ok { color: #7dffa8; box-shadow: 0 0 0 2px #2ecc71; }
+  .cdMsg[hidden] { display: none; }
   /* profile picker */
   #profiles { --red: #d8342a; position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column; align-items: center; justify-content: center;
     background: radial-gradient(ellipse 120% 80% at 50% -10%, #4b1517 0%, #210909 45%, #080303 100%); }
@@ -465,7 +469,7 @@
   <div class="wStage" id="wStage">
     <div class="wPanel wTarget" id="wTarget"><span class="wTag" data-i="w_copy"></span><img id="wImg" alt=""></div>
     <div class="wPanel wYou" id="wYou"><video id="wCam" playsinline muted></video><canvas id="wSk" width="1280" height="720"></canvas>
-      <span class="wTag" data-i="w_you"></span><div class="wNoCam" id="wNoCam"></div><div class="wGong" id="wGong" aria-hidden="true">仓</div></div>
+      <span class="wTag" data-i="w_you"></span><div class="wNoCam" id="wNoCam"></div><div class="wGong" id="wGong" aria-hidden="true">仓</div><div class="cdMsg" id="wCdMsg" hidden aria-live="polite"></div></div>
   </div>
   <div class="wDone" id="wDone" hidden></div>
   <div class="wMeter" id="wMeter"><div class="wBar"><i id="wFill"></i><b id="wMark"></b></div><div class="wPct" id="wPct"></div></div>
@@ -481,7 +485,7 @@
     <div class="wPanel wYou dYou" id="dYou"><video id="dCam" playsinline muted></video><canvas id="dSk" width="1280" height="720"></canvas>
       <span class="wTag" data-i="w_you"></span><div class="wNoCam" id="dNoCam" hidden></div>
       <div class="dPop" id="dPop" aria-live="polite"></div><div class="dStreak" id="dStreak"></div>
-      <div class="wGong" id="dGong" aria-hidden="true">仓</div></div>
+      <div class="wGong" id="dGong" aria-hidden="true">仓</div><div class="cdMsg" id="dCdMsg" hidden aria-live="polite"></div></div>
   </div>
   <div class="dLane" id="dLane"><small data-i="d_next"></small><canvas id="dNext" width="1400" height="172"></canvas></div>
   <div class="wMeter" id="dMeter"><div class="wBar" id="dBar"><i id="dFill"></i></div><div class="wPct" id="dScore"></div></div>
@@ -943,9 +947,15 @@ const htmlCache = {};
 const CD = 5;   // seconds of countdown each pose stays on screen
 function renderCountdown() {
   const c = S.cd;
+  // in the warm-up and the dance, the message goes in a pill on your camera panel, clear of the title
+  const pill = W.on ? 'wCdMsg' : (typeof DN !== 'undefined' && DN.on) ? 'dCdMsg' : null;
+  for (const id of ['wCdMsg', 'dCdMsg']) if (id !== pill || !c) $(id).hidden = true;
   if (!c) { if (!$('countdown').hidden) { $('countdown').hidden = true; htmlCache.countdown = ''; } return; }
   $('countdown').hidden = false;
-  setHTML('countdown', `<b>${c.n}</b><small class="${c.ok ? 'ok' : ''}">${c.sub}</small>`);
+  if (pill) {
+    setHTML('countdown', `<b>${c.n}</b>`);
+    $(pill).hidden = false; $(pill).classList.toggle('ok', !!c.ok); setHTML(pill, c.sub);
+  } else setHTML('countdown', `<b>${c.n}</b><small class="${c.ok ? 'ok' : ''}">${c.sub}</small>`);
 }
 function setHTML(id, h) { if (htmlCache[id] !== h) { htmlCache[id] = h; $(id).innerHTML = h; } }
 const approach = (v, target, up, down, dt) =>
