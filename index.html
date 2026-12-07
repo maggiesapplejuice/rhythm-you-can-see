@@ -364,6 +364,21 @@
     background: rgba(0,0,0,.72); border-radius: 40px; padding: 9px 22px; font-size: clamp(18px, 1.7vw, 26px); font-weight: 800; color: #fff; }
   .cdMsg.ok { color: #7dffa8; box-shadow: 0 0 0 2px #2ecc71; }
   .cdMsg[hidden] { display: none; }
+  .dMoveName { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); white-space: nowrap; background: rgba(0,0,0,.7);
+    border-radius: 40px; padding: 7px 18px; font-size: clamp(16px, 1.5vw, 22px); font-weight: 800; color: #c9f6ff; box-shadow: 0 0 0 1px #36e3ff66; }
+  .dMoveName:empty { display: none; }
+  .dMoveName.g { color: #ffe9a6; box-shadow: 0 0 0 2px #ffb300, 0 0 18px #ff9a1f88; }
+  .dCoach video { filter: brightness(.38) saturate(.7) blur(1px) !important; }
+  .dPop.r4 { color: #fff3c4; text-shadow: 0 0 16px #ffb300, 0 0 40px #ff8a00, 0 3px 0 #000; }
+  #dance .dPop.r3 { color: #ffe0f7; text-shadow: 0 0 16px #ff5fd2, 0 0 36px #b07dff, 0 3px 0 #000; }
+  .dPop.rg { color: #fff3c4; text-shadow: 0 0 18px #ffb300, 0 0 50px #ff8a00, 0 3px 0 #000; font-size: calc(var(--h) * .28); }
+  .dStreak b { font-family: var(--display); font-size: 24px; font-weight: 400; letter-spacing: 1px; }
+  #dance .wBar b.st.sup { background: #ff7be0; box-shadow: 0 0 8px #ff5fd2; }
+  #dance .wBar b.st.sup::after { content: '✦'; color: #ffb6ee; }
+  .dBig i.sup { font-style: normal; font: 400 54px/1 var(--display); letter-spacing: 3px; color: #ffd9f6;
+    text-shadow: 0 0 18px #ff5fd2, 0 0 40px #8a7dff; }
+  .dCounts .r4 i { color: #ffd76a; } .dCounts .r3 i { color: #ff9be6; } .dCounts .gold i { color: #ffcf5a; }
+  .dShots .pc.g { box-shadow: 0 0 0 3px #ffcf5a, 0 16px 40px #000a; }
   /* profile picker */
   #profiles { --red: #d8342a; position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column; align-items: center; justify-content: center;
     background: radial-gradient(ellipse 120% 80% at 50% -10%, #4b1517 0%, #210909 45%, #080303 100%); }
@@ -481,7 +496,7 @@
   <div class="wHead"><small id="dKicker"></small><h1 id="dTitle"></h1><p id="dSub"></p></div>
   <div class="wStage" id="dStage">
     <div class="wPanel dCoach"><video id="dFilm" playsinline preload="auto"></video><canvas id="dCoach" width="960" height="720"></canvas>
-      <span class="wTag" data-i="d_coach"></span></div>
+      <span class="wTag" data-i="d_coach"></span><div class="dMoveName" id="dMoveName"></div></div>
     <div class="wPanel wYou dYou" id="dYou"><video id="dCam" playsinline muted></video><canvas id="dSk" width="1280" height="720"></canvas>
       <span class="wTag" data-i="w_you"></span><div class="wNoCam" id="dNoCam" hidden></div>
       <div class="dPop" id="dPop" aria-live="polite"></div><div class="dStreak" id="dStreak"></div>
@@ -550,8 +565,9 @@ const L = {
     w_cam_title: '先看看摄像头', w_cam_sub: '坐好或站好，让头、肩膀和双臂都在画面里。', w_cam_ok: '看到你了！✓',
     w_cam_wait: '还没看到你：往后退一点，让肩膀和手臂入镜。', w_cam_none: '摄像头还没开…',
     w_pose_sub: h => h, w_hold: '摆稳…', w_nice: '漂亮！仓！', w_match: p => `匹配 ${p}%`,
-    d_btn: '♪ 跟着跳 30 秒', d_kicker: '跟着跳 · 30 秒', d_title: '跟着音乐，学他的手臂动作', d_sub: '像照镜子一样跟着做。不用一模一样，跟上节奏就好。',
-    d_coach: '跟他做', d_next: '接下来', d_ready: '准备跟着跳！', d_exit: '退出 ✕', d_rate: ['错过', '还行', '很好', '完美'],
+    d_btn: '♪ 跟着跳 30 秒', d_kicker: '跟着跳 · 30 秒', d_title: '卡片滑到框里的时候，摆出那个动作', d_sub: '跟着发光的小人做，像照镜子一样。金色卡片是大动作，分数更高。',
+    d_coach: '跟着做', d_next: '接下来', d_ready: '准备跟着跳！', d_exit: '退出 ✕', d_rate: ['错过', '还行', '不错', '很棒', '完美'], d_yeah: '好！', d_gold: '金色动作', d_combo: '连击', d_superstar: '超级明星',
+    d_moves: { open: '双臂展开', shan: '山膀', tuo: '托掌', whip: '执鞭', rein: '勒马', up: '双托掌', cross: '云手', liang: '亮相！' },
     d_streak: n => `🔥 连续 ${n} 个`, d_pts: n => `${n} 分`, d_end_title: n => `${n}，跳得真好！`, d_end_low: n => `${n}，再来一次！`, d_end_sub: '这是你跳得最好的几个瞬间。',
     d_best_streak: n => `最长连击 ${n}`, d_new_best: '新纪录！', d_prev_best: p => `你的最好成绩 ${p}%`, d_again: '↻ 再跳一次',
     d_nofilm: '还没有载入影片：跟着会动的小人跳。载入影片就能听到音乐。', d_card: '跟着跳', d_card_sub: '30 秒 · 手臂和上半身', d_b: '30 秒',
@@ -604,8 +620,9 @@ const L = {
     w_cam_title: "Let's check your camera", w_cam_sub: 'Sit or stand so your head, shoulders and both arms are in the picture.', w_cam_ok: 'We can see you! ✓',
     w_cam_wait: "Can't see you yet: move back so your shoulders and arms are in the picture.", w_cam_none: 'Starting the camera…',
     w_pose_sub: h => h, w_hold: 'Hold it…', w_nice: 'Nice! 仓!', w_match: p => `Match ${p}%`,
-    d_btn: '♪ Dance 30 s', d_kicker: 'Dance along · 30 seconds', d_title: 'Copy his arms, in time with the music', d_sub: "Move like his mirror. It doesn't have to be exact: just keep up with the beat.",
-    d_coach: 'Copy him', d_next: 'Coming up', d_ready: 'Get ready to dance!', d_exit: 'Exit ✕', d_rate: ['MISS', 'OK', 'GOOD', 'PERFECT'],
+    d_btn: '♪ Dance 30 s', d_kicker: 'Dance along · 30 seconds', d_title: 'Hit each pose as its card reaches the box', d_sub: 'Copy the glowing dancer like a mirror. Gold cards are big moves worth more.',
+    d_coach: 'Copy me', d_next: 'Coming up', d_ready: 'Get ready to dance!', d_exit: 'Exit ✕', d_rate: ['MISS', 'OK', 'GOOD', 'SUPER', 'PERFECT'], d_yeah: 'YEAH!', d_gold: 'Gold moves', d_combo: 'combo', d_superstar: 'SUPERSTAR',
+    d_moves: { open: 'Arms open · 双臂展开', shan: 'Mountain arm · 山膀', tuo: 'Palm over head · 托掌', whip: 'Whip up · 执鞭', rein: 'Rein pull · 勒马', up: 'Both palms up · 双托掌', cross: 'Cloud hands · 云手', liang: 'Strike a pose! · 亮相' },
     d_streak: n => `🔥 ${n} in a row`, d_pts: n => `${n} pts`, d_end_title: n => `Great dancing, ${n}!`, d_end_low: n => `Nice try, ${n}! Go again?`, d_end_sub: 'Here are your best moments.',
     d_best_streak: n => `Best streak ${n}`, d_new_best: 'New best!', d_prev_best: p => `Your best ${p}%`, d_again: '↻ Dance again',
     d_nofilm: 'No film loaded: follow the moving figure. Load the film to hear the music.', d_card: 'Dance Along', d_card_sub: '30 seconds · arms and upper body', d_b: '30 s',
@@ -1276,32 +1293,58 @@ function warmTick(now, dt) {
 }
 
 
-// ----- dance along: 30 seconds of continuous upper-body moves, copied from the performer in the film -----
-// The moves (dance.js) were read from the film with the same body tracking. Every 1.5 s beat gets a rating:
-// how close your arms were to his (allowing a little lag), and whether you moved when he moved.
+// ----- the move set: Peking-opera arm positions, drawn as clean glowing figures -----
+// Each arm: [upper-arm direction, forearm direction] in degrees: 0 = straight down, 90 = straight out to the side,
+// 180 = straight up, below 0 = across the body. "a" is the arm on the left of the picture, "b" the right.
+const MOVES = {
+  open:   { a: [105, 120], b: [105, 120] },     // 双臂展开 arms open wide
+  shanL:  { a: [92, 72],   b: [35, -70] },      // 山膀 one arm out, rounded; other hand on the hip
+  shanR:  { a: [35, -70],  b: [92, 72] },
+  tuoL:   { a: [150, 235], b: [35, -70] },      // 托掌 one hand curved over the head, other hand on the hip
+  tuoR:   { a: [35, -70],  b: [150, 235] },
+  whipL:  { a: [135, 145], b: [55, 55] },        // 执鞭 whip arm up and out, other hand low
+  whipR:  { a: [55, 55],   b: [135, 145] },
+  rein:   { a: [40, -80],  b: [40, -80] },      // 勒马 both fists pulled in to the chest
+  up:     { a: [160, 185], b: [160, 185] },     // 双托掌 both hands up over the head
+  crossL: { a: [70, -35],  b: [100, 112] },     // 云手 one forearm across the chest, the other arm sweeping out
+  crossR: { a: [100, 112], b: [70, -35] },
+  liangL: { a: [168, 178], b: [90, 90] },       // 亮相 one hand high, one straight out (gold move)
+  liangR: { a: [90, 90],   b: [168, 178] },
+};
+// figure in "body units": shoulders 1 apart, upper arm .78, forearm .72, torso 1.45
+function moveJoints(m) {
+  const P = {}, rad = d => d * Math.PI / 180;
+  P.ls = [-.5, 0]; P.rs = [.5, 0]; P.lh = [-.36, 1.45]; P.rh = [.36, 1.45]; P.nose = [0, -.62]; P.le = [-.16, -.66]; P.re = [.16, -.66];
+  const arm = (s, [u, f], side) => {   // side -1 = picture-left arm (goes out to the left)
+    const e = [s[0] + side * Math.sin(rad(u)) * .78, s[1] + Math.cos(rad(u)) * .78];
+    const w = [e[0] + side * Math.sin(rad(f)) * .72, e[1] + Math.cos(rad(f)) * .72];
+    return [e, w];
+  };
+  [P.lel, P.lw] = arm(P.ls, MOVES[m].a, -1); [P.rel, P.rw] = arm(P.rs, MOVES[m].b, 1);
+  return P;
+}
+const IDLE = { a: [10, 4], b: [10, 4] };
+// a move as camera landmarks, so it can be scored with the same features() as the player
+function moveLandmarks(P) {
+  const lm = Array.from({ length: 33 }, () => ({ x: .5, y: 2, visibility: 0 }));
+  const put = (i, [x, y]) => lm[i] = { x: .5 + x * .09 / ASPECT, y: .35 + y * .09, visibility: 1 };
+  // the picture-left arm is the person's right side (landmarks 12 / 14 / 16)
+  put(0, P.nose); put(7, P.re); put(8, P.le); put(12, P.ls); put(11, P.rs); put(14, P.lel); put(13, P.rel);
+  put(16, P.lw); put(15, P.rw); put(24, P.lh); put(23, P.rh);
+  return lm;
+}
+const MOVE_F = {}; for (const m in MOVES) MOVE_F[m] = features(moveLandmarks(moveJoints(m)));
+
+// ----- dance along: 30 seconds, Just-Dance style -----
+// Move cards slide along a lane to a hit marker. Each move is rated when it lands: how close your arms were to
+// the position (best moment from just before the hit to 0.65 s after, so you may be a little late).
+// SUPER and PERFECT build a x2 / x3 / x4 multiplier; GOOD drops it one step; OK or MISS ends it.
 const DZ = window.KANXI_DANCE;
 const DS_SCALE = { wrist_l_y: .45, wrist_r_y: .45, elbow_l_angle: 50, elbow_r_angle: 50, arm_l_raise: 40, arm_r_raise: 40 };
-const DS_W = { wrist_l_y: 2, wrist_r_y: 2, elbow_l_angle: .7, elbow_r_angle: .7, arm_l_raise: 1.3, arm_r_raise: 1.3 };
-const D_RATE = [0.52, 0.68, 0.82];          // OK, GOOD, PERFECT
-const D_PTS = [0, 40, 70, 100];
-const D_LAG = 0.8, D_LEAD = 0.3;            // you may be up to 0.8 s behind him, or 0.3 s ahead
-const D_COACH = [[11, 12], [11, 13], [13, 15], [12, 14], [14, 16], [11, 23], [12, 24], [23, 24]];
-// his landmarks as a full 33-point list, with x squeezed from the 4:3 film into the 16:9 space features() expects
-const dLm = (fr, squeeze = true) => {
-  if (!fr) return null;
-  const lm = Array.from({ length: 33 }, () => ({ x: .5, y: 2, visibility: 0 }));
-  DZ.idx.forEach((i, k) => lm[i] = { x: squeeze ? .5 + (fr[k][0] - .5) * (DZ.aspect / ASPECT) : fr[k][0], y: fr[k][1], visibility: fr[k][2] });
-  return lm;
-};
-const DF = DZ ? DZ.frames.map(fr => { const lm = dLm(fr); return lm ? features(lm) : null; }) : [];
-const dIdx = tf => (tf - DZ.from) / DZ.step;
-const D_BEATS = DZ ? Math.round((DZ.end - DZ.start) / DZ.beat) : 0;
-// how much his wrists travel in each beat (range of height), to check you moved too
-const dRange = (fs, k) => { const v = fs.filter(f => f && k in f).map(f => f[k]); return v.length ? Math.max(...v) - Math.min(...v) : 0; };
-const D_REFMOVE = Array.from({ length: D_BEATS }, (_, b) => {
-  const a = Math.round(dIdx(DZ.start + b * DZ.beat)), e = Math.round(dIdx(DZ.start + (b + 1) * DZ.beat));
-  const fs = DF.slice(a, e); return dRange(fs, 'wrist_l_y') + dRange(fs, 'wrist_r_y');
-});
+const DS_W = { wrist_l_y: 2, wrist_r_y: 2, elbow_l_angle: 1.2, elbow_r_angle: 1.2, arm_l_raise: 1.3, arm_r_raise: 1.3 };
+const D_RATE = [0.55, 0.72, 0.86, 0.95];          // OK, GOOD, SUPER, PERFECT (about 40° / 35° / 25° / 15° off)
+const D_PTS = [0, 30, 60, 80, 100], D_GOLD_PTS = 200;
+const D_BEFORE = 0.45, D_AFTER = 0.75, D_HOLD = 0.3;
 function dOne(f, g, swap) {
   let n = 0, d = 0;
   for (const k in DS_SCALE) {
@@ -1309,35 +1352,30 @@ function dOne(f, g, swap) {
     d += DS_W[k]; const fk = swap ? (SWAP[k] || k) : k;
     if (fk in f) { const e = Math.abs(f[fk] - g[k]) / DS_SCALE[k]; n += DS_W[k] * Math.max(0, 1 - e * e); }
   }
-  return d ? n / d : null;
+  return d ? n / d : 0;
 }
-// best match against his moves from D_LAG seconds ago to D_LEAD seconds ahead; null if he can't be seen then
-function dFrameScore(f, tf) {
-  const a = Math.ceil(dIdx(tf - D_LAG)), e = Math.floor(dIdx(tf + D_LEAD));
-  let best = null;
-  for (let i = Math.max(0, a); i <= Math.min(DF.length - 1, e); i++) {
-    const g = DF[i]; if (!g) continue;
-    const s = f ? Math.max(dOne(f, g, false) ?? 0, dOne(f, g, true) ?? 0) : 0;
-    best = best === null ? s : Math.max(best, s);
-  }
-  return best;
-}
-const dRating = s => s >= D_RATE[2] ? 3 : s >= D_RATE[1] ? 2 : s >= D_RATE[0] ? 1 : 0;
+const dScore = (f, m) => f ? Math.max(dOne(f, MOVE_F[m], false), dOne(f, MOVE_F[m], true)) : 0;   // either arm may lead
+const dRating = s => s >= D_RATE[3] ? 4 : s >= D_RATE[2] ? 3 : s >= D_RATE[1] ? 2 : s >= D_RATE[0] ? 1 : 0;
+// stars come from the ratings alone (the % of a perfect run); the multiplier only adds to the big points number
+const D_MAX = DZ ? DZ.moves.reduce((s, mv) => s + (mv.gold ? D_GOLD_PTS : D_PTS[4]), 0) : 1;
+const D_STARS = [.35, .55, .75, .9];             // ★ ★★ ★★★ and SUPERSTAR
+const dStars = p => D_STARS.filter(x => p >= x).length;
 const DN = { on: false };
 const dFilm = $('dFilm'), dCam = $('dCam'), dSkCtx = $('dSk').getContext('2d'), dCoachCtx = $('dCoach').getContext('2d'), dNextCtx = $('dNext').getContext('2d');
 const dHasFilm = () => !!(S.filmOK && film.currentSrc);
+const moveName = m => t('d_moves')[m.replace(/[LR]$/, '')];
 function startDance() {
   if (!DZ) return;
   W.on = false; $('warmup').hidden = true; showResult(null); heroVid.pause();
   if (S.filmOK && !film.paused) film.pause();
-  Object.assign(DN, { on: true, phase: 'intro', t0: performance.now() / 1000, beat: -1, cur: null, points: 0, streak: 0, bestStreak: 0,
-    counts: [0, 0, 0, 0], moments: [], env: 0, popAt: -9, prevBest: player.danceBest || 0, tf: DZ.start - 3.4 });
+  Object.assign(DN, { on: true, phase: 'intro', next: 0, open: [], points: 0, level: 1, streak: 0, bestStreak: 0,
+    counts: [0, 0, 0, 0, 0], gold: 0, base: 0, moments: [], env: 0, hitEnv: 0, popAt: -9, prevBest: player.danceBest || 0, tf: DZ.start - 3.4 });
   const useFilm = dHasFilm();
   dFilm.hidden = !useFilm;
   if (useFilm) {
     if (dFilm.src !== film.currentSrc) dFilm.src = film.currentSrc;
     dFilm.muted = false; dFilm.volume = 1;
-    const go = () => { dFilm.currentTime = DZ.start - 3.4; dFilm.play().catch(() => { dFilm.muted = true; dFilm.play().catch(() => {}); }); };
+    const go = () => { dFilm.currentTime = DN.tf; dFilm.play().catch(() => { dFilm.muted = true; dFilm.play().catch(() => {}); }); };
     dFilm.readyState >= 1 ? go() : dFilm.addEventListener('loadedmetadata', go, { once: true });
   }
   $('dance').hidden = false; renderDance();
@@ -1354,66 +1392,96 @@ function dTime(dt) {
   else DN.tf += dt;
   return DN.tf;
 }
+const D_WORDS = ['MISS', 'OK', 'GOOD', 'SUPER', 'PERFECT'];
 function renderDance() {
   const end = DN.phase === 'end';
   $('dStage').hidden = end; $('dLane').hidden = end; $('dMeter').hidden = end; $('dEnd').hidden = !end; $('dTimer').hidden = end;
   const btns = $('dBtns'); btns.innerHTML = '';
   if (end) {
-    const pct = Math.round(100 * DN.points / (100 * D_BEATS)), st = pct >= 80 ? 3 : pct >= 60 ? 2 : pct >= 40 ? 1 : 0;
+    const pct = Math.round(100 * DN.base / D_MAX), st = dStars(pct / 100);
     const newBest = pct > DN.prevBest;
     if (newBest) { player.danceBest = pct; saveProfiles(); }
     $('dKicker').textContent = t('d_kicker'); $('dTitle').textContent = t(pct >= 50 ? 'd_end_title' : 'd_end_low')(profName(player)); $('dSub').textContent = t('d_end_sub');
-    const shots = [...DN.moments].sort((a, b) => b.score - a.score).slice(0, 4).sort((a, b) => a.beat - b.beat);
-    $('dEnd').innerHTML = `<div class="dBig"><b>${pct}%</b><span>${starStr(st)}</span>${newBest && DN.prevBest ? `<em>${t('d_new_best')}</em>` : ''}</div>
-      <div class="dCounts">${[3, 2, 1, 0].map(r => `<span class="r${r}"><i>${t('d_rate')[r]}</i>${DN.counts[r]}</span>`).join('')}
-        <span><i>🔥</i>${t('d_best_streak')(DN.bestStreak)}</span>${DN.prevBest && !newBest ? `<span>${t('d_prev_best')(DN.prevBest)}</span>` : ''}</div>
-      <div class="dShots">${shots.map(m => `<div class="pc"><img src="${m.shot}" alt=""><div><b>${t('d_rate')[m.r]}</b><em>${Math.round(100 * m.score)}%</em></div></div>`).join('')}</div>`;
+    const shots = [...DN.moments].sort((a, b) => b.score - a.score).slice(0, 4).sort((a, b) => a.i - b.i);
+    const nGold = DZ.moves.filter(m => m.gold).length;
+    $('dEnd').innerHTML = `<div class="dBig"><b>${DN.points.toLocaleString()}</b><span>${st >= 4 ? `<i class="sup">${t('d_superstar')}</i>` : starStr(st)}</span>
+        ${newBest && DN.prevBest ? `<em>${t('d_new_best')}</em>` : ''}</div>
+      <div class="dCounts">${[4, 3, 2, 1, 0].map(r => `<span class="r${r}"><i>${t('d_rate')[r]}</i>${DN.counts[r]}</span>`).join('')}
+        <span class="gold"><i>★ ${t('d_gold')}</i>${DN.gold} / ${nGold}</span>
+        <span><i>🔥</i>${t('d_best_streak')(DN.bestStreak)}</span><span><i>%</i>${pct}%${DN.prevBest && !newBest ? ` · ${t('d_prev_best')(DN.prevBest)}` : ''}</span></div>
+      <div class="dShots">${shots.map(m => `<div class="pc${m.gold ? ' g' : ''}"><img src="${m.shot}" alt=""><div><b>${m.word}</b><em>${moveName(m.m)} · ${Math.round(100 * m.score)}%</em></div></div>`).join('')}</div>`;
     btns.append(wButton('play', 'd_again', () => endDance('again')), wButton('more', 'd_scene', () => endDance('scene')), wButton('more', 'w_home', () => endDance('home')));
     return;
   }
   $('dKicker').textContent = t('d_kicker'); $('dTitle').textContent = t('d_title'); $('dSub').textContent = t('d_sub');
   $('dNote').textContent = dHasFilm() ? '' : t('d_nofilm');
   $('dBar').querySelectorAll('b.st').forEach(b => b.remove());
-  for (const p of [40, 60, 80]) { const b = document.createElement('b'); b.className = 'st'; b.style.left = p + '%'; $('dBar').append(b); }
+  D_STARS.forEach((p, i) => { const b = document.createElement('b'); b.className = 'st' + (i === 3 ? ' sup' : ''); b.style.left = 100 * p + '%'; $('dBar').append(b); });
 }
-// his moves at film time tf, blended between the two nearest tracked frames
-function dCoachAt(tf) {
-  const x = dIdx(tf), i = Math.floor(x), u = x - i, a = DZ.frames[i], b = DZ.frames[i + 1];
-  if (!a && !b) return null; if (!a || !b) return dLm(a || b, false);
-  return dLm(a.map((p, k) => [p[0] + (b[k][0] - p[0]) * u, p[1] + (b[k][1] - p[1]) * u, Math.min(p[2], b[k][2])]), false);
+// ---- the coach: a big glowing figure that moves into each position and lands it on the hit ----
+const lerpMove = (A, B, u) => ({ a: [0, 1].map(k => A.a[k] + (B.a[k] - A.a[k]) * u), b: [0, 1].map(k => A.b[k] + (B.b[k] - A.b[k]) * u) });
+const ease = u => u < .5 ? 2 * u * u : 1 - 2 * (1 - u) * (1 - u);
+function coachPose(tf) {
+  const mv = DZ.moves; let i = -1;
+  while (i + 1 < mv.length && mv[i + 1].t <= tf) i++;
+  const cur = i < 0 ? IDLE : MOVES[mv[i].m], nx = mv[i + 1];
+  if (!nx) return { pose: cur, i, target: i };
+  const prevT = i < 0 ? DZ.start - 1 : mv[i].t, trans = Math.min(0.6, (nx.t - prevT) * .6);
+  if (tf < nx.t - trans) return { pose: cur, i, target: i < 0 ? 0 : i };
+  return { pose: lerpMove(cur, MOVES[nx.m], ease((tf - (nx.t - trans)) / trans)), i, target: i + 1 };
 }
-function dDrawFigure(ctx, lm, X, Y, w, color, glow) {
-  ctx.strokeStyle = color; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.shadowColor = glow; ctx.shadowBlur = w * 1.4;
-  for (const [a, b] of D_COACH) { const p = lm[a], q = lm[b];
-    if (p.visibility < .4 || q.visibility < .4) continue;
-    ctx.beginPath(); ctx.moveTo(X(p), Y(p)); ctx.lineTo(X(q), Y(q)); ctx.stroke(); }
-  const n = lm[0], e1 = lm[7], e2 = lm[8], sh = Math.hypot(X(lm[11]) - X(lm[12]), Y(lm[11]) - Y(lm[12]));
-  if (n.visibility >= .4) { ctx.beginPath(); ctx.arc(X(n), Y(n), Math.max(w * 1.2, Math.max(Math.abs(X(e1) - X(e2)) * .75, sh * .22)), 0, 7); ctx.stroke(); }
-  ctx.fillStyle = '#fff'; ctx.shadowBlur = w;
-  for (const i of [15, 16]) { const p = lm[i]; if (p.visibility < .4) continue; ctx.beginPath(); ctx.arc(X(p), Y(p), w * .8, 0, 7); ctx.fill(); }
+function drawPerson(ctx, pose, cx, cy, k, o) {
+  MOVES._tmp = pose; const P = moveJoints('_tmp'); delete MOVES._tmp;
+  const X = p => cx + p[0] * k, Y = p => cy + p[1] * k;
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  // legs: still, dimmer (this is an upper-body dance)
+  if (o.legs) {
+    ctx.strokeStyle = o.dim; ctx.lineWidth = o.w * .8; ctx.shadowBlur = 0;
+    for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(X([s * .36, 1.45]), Y([0, 1.45])); ctx.lineTo(X([s * .5, 2.35]), Y([0, 2.35])); ctx.lineTo(X([s * .55, 3.15]), Y([0, 3.15])); ctx.stroke(); }
+  }
+  ctx.strokeStyle = o.color; ctx.lineWidth = o.w; ctx.shadowColor = o.glow; ctx.shadowBlur = o.w * o.blur;
+  const line = (...pts) => { ctx.beginPath(); ctx.moveTo(X(pts[0]), Y(pts[0])); for (const p of pts.slice(1)) ctx.lineTo(X(p), Y(p)); ctx.stroke(); };
+  line(P.ls, P.rs); line(P.ls, P.lh, P.rh, P.rs);
+  line(P.ls, P.lel, P.lw); line(P.rs, P.rel, P.rw);
+  ctx.beginPath(); ctx.arc(X(P.nose), Y([0, -.68]), .3 * k, 0, 7); ctx.stroke();
+  ctx.fillStyle = o.hand; ctx.shadowBlur = o.w;
+  for (const w of [P.lw, P.rw]) { ctx.beginPath(); ctx.arc(X(w), Y(w), o.w * .85, 0, 7); ctx.fill(); }
   ctx.shadowBlur = 0;
 }
-function dDrawCoach(tf) {
+function dDrawCoach(tf, now) {
   const c = dCoachCtx; c.clearRect(0, 0, 960, 720);
-  const lm = dCoachAt(tf); if (!lm) return;
-  dDrawFigure(c, lm, p => p.x * 960, p => p.y * 720, dFilm.hidden ? 20 : 12, 'rgba(210,250,255,.95)', '#36e3ff');
+  const { pose, i, target } = coachPose(tf), mv = DZ.moves[i];
+  const gold = mv && mv.gold && tf - mv.t < 1.2;
+  DN.hitEnv = approach(DN.hitEnv, mv && tf - mv.t < .35 ? 1 : 0, 3.33, 1.4, Math.min(.1, now - (DN.lastNow || now))); DN.lastNow = now;
+  drawPerson(c, pose, 480, 255, 104, { w: 17 + 5 * DN.hitEnv, blur: 1.3 + 1.2 * DN.hitEnv, legs: true, hand: '#fff',
+    color: gold ? '#fff1c2' : '#dffbff', glow: gold ? '#ffae00' : '#36e3ff', dim: dFilm.hidden ? 'rgba(160,210,255,.35)' : 'rgba(220,240,255,.45)' });
+  // name of the position he is in or moving into, so you learn the opera vocabulary
+  const up = DZ.moves[target];
+  const name = up ? moveName(up.m) : '';
+  if ($('dMoveName').textContent !== name) $('dMoveName').textContent = name;
+  $('dMoveName').classList.toggle('g', !!(up && up.gold));
 }
-// "coming up": his pose in the middle of this beat and the next ones, Just-Dance-style cards on a lane
+// ---- the lane: cards slide from the right to the hit marker on the left ----
+const LANE_X = 110, LANE_PX = 230;   // marker position, pixels per second
 function dDrawLane(tf) {
   const c = dNextCtx, Wd = 1400, Hd = 172; c.clearRect(0, 0, Wd, Hd);
-  const pos = (tf - DZ.start) / DZ.beat, now = Math.floor(pos), cardW = 150, gap = 1400 / 5.2;
-  for (let k = -1; k <= 5; k++) {
-    const b = now + k; if (b < 0 || b >= D_BEATS) continue;
-    const cx = 90 + (b + 0.5 - pos + 0.5) * gap; if (cx < -cardW || cx > Wd + cardW) continue;
-    const lm = dCoachAt(DZ.start + (b + 0.5) * DZ.beat); if (!lm) continue;
-    const isNow = b === now, l = lm[11], r = lm[12], h1 = lm[23], h2 = lm[24];
-    const mx = (l.x + r.x) / 2 * DZ.aspect, my = (l.y + r.y) / 2, torso = Math.hypot(mx - (h1.x + h2.x) / 2 * DZ.aspect, my - (h1.y + h2.y) / 2) || .3;
-    const k2 = 62 / torso;
-    c.globalAlpha = isNow ? 1 : Math.max(.25, .85 - .12 * k);
-    c.fillStyle = isNow ? 'rgba(54,227,255,.18)' : 'rgba(255,255,255,.06)';
-    c.beginPath(); c.roundRect(cx - cardW / 2, 6, cardW, Hd - 12, 16); c.fill();
-    if (isNow) { c.strokeStyle = '#36e3ff'; c.lineWidth = 3; c.stroke(); }
-    dDrawFigure(c, lm, p => cx + (p.x * DZ.aspect - mx) * k2, p => 58 + (p.y - my) * k2, 7, isNow ? '#e6fdff' : '#cfc8ff', isNow ? '#36e3ff' : '#8a7dff');
+  // glowing rail
+  const g = c.createLinearGradient(0, 0, Wd, 0); g.addColorStop(0, 'rgba(54,227,255,.55)'); g.addColorStop(1, 'rgba(138,125,255,.08)');
+  c.fillStyle = g; c.beginPath(); c.roundRect(20, 78, Wd - 40, 16, 8); c.fill();
+  // hit marker
+  c.strokeStyle = '#fff'; c.lineWidth = 5; c.shadowColor = '#36e3ff'; c.shadowBlur = 18 + 20 * DN.hitEnv;
+  c.beginPath(); c.roundRect(LANE_X - 72, 8, 144, Hd - 16, 18); c.stroke(); c.shadowBlur = 0;
+  for (const [i, mv] of DZ.moves.entries()) {
+    const x = LANE_X + (mv.t - tf) * LANE_PX;
+    if (x < -90 || x > Wd + 90) continue;
+    const past = mv.t < tf, a = past ? Math.max(0, 1 - (tf - mv.t) / .6) : 1;
+    if (a <= 0) continue;
+    c.globalAlpha = a;
+    c.fillStyle = mv.gold ? 'rgba(255,190,60,.28)' : 'rgba(255,255,255,.09)';
+    c.beginPath(); c.roundRect(x - 64, 14, 128, Hd - 28, 14); c.fill();
+    if (mv.gold) { c.strokeStyle = '#ffcf5a'; c.lineWidth = 3; c.shadowColor = '#ff9a1f'; c.shadowBlur = 14; c.stroke(); c.shadowBlur = 0; }
+    drawPerson(c, MOVES[mv.m], x, 66, 29, { w: 6.5, blur: 1.2, legs: false, hand: '#fff',
+      color: mv.gold ? '#fff1c2' : '#e6fdff', glow: mv.gold ? '#ffae00' : '#8a7dff' });
   }
   c.globalAlpha = 1;
 }
@@ -1428,16 +1496,25 @@ function dSkeleton(good) {
     dSkCtx.beginPath(); dSkCtx.moveTo(X(p), Y(p)); dSkCtx.lineTo(X(q), Y(q)); dSkCtx.stroke(); }
   dSkCtx.shadowBlur = 0;
 }
-function dFinishBeat(c) {
-  const pose = c.n ? c.sum / c.n : 0;
-  const ref = D_REFMOVE[c.b] || 0, mine = dRange(c.fs, 'wrist_l_y') + dRange(c.fs, 'wrist_r_y');
-  const move = ref > .5 ? 0.6 + 0.4 * Math.min(1, mine / (0.5 * ref)) : 1;   // he moved a lot: you have to move too
-  const sc = pose * move, r = dRating(sc);
-  DN.points += D_PTS[r]; DN.counts[r]++;
-  DN.streak = r >= 2 ? DN.streak + 1 : 0; DN.bestStreak = Math.max(DN.bestStreak, DN.streak);
-  if (c.shot) DN.moments.push({ beat: c.b, score: sc, r, shot: c.shot });
-  const pop = $('dPop'); pop.className = 'dPop'; void pop.offsetWidth; pop.className = 'dPop on r' + r; pop.textContent = t('d_rate')[r];
-  if (r === 3) DN.popAt = performance.now() / 1000;
+function dFinish(w) {
+  const mv = DZ.moves[w.i];
+  // you have to hold the position: the score is your best 0.3-second stretch, so sweeping through it doesn't count
+  let sc = 0; const sm = w.scores;
+  for (let a = 0; a < sm.length; a++) {
+    let sum = 0, n = 0; for (let b = a; b < sm.length && sm[b][0] - sm[a][0] <= D_HOLD; b++) { sum += sm[b][1]; n++; }
+    if (sm[sm.length - 1][0] - sm[a][0] >= D_HOLD * .8) sc = Math.max(sc, sum / n);
+  }
+  let r = dRating(sc), word, pts;
+  if (mv.gold) { const hit = r >= 2; word = hit ? t('d_yeah') : t('d_rate')[0]; pts = hit ? D_GOLD_PTS : 0; if (hit) DN.gold++; r = hit ? 4 : 0; }
+  else { word = t('d_rate')[r]; pts = D_PTS[r]; }
+  DN.counts[r]++;
+  DN.points += pts * DN.level; DN.base += pts;
+  DN.level = r >= 3 ? Math.min(4, DN.level + 1) : r === 2 ? Math.max(1, DN.level - 1) : 1;
+  DN.streak = r >= 3 ? DN.streak + 1 : r === 2 ? DN.streak : 0; DN.bestStreak = Math.max(DN.bestStreak, DN.streak);
+  if (w.shot) DN.moments.push({ i: w.i, m: mv.m, gold: mv.gold, score: sc, word, shot: w.shot });
+  const pop = $('dPop'); pop.className = 'dPop'; void pop.offsetWidth;
+  pop.className = 'dPop on ' + (mv.gold && r ? 'rg' : 'r' + r); pop.textContent = word;
+  if (r >= 4 || (mv.gold && r)) DN.popAt = performance.now() / 1000;
 }
 function danceTick(now, dt) {
   if (!DN.on) return;
@@ -1446,36 +1523,30 @@ function danceTick(now, dt) {
   $('dNoCam').hidden = live; if (!live) $('dNoCam').textContent = t('w_cam_none');
   if (DN.phase === 'end') return;
   const tf = dTime(dt);
-  dDrawCoach(tf); dDrawLane(tf);
+  dDrawCoach(tf, now); dDrawLane(tf);
   const f = S.lm ? features(S.lm) : null;
-  const fsc = dFrameScore(f, tf);
   if (DN.phase === 'intro') {
     const left = DZ.start - tf;
     if (left > 0) S.cd = left <= 3 ? { n: Math.ceil(left), ok: false, sub: t('d_ready') } : null;
     else DN.phase = 'play';
-    dSkeleton(false);
   }
-  if (DN.phase === 'play') {
-    const b = Math.floor((tf - DZ.start) / DZ.beat);
-    if (b !== DN.beat) {
-      if (DN.cur) dFinishBeat(DN.cur);
-      DN.beat = b; DN.cur = b < D_BEATS ? { b, sum: 0, n: 0, fs: [], best: 0, shot: null, at: -9 } : null;
-    }
-    const c = DN.cur;
-    if (c && fsc !== null) {
-      c.sum += fsc; c.n++; if (f) c.fs.push(f);
-      if (fsc > c.best + 0.02 && now - c.at > 0.25) { c.best = fsc; c.at = now; c.shot = snapshot() || c.shot; }
-    }
-    dSkeleton(fsc !== null && fsc >= D_RATE[1]);
-    if (tf >= DZ.end || !c) { DN.phase = 'end'; dFilm.pause(); S.cd = null; renderDance(); return; }
+  // open a scoring window for each move from just before its hit until a little after
+  while (DN.next < DZ.moves.length && tf >= DZ.moves[DN.next].t - D_BEFORE) { DN.open.push({ i: DN.next, scores: [], best: 0, shot: null, at: -9 }); DN.next++; }
+  let live2 = 0;
+  for (const w of DN.open) {
+    const sc = dScore(f, DZ.moves[w.i].m); w.scores.push([tf, sc]); live2 = Math.max(live2, sc);
+    if (sc > w.best + .02 && now - w.at > .2) { w.best = sc; w.at = now; w.shot = snapshot() || w.shot; }
   }
-  // score bar, timer, streak, gong glow (rises and fades, never flashes)
-  const pct = DN.points / (100 * D_BEATS);
-  $('dFill').style.width = (100 * pct) + '%'; $('dFill').classList.toggle('ok', pct >= .8);
-  $('dScore').textContent = t('d_pts')(DN.points);
+  while (DN.open.length && tf >= DZ.moves[DN.open[0].i].t + D_AFTER) dFinish(DN.open.shift());
+  dSkeleton(live2 >= D_RATE[1]);
+  if (tf >= DZ.end) { DN.phase = 'end'; dFilm.pause(); S.cd = null; renderDance(); return; }
+  // score bar, timer, multiplier, gong glow (rises and fades, never flashes)
+  const pct = DN.base / D_MAX;
+  $('dFill').style.width = Math.min(100, 100 * pct) + '%'; $('dFill').classList.toggle('ok', pct >= D_STARS[2]);
+  $('dScore').textContent = t('d_pts')(DN.points.toLocaleString());
   const left = Math.max(0, Math.ceil(Math.min(DZ.end - DZ.start, DZ.end - tf)));
   $('dTimer').textContent = `0:${String(left).padStart(2, '0')}`;
-  $('dStreak').textContent = DN.streak >= 2 ? t('d_streak')(DN.streak) : '';
+  setHTML('dStreak', DN.level > 1 ? `<b>×${DN.level}</b> ${t('d_combo')}` : '');
   DN.env = approach(DN.env, now - DN.popAt < 0.6 ? 1 : 0, 2.86, 1.0, dt);
   $('dGong').style.opacity = DN.env;
   $('dYou').style.boxShadow = DN.env > .05 ? `0 0 0 4px rgba(255,200,80,${DN.env}), 0 0 40px rgba(255,160,40,${.6 * DN.env})` : '0 0 0 1px #ffffff1a';
@@ -1587,7 +1658,7 @@ S.onHome = true; applyLang(); renderHome(); showProfiles();
 startCamera();
 requestAnimationFrame(frame);
 window.KANXI_STATE = S;   // for debugging in the console
-window.KANXI_TEST = { features, score, poseScore: (lm, id, mode) => { const f = features(lm); return f ? score(f, D.targets[id][mode], mode) : 0; } };
+window.KANXI_TEST = { dance: { coachPose, moveLandmarks, moveJoints, MOVES, DN }, features, score, poseScore: (lm, id, mode) => { const f = features(lm); return f ? score(f, D.targets[id][mode], mode) : 0; } };
 </script>
 </body>
 </html>
