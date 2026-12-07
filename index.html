@@ -12,6 +12,7 @@
   :root { --gold: #ffc840; --cyan: #78dcff; --amber: #ffb43c;
     --font: "Inter", "Helvetica Neue", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
     --display: "Bebas Neue", "Inter", "PingFang SC", "Microsoft YaHei", sans-serif; }
+  [hidden] { display: none !important; }
   /* one font everywhere: form controls don't inherit it on their own */
   button, input, select, textarea, option { font-family: inherit; }
   html, body { margin: 0; height: 100%; background: #000; color: #fff; overflow: hidden;
@@ -48,10 +49,17 @@
   #pip { right: 8px; bottom: 8px; width: 256px; height: 144px; background: #111; overflow: hidden; }
   #cam { width: 256px; height: 144px; object-fit: cover; transform: scaleX(-1); display: block; }
   #skel { position: absolute; left: 0; top: 0; width: 256px; height: 144px; }
-  #camMsg { position: absolute; left: 50%; top: 70px; transform: translateX(-50%); width: 760px; z-index: 6;
+  #camMsg { position: fixed; left: 50%; top: 84px; transform: translateX(-50%); width: min(760px, 92vw); z-index: 40;
+    box-shadow: 0 12px 40px #000c;
     background: rgba(20,20,24,.94); border: 1px solid #e50914; border-radius: 10px; padding: 16px 20px;
     font-size: 20px; line-height: 1.45; text-align: center; }
   #camMsg[hidden] { display: none; }
+  .camDot { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #ddd;
+    background: rgba(255,255,255,.08); border: 0; border-radius: 40px; padding: 7px 14px; cursor: pointer; margin-right: 10px; white-space: nowrap; }
+  .camDot i { width: 9px; height: 9px; border-radius: 50%; background: #888; }
+  .camDot.on i { background: #2ecc71; box-shadow: 0 0 8px #2ecc71; }
+  .camDot.off i { background: #e50914; box-shadow: 0 0 8px #e50914; }
+  .camDot.starting i { background: #f1c40f; }
   #camMsg button { margin-top: 12px; font-size: 20px; font-weight: 700; padding: 8px 26px; border-radius: 40px;
     border: 0; background: #fff; color: #000; cursor: pointer; }
   #pipNote { position: absolute; left: 0; right: 0; bottom: 0; font-size: 13px; text-align: center;
@@ -201,6 +209,49 @@
   .chev.r { right: -2.5vw; border-radius: 9px 0 0 9px; } .chev.l { left: -2.5vw; border-radius: 0 9px 9px 0; }
   .row:hover .chev:not([hidden]) { opacity: 1; }
   .chev[hidden] { display: none; }
+
+  /* ---------- warm-up (onboarding practice after "Who's playing?") ---------- */
+  #warmup { position: fixed; inset: 0; z-index: 32; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background: radial-gradient(ellipse 120% 80% at 50% -10%, #3a1214 0%, #160707 45%, #050202 100%);
+    --h: min(52vh, calc((94vw - 28px) / 2.53)); }
+  #warmup[hidden] { display: none; }
+  .wTop { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; gap: 18px; padding: 22px 4vw 0; }
+  .wTop .brand { font-size: 34px; }
+  .wDots { display: flex; gap: 8px; margin-left: auto; }
+  .wDots i { width: 34px; height: 5px; border-radius: 3px; background: #ffffff30; transition: background .3s; }
+  .wDots i.done { background: #fff; } .wDots i.cur { background: #e50914; }
+  .wSkipAll { background: none; border: 1px solid #777; color: #ddd; border-radius: 40px; padding: 8px 18px; font-size: 15px;
+    font-weight: 600; cursor: pointer; }
+  .wSkipAll:hover { border-color: #fff; color: #fff; }
+  .wHead { text-align: center; margin: 5vh 0 2.2vh; }
+  .wHead small { display: block; color: #e50914; font-weight: 800; letter-spacing: 2px; font-size: 15px; text-transform: uppercase; margin-bottom: 6px; }
+  .wHead h1 { margin: 0; font-size: clamp(30px, 3.6vw, 52px); font-weight: 800; }
+  .wHead p { margin: 8px 0 0; color: #ccc; font-size: clamp(16px, 1.4vw, 21px); }
+  .wStage { display: flex; gap: 28px; align-items: stretch; }
+  .wPanel { position: relative; height: var(--h); border-radius: 16px; overflow: hidden; background: #111; box-shadow: 0 0 0 1px #ffffff1a; }
+  .wTarget { width: calc(var(--h) * .75); background: radial-gradient(circle at 50% 40%, #2c2c34, #111116); }
+  .wTarget img { position: absolute; inset: 4% 0 0; width: 100%; height: 96%; object-fit: contain;
+    filter: drop-shadow(0 0 6px rgba(255,255,255,.5)) drop-shadow(0 0 16px rgba(120,220,255,.3)); }
+  .wTag { position: absolute; left: 12px; top: 12px; background: #000a; border-radius: 40px; padding: 5px 12px; font-size: 14px; font-weight: 700; }
+  .wYou { width: calc(var(--h) * 16 / 9); transition: box-shadow .4s; }
+  .wYou video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); }
+  .wYou canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .wYou .wNoCam { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; color: #aaa; font-size: 20px; padding: 20px; }
+  .wYou .wNoCam[hidden] { display: none; }
+  .wGong { position: absolute; right: 18px; top: 8px; font-size: calc(var(--h) * .3); color: #ffd75a; opacity: 0; pointer-events: none;
+    text-shadow: 0 0 18px #ff9a1f, 0 0 42px #ff6a00, 0 0 80px rgba(255,120,0,.7); }
+  .wMeter { width: calc(var(--h) * 2.53 + 28px); margin-top: 18px; display: flex; align-items: center; gap: 16px; }
+  .wBar { position: relative; flex: 1; height: 12px; border-radius: 8px; background: #ffffff1f; overflow: visible; }
+  .wBar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 8px; background: linear-gradient(90deg, #e50914, #ff7a45); transition: width .12s; }
+  .wBar i.ok { background: linear-gradient(90deg, #2ecc71, #a6f07a); }
+  .wBar b { position: absolute; top: -6px; bottom: -6px; width: 3px; background: #fff; border-radius: 2px; }
+  .wPct { min-width: 210px; font-size: 20px; font-weight: 700; text-align: right; white-space: nowrap; }
+  .wBtns { display: flex; gap: 14px; margin: 22px 0 30px; }
+  .wBtns .btn { font-size: 20px; padding: 12px 30px; }
+  .wDone { display: flex; gap: 14px; justify-content: center; margin-top: 8px; flex-wrap: wrap; }
+  .wDone .pc { width: 150px; text-align: center; background: #ffffff10; border-radius: 12px; padding: 10px 8px 12px; }
+  .wDone .pc img { height: 130px; } .wDone .pc b { display: block; font-size: 15px; margin-top: 4px; }
+  .wDone .pc span { color: #ffd76a; font-size: 18px; letter-spacing: 2px; }
   /* profile picker */
   #profiles { --red: #d8342a; position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column; align-items: center; justify-content: center;
     background: radial-gradient(ellipse 120% 80% at 50% -10%, #4b1517 0%, #210909 45%, #080303 100%); }
@@ -248,7 +299,6 @@
   <div id="modeText" class="abs"></div>
   <div id="rating" class="abs"></div>
   <div id="gong" class="abs" aria-hidden="true">仓</div>
-  <div id="camMsg" hidden><div id="camMsgText"></div><button id="camRetry" data-i="cam_retry"></button></div>
   <div id="pip" class="abs">
     <video id="cam" playsinline muted></video>
     <canvas id="skel" width="256" height="144"></canvas>
@@ -282,6 +332,7 @@
   <div class="keys" data-i="keys"></div>
 </div>
 
+<div id="camMsg" hidden><div id="camMsgText"></div><button id="camRetry" data-i="cam_retry"></button></div>
 <div id="hint" hidden data-i="hint"></div>
 <button id="gear" data-it="t_controls">⚙</button>
 
@@ -294,6 +345,19 @@
   <button class="manageBtn" id="manageBtn"></button>
 </div>
 
+<div id="warmup" hidden>
+  <div class="wTop"><span class="brand"><span data-i="brand"></span></span>
+    <div class="wDots" id="wDots"></div><button class="wSkipAll" id="wSkipAll" data-i="w_skip_all"></button></div>
+  <div class="wHead"><small id="wKicker"></small><h1 id="wTitle"></h1><p id="wSub"></p></div>
+  <div class="wStage" id="wStage">
+    <div class="wPanel wTarget" id="wTarget"><span class="wTag" data-i="w_copy"></span><img id="wImg" alt=""></div>
+    <div class="wPanel wYou" id="wYou"><video id="wCam" playsinline muted></video><canvas id="wSk" width="1280" height="720"></canvas>
+      <span class="wTag" data-i="w_you"></span><div class="wNoCam" id="wNoCam"></div><div class="wGong" id="wGong" aria-hidden="true">仓</div></div>
+  </div>
+  <div class="wDone" id="wDone" hidden></div>
+  <div class="wMeter" id="wMeter"><div class="wBar"><i id="wFill"></i><b id="wMark"></b></div><div class="wPct" id="wPct"></div></div>
+  <div class="wBtns" id="wBtns"></div>
+</div>
 <div id="home">
   <nav class="nav" id="nav">
     <span class="brand"><span data-i="brand"></span></span>
@@ -302,6 +366,7 @@
     <a class="tab" href="#rowModes" data-i="nav_how"></a>
     <a class="tab" href="#rowCont" data-i="nav_cont"></a>
     <span class="spacer"></span>
+    <button id="camDot" class="camDot starting"><i></i><span id="camDotText"></span></button>
     <button id="langBtn" class="langSwitch" title="English / 中文"></button>
     <button class="navProfile" id="navProfile" data-it="t_switch"><span class="pic" id="navPic"></span><span class="caret"></span></button>
   </nav>
@@ -345,6 +410,13 @@ const L = {
     practice_text: (i, n) => `练习\n亮相 ${i} / ${n}\n摆稳以后\n按 N 下一个 ▶`,
     next_moves: 'NEXT 接下来 ↓', perfect: '完美！', ready: p => `准备…\n${p}%`,
     label: (i, m, h) => `亮相 ${i} · ${m} · ${h}`,
+    w_skip_all: '跳过热身 →', w_copy: '照着做', w_you: '你', w_kicker: (i, n) => `热身 · ${i} / ${n}`,
+    w_cam_title: '先看看摄像头', w_cam_sub: '坐好或站好，让头、肩膀和双臂都在画面里。', w_cam_ok: '看到你了！✓',
+    w_cam_wait: '还没看到你：往后退一点，让肩膀和手臂入镜。', w_cam_none: '摄像头还没开…',
+    w_pose_sub: h => h, w_hold: '摆稳…', w_nice: '漂亮！仓！', w_match: p => `匹配 ${p}%`,
+    w_skip: '跳过这个', w_next: '下一个 ▶', w_start: '开始热身 ▶', w_done_title: n => `${n}，准备好了！`,
+    w_done_sub: '五个亮相都练过了。现在跟着整段唱段一起来。', w_play: '▶ 开始整段', w_home: '去首页',
+    cam_on: '摄像头已开', cam_off: '摄像头没开 · 点这里', cam_starting: '正在打开摄像头…',
     cam_retry: '再试一次', cam_blocked: '摄像头被挡住了。点地址栏里的摄像头图标，选「允许」，再点「再试一次」。<br><small>如果还是不行：系统设置 → 隐私与安全性 → 摄像头 → 打开 Google Chrome。</small>',
     cam_busy: '摄像头正在被别的程序用（比如 TouchDesigner、Zoom、FaceTime）。先关掉它，再点「再试一次」。',
     cam_none: '没有找到摄像头。接上摄像头后点「再试一次」。', cam_insecure: '这个网址不能用摄像头。请用 localhost 或 https 打开。',
@@ -382,6 +454,13 @@ const L = {
     practice_text: (i, n) => `PRACTICE\nPose ${i} / ${n}\nhold it, then\nNext pose ▶ (N)`,
     next_moves: 'NEXT MOVES ↓', perfect: 'PERFECT!', ready: p => `READY…\n${p}%`,
     label: (i, m, h) => `Pose ${i} · ${m} · ${h}`,
+    w_skip_all: 'Skip warm-up →', w_copy: 'Copy this', w_you: 'You', w_kicker: (i, n) => `Warm-up · ${i} of ${n}`,
+    w_cam_title: "Let's check your camera", w_cam_sub: 'Sit or stand so your head, shoulders and both arms are in the picture.', w_cam_ok: 'We can see you! ✓',
+    w_cam_wait: "Can't see you yet: move back so your shoulders and arms are in the picture.", w_cam_none: 'Starting the camera…',
+    w_pose_sub: h => h, w_hold: 'Hold it…', w_nice: 'Nice! 仓!', w_match: p => `Match ${p}%`,
+    w_skip: 'Skip this pose', w_next: 'Next ▶', w_start: 'Start warm-up ▶', w_done_title: n => `You're ready, ${n}!`,
+    w_done_sub: "You've tried all five poses. Now do them with the whole scene.", w_play: '▶ Play the scene', w_home: 'Go to home',
+    cam_on: 'Camera on', cam_off: 'Camera off · click to fix', cam_starting: 'Starting camera…',
     cam_retry: 'Try again', cam_blocked: 'The camera is blocked. Click the camera icon in the address bar, choose <b>Allow</b>, then click Try again.<br><small>Still blocked? System Settings → Privacy &amp; Security → Camera → turn on Google Chrome.</small>',
     cam_busy: 'Another app is using the camera (for example TouchDesigner, Zoom or FaceTime). Close it, then click Try again.',
     cam_none: 'No camera found. Plug one in, then click Try again.', cam_insecure: 'This address can\'t use the camera. Open the game from localhost or an https address.',
@@ -584,7 +663,25 @@ function camError(key) {
   S.camErr = key; $('camMsgText').innerHTML = t(key); $('camMsg').hidden = false;
 }
 $('camRetry').onclick = () => { $('camMsg').hidden = true; S.camErr = null; startCamera(); };
+// keep the camera on: it starts with the page, and comes back by itself if it drops
+const camLive = () => { const tr = cam.srcObject && cam.srcObject.getVideoTracks()[0]; return !!tr && tr.readyState === 'live'; };
+function camState() { return S.camStarting ? 'starting' : (camLive() && S.landmarker) ? 'on' : (camLive() || S.camLoading) ? 'starting' : 'off'; }
+function updateCamDot() {
+  const st = camState(), d = $('camDot');
+  d.className = 'camDot ' + st; $('camDotText').textContent = t('cam_' + st);
+}
+$('camDot').onclick = () => { if (camState() === 'off') { if (S.camErr) camError(S.camErr); startCamera(); } };
+setInterval(() => {
+  if (S.camStarting) return;
+  if (camLive()) { if (cam.paused) cam.play().catch(() => {}); return; }
+  if (S.camErr === 'cam_blocked' || S.camErr === 'cam_insecure') return;   // needs the user; see the permission watcher
+  startCamera();
+}, 2500);
+if (navigator.permissions && navigator.permissions.query)
+  navigator.permissions.query({ name: 'camera' }).then(p => { p.onchange = () => { if (p.state === 'granted') { $('camMsg').hidden = true; S.camErr = null; startCamera(); } }; }).catch(() => {});
 async function startCamera() {
+  if (S.camStarting) return;
+  S.camStarting = true;
   let step = 'camera';
   try {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { camError('cam_insecure'); return; }
@@ -592,6 +689,8 @@ async function startCamera() {
     status(t('st_ask'));
     const stream = await navigator.mediaDevices.getUserMedia({ video: { width: 1280, height: 720 }, audio: false });
     cam.srcObject = stream; await cam.play();
+    stream.getVideoTracks()[0].addEventListener('ended', () => setTimeout(startCamera, 500));
+    S.camErr = null; $('camMsg').hidden = true; S.camStarting = false;
     step = 'model';
     if (S.landmarker) { status(t('st_on')); return; }
     S.camLoading = true;
@@ -608,7 +707,7 @@ async function startCamera() {
     status(t('st_on'));
   } catch (e) {
     console.error(e);
-    S.camLoading = false;
+    S.camLoading = false; S.camStarting = false;
     status(t('st_fail')(e.message || e));
     const n = e && e.name;
     camError(step === 'model' ? 'cam_model'
@@ -623,11 +722,17 @@ function detect() {
   const r = S.landmarker.detectForVideo(cam, performance.now());
   S.lm = r.landmarks && r.landmarks[0] && r.landmarks[0].length >= 29 ? r.landmarks[0] : null;
 }
+// map normalized landmarks onto a W x H box showing the mirrored camera with object-fit: cover
+function coverMap(Wd, Hd) {
+  const vw = cam.videoWidth || 16, vh = cam.videoHeight || 9, k = Math.max(Wd / vw, Hd / vh);
+  const ox = (Wd - vw * k) / 2, oy = (Hd - vh * k) / 2;
+  return [p => ox + (1 - p.x) * vw * k, p => oy + p.y * vh * k];
+}
 function drawSkeleton() {
   sctx.clearRect(0, 0, 256, 144);
   if (!S.lm) return;
   // video is shown mirrored and cropped to 16:9 (cover); camera is 16:9 so x maps directly
-  const X = p => (1 - p.x) * 256, Y = p => p.y * 144;
+  const [X, Y] = coverMap(256, 144);
   sctx.strokeStyle = 'rgba(255,255,255,.9)'; sctx.lineWidth = 2; sctx.setLineDash([5, 3]);
   for (const [a, b] of SKEL) {
     const p = S.lm[a], q = S.lm[b];
@@ -664,6 +769,7 @@ function frame(nowMs) {
   }
 
   detect();
+  warmTick(now, dt);
   const match = tickMatch(now);
   const trig = Math.max(match, now < S.testGongUntil ? 1 : 0);
   const cur = currentPose();
@@ -696,6 +802,7 @@ function frame(nowMs) {
   $('gong').style.transform = `scale(${0.7 + 0.45 * S.gongEnv})`;
 
   // camera corner
+  updateCamDot();
   $('pip').style.display = S.selfview ? '' : 'none';
   if (S.selfview) drawSkeleton();
   if (S.landmarker && !S.tracking && S.selfview) $('pipNote').textContent = t('pip_back');
@@ -742,6 +849,12 @@ addEventListener('keydown', e => {
   if (e.target.tagName === 'INPUT' && e.target.type === 'range') return;
   const k = e.key.toLowerCase();
   if (k === 'l') { setLang(LANG === 'en' ? 'zh' : 'en'); return; }
+  if (W.on) {
+    if (k === 'n' || k === 'arrowright' || k === 'enter') { if (W.step <= D.poses.length) wGo(W.step + 1); }
+    else if (k === 'arrowleft' && W.step > 0) wGo(W.step - 1);
+    else if (k === 'escape') endWarmup(false);
+    return;
+  }
   if (S.onHome) return;
   if (k === 'escape') { if (!document.fullscreenElement) showHome(); return; }
   if (k === 'n' || k === 'arrowright') nextPose();
@@ -794,9 +907,99 @@ $('manageBtn').onclick = () => { managing = !managing; renderProfiles(); };
 function showProfiles() { managing = false; renderProfiles(); $('profiles').hidden = false; }
 function chooseProfile(p) {
   player = p; if (p.mode) setMode(p.mode);
-  $('profiles').hidden = true; renderHome(); playHeroVid();
+  $('profiles').hidden = true; renderHome(); startWarmup();
 }
 $('navProfile').onclick = showProfiles;
+
+// ----- warm-up: guided practice of every pose, right after "Who's playing?" -----
+const W = { on: false, step: 0, hold: null, passedAt: null, env: 0, track: 0, best: {} };
+const wThr = () => Math.min(S.threshold, 0.62);   // a little easier than the scene, so everyone gets the gong            // step 0 = camera check, then one per pose, then "done"
+function startWarmup() {
+  W.on = true; W.step = 0; W.hold = null; W.passedAt = null; W.env = 0; W.track = 0; W.best = {};
+  $('warmup').hidden = false; renderWarmup();
+}
+function endWarmup(play) {
+  W.on = false; $('warmup').hidden = true;
+  if (play) startGame({ practice: false }); else { renderHome(); playHeroVid(); }
+}
+function wGo(step) { W.step = step; W.hold = null; W.passedAt = null; renderWarmup(); }
+function wButton(cls, key, fn) { const b = document.createElement('button'); b.className = 'btn ' + cls; b.innerHTML = t(key); b.onclick = fn; return b; }
+function renderWarmup() {
+  const n = D.poses.length, done = W.step > n, pose = W.step >= 1 && !done ? D.poses[W.step - 1] : null;
+  $('wDots').innerHTML = Array.from({ length: n + 1 }, (_, i) => `<i class="${i < W.step ? 'done' : i === W.step ? 'cur' : ''}"></i>`).join('');
+  $('wSkipAll').hidden = done;
+  $('wStage').hidden = done; $('wMeter').hidden = done || W.step === 0; $('wDone').hidden = !done;
+  const btns = $('wBtns'); btns.innerHTML = '';
+  if (done) {
+    $('wKicker').textContent = ''; $('wTitle').textContent = t('w_done_title')(profName(player)); $('wSub').textContent = t('w_done_sub');
+    $('wDone').innerHTML = D.poses.map((p, i) => { const v = W.best[p.id] || 0, k = Math.round(3 * v);
+      return `<div class="pc"><img src="${outlineSrc(p, S.mode)}" alt=""><b>${i + 1} · ${t('pose_names')[i]}</b><span>${'★'.repeat(k)}${'☆'.repeat(3 - k)}</span></div>`; }).join('');
+    btns.append(wButton('play', 'w_play', () => endWarmup(true)), wButton('more', 'w_home', () => endWarmup(false)));
+    return;
+  }
+  $('wKicker').textContent = t('w_kicker')(W.step + 1, n + 1);
+  if (W.step === 0) {
+    $('wTitle').textContent = t('w_cam_title'); $('wSub').textContent = t('w_cam_sub');
+    $('wImg').src = outlineSrc(D.poses[0], S.mode); $('wTarget').hidden = true;
+    btns.append(wButton('play', 'w_start', () => wGo(1)));
+  } else {
+    $('wTarget').hidden = false;
+    $('wTitle').textContent = `${W.step} · ${t('pose_names')[W.step - 1]}`; $('wSub').textContent = hintOf(pose, S.mode);
+    $('wImg').src = outlineSrc(pose, S.mode);
+    btns.append(wButton('more', 'w_skip', () => wGo(W.step + 1)), wButton('play', 'w_next', () => wGo(W.step + 1)));
+  }
+  $('wMark').style.left = `calc(${100 * wThr()}% - 1px)`;
+}
+$('wSkipAll').onclick = () => endWarmup(false);
+const wCam = $('wCam'), wSk = $('wSk'), wctx = wSk.getContext('2d');
+function wDraw(good) {
+  wctx.clearRect(0, 0, 1280, 720);
+  if (!S.lm) return;
+  const [X, Y] = coverMap(1280, 720);
+  wctx.strokeStyle = good ? 'rgba(120,255,160,.95)' : 'rgba(255,255,255,.9)'; wctx.lineWidth = 7; wctx.lineCap = 'round';
+  wctx.shadowColor = good ? '#2ecc71' : '#000'; wctx.shadowBlur = 12;
+  for (const [a, b] of SKEL) {
+    const p = S.lm[a], q = S.lm[b];
+    if ((p.visibility ?? 1) < VIS || (q.visibility ?? 1) < VIS) continue;
+    wctx.beginPath(); wctx.moveTo(X(p), Y(p)); wctx.lineTo(X(q), Y(q)); wctx.stroke();
+  }
+  wctx.fillStyle = '#fff';
+  for (const i of [0, 11, 12, 13, 14, 15, 16]) { const p = S.lm[i]; if ((p.visibility ?? 1) < VIS) continue; wctx.beginPath(); wctx.arc(X(p), Y(p), 9, 0, 7); wctx.fill(); }
+}
+function warmTick(now, dt) {
+  if (!W.on) return;
+  if (cam.srcObject && wCam.srcObject !== cam.srcObject) { wCam.srcObject = cam.srcObject; wCam.play().catch(() => {}); }
+  const live = camLive();
+  $('wNoCam').hidden = live; if (!live) $('wNoCam').textContent = t('w_cam_none');
+  const n = D.poses.length;
+  if (W.step > n) return;
+  const f = S.lm ? features(S.lm) : null;
+  let passed = false;
+  if (W.step === 0) {
+    W.track = f ? W.track + dt : 0;
+    $('wSub').textContent = !S.landmarker ? t('w_cam_sub') : W.track > 0.8 ? t('w_cam_ok') : f ? t('w_cam_sub') : t('w_cam_wait');
+    passed = W.track > 0.8;
+    wDraw(passed);
+    if (passed && W.passedAt === null) W.passedAt = now;
+  } else {
+    const pose = D.poses[W.step - 1];
+    const sc = f ? score(f, D.targets[pose.id][S.mode], S.mode) : 0;
+    W.best[pose.id] = Math.max(W.best[pose.id] || 0, sc);
+    const key = pose.id + '|' + S.mode; S.results[key] = Math.max(S.results[key] || 0, sc);
+    if (sc >= wThr()) { if (W.hold === null) W.hold = now; } else if (W.passedAt === null) W.hold = null;
+    passed = W.passedAt !== null || (W.hold !== null && now - W.hold >= 0.6);
+    if (passed && W.passedAt === null) W.passedAt = now;
+    $('wFill').style.width = (100 * Math.min(1, sc)) + '%'; $('wFill').classList.toggle('ok', sc >= wThr() || passed);
+    $('wPct').textContent = passed ? t('w_nice') : (W.hold !== null ? t('w_hold') : (f ? t('w_match')(Math.round(100 * sc)) : t('w_cam_wait').split(':')[0]));
+    wDraw(sc >= wThr() || passed);
+  }
+  // gong glow: rises and fades slowly, never flashes
+  W.env = approach(W.env, passed ? 1 : 0, 2.86, 1.0, dt);
+  $('wGong').style.opacity = W.env;
+  $('wYou').style.boxShadow = passed ? '0 0 0 4px #2ecc71, 0 0 40px #2ecc7188' : '0 0 0 1px #ffffff1a';
+  if (W.passedAt !== null && now - W.passedAt > (W.step === 0 ? 1.0 : 1.6)) wGo(W.step + 1);
+}
+
 
 // ----- hero preview: the film plays silently behind the title -----
 const heroVid = $('heroVid');
@@ -805,7 +1008,7 @@ function setHeroVid(src) {
   heroVid.classList.remove('on'); heroVid.src = src;
   heroVid.addEventListener('loadedmetadata', () => { heroVid.currentTime = D.film.start + 2; $('heroSound').hidden = false; playHeroVid(); }, { once: true });
 }
-function playHeroVid() { const heroVid = $('heroVid'); if (heroVid.src && S.onHome && $('profiles').hidden) heroVid.play().catch(() => {}); }
+function playHeroVid() { const heroVid = $('heroVid'); if (heroVid.src && S.onHome && $('profiles').hidden && $('warmup').hidden) heroVid.play().catch(() => {}); }
 heroVid.addEventListener('playing', () => heroVid.classList.add('on'));
 heroVid.addEventListener('timeupdate', () => { if (heroVid.currentTime > D.film.end || heroVid.currentTime < D.film.start - 1) heroVid.currentTime = D.film.start; });
 heroVid.addEventListener('error', () => { heroVid.classList.remove('on'); $('heroSound').hidden = true; });
@@ -888,14 +1091,14 @@ function startGame({ practice = false, index = 0, resume = false } = {}) {
     S.practice = false; $('practice').checked = false;
     if (S.filmOK) { if (!resume) film.currentTime = D.film.start; film.play().catch(() => {}); }
   }
-  if (!camStarted) { camStarted = true; startCamera(); }
 }
 $('heroPlay').onclick = () => startGame({ practice: false });
-$('heroPractice').onclick = () => startGame({ practice: true, index: 0 });
+$('heroPractice').onclick = () => { $('heroVid').pause(); startWarmup(); };
 $('homeBtn').onclick = showHome;
-function refreshLangDependent() { fillPoseOptions(); if (S.onHome) renderHome(); if (!$('profiles').hidden) renderProfiles(); }
+function refreshLangDependent() { fillPoseOptions(); if (S.onHome) renderHome(); if (!$('profiles').hidden) renderProfiles(); if (typeof W !== 'undefined' && W.on) renderWarmup(); }
 $('langBtn').onclick = $('langBtn2').onclick = () => setLang(LANG === 'en' ? 'zh' : 'en');
 S.onHome = true; applyLang(); renderHome(); showProfiles();
+startCamera();
 requestAnimationFrame(frame);
 window.KANXI_STATE = S;   // for debugging in the console
 window.KANXI_TEST = { features, score, poseScore: (lm, id, mode) => { const f = features(lm); return f ? score(f, D.targets[id][mode], mode) : 0; } };
